@@ -66,7 +66,8 @@ def step_colors(num_steps):
 
 
 def create_map(session, csv_url, title, chart_id=None, query_script=None, num_steps=5, description="",
-               folder_id=None, publish=False):
+               folder_id=None, publish=False, data=None, share=None, decimals=None, source=None,
+               stops="equidistant", colors=None, download_data=True):
     """Create (chart_id=None) or update a map. Returns the chart id.
 
     csv_url:      raw GitHub URL of the dw_ file
@@ -75,13 +76,22 @@ def create_map(session, csv_url, title, chart_id=None, query_script=None, num_st
     description:  Datawrapper "Description" (subtitle below the title), metadata.describe.intro
     folder_id:    Datawrapper folder to put the map in (None: leave where it is / team root)
     publish:      publish the map (Datawrapper only refreshes live data automatically after the first publish)
+    data:         DataFrame uploaded into the chart (static data, e.g. Folkehelseundersøkelsen) instead of
+                  linking csv_url live; needs the same columns as a dw_ file (region, value, "Label+Value")
+    share:        True/False to force/skip share (%) formatting; None: "Andel" in the value column or title
+    decimals:     0 or 1: fixed decimals in tooltips and legend; None: the standard rules below
+    source:       (name, url) for the data source; None: deduced from query_script
+    stops:        Datawrapper step method: "equidistant" (Linear) or "quantiles" (Quantile, equal count)
+    colors:       color scale to use instead of the step colors for num_steps (e.g. all 5 colors with 3 quantile
+                  steps: Datawrapper picks the step colors from the scale, as in the FHUS maps)
+    download_data: show "Last ned data" in the footer
     """
-    source_name, source_url = find_data_source(query_script)
+    source_name, source_url = source or find_data_source(query_script)
     print(f"Source: {source_name or '(none)'} {source_url}")
 
     ## Read the CSV: the first column is the region names, the value column is the first column after it
     ## that is not "Label", "Label+Value" or "Data_fra_aar" (the dw_ files made by Helper_scripts/datawrapper_functions.py)
-    df = pd.read_csv(csv_url)
+    df = data.copy() if data is not None else pd.read_csv(csv_url)
     df.columns = [c.strip() for c in df.columns]
     key_column = df.columns[0]
     value_column = next(c for c in df.columns[1:] if c not in ("Label", LABEL_COLUMN, YEAR_COLUMN))
@@ -92,15 +102,19 @@ def create_map(session, csv_url, title, chart_id=None, query_script=None, num_st
     ## Legend: shares as whole numbers ("41%–44%"), other values with up to one decimal ("1,5–1,7"), never two
     ## Tooltip: the value with a decimal comma, via FORMAT (%REGION_VALUE% shows "1.6"): shares always with one
     ## decimal ("41,5 %"), other values with up to one decimal.
-    share = is_share(value_column) or is_share(title)
+    if share is None:
+        share = is_share(value_column) or is_share(title)
     value_variable = column_name_to_variable(value_column)
     ## Legend: same rule as the map labels: shares whole numbers; other values one decimal if the largest value
     ## is 10 or lower, otherwise whole numbers
     max_value = pd.to_numeric(df[value_column], errors="coerce").max()
-    legend_format = "0%" if share else ("0,0.[0]" if max_value <= 10 else "0,0")
-    tooltip_body = (
-        f'{{{{ FORMAT({value_variable}, "0.0") }}}} %' if share else f'{{{{ FORMAT({value_variable}, "0.[0]") }}}}'
-    )
+    if decimals is None:  # standard rules
+        legend_format = "0%" if share else ("0,0.[0]" if max_value <= 10 else "0,0")
+        tooltip_number = "0.0" if share else "0.[0]"
+    else:  # fixed number of decimals (0 or 1) in legend and tooltip
+        legend_format = ("0" if decimals == 0 else "0.0") + "%" if share else ("0,0" if decimals == 0 else "0,0.0")
+        tooltip_number = "0" if decimals == 0 else "0.0"
+    tooltip_body = f'{{{{ FORMAT({value_variable}, "{tooltip_number}") }}}}' + (" %" if share else "")
     ## Tooltip title: the municipality, with the year in parentheses if the CSV has Data_fra_aar ("Vinje (2026)")
     if has_year:
         tooltip_title = (
@@ -111,10 +125,10 @@ def create_map(session, csv_url, title, chart_id=None, query_script=None, num_st
     print(f"Tooltip: title {tooltip_title}, body {tooltip_body}; legend format {legend_format}")
 
     ## Color steps: equal distance between the colors (positions 0 ... 1)
-    colors = step_colors(num_steps)
+    colors = colors or step_colors(num_steps)
     print(f"Colors ({num_steps} steps): {colors}")
     color_stops = [
-        {"color": color, "position": round(i / (num_steps - 1), 4)} for i, color in enumerate(colors)
+        {"color": color, "position": round(i / (len(colors) - 1), 4)} for i, color in enumerate(colors)
     ]
 
     ## 1) Create an empty map in the team (unless updating an existing one), and put it in its folder
@@ -137,6 +151,9 @@ def create_map(session, csv_url, title, chart_id=None, query_script=None, num_st
 
     ## 3) Link the CSV as external data (live) and apply the formatting
     metadata = general_metadata(csv_url, source_name, source_url)
+    if data is not None:
+        metadata["data"] = {"upload-method": "copy"}
+    metadata["publish"]["blocks"]["get-the-data"] = download_data
     metadata["describe"]["intro"] = description or ""
     metadata["data"]["transpose"] = False
     if has_year:
@@ -177,7 +194,7 @@ def create_map(session, csv_url, title, chart_id=None, query_script=None, num_st
         # Colors: steps, equal width (editor: Type "Steps", Steps "Linear (equi-distant)")
         "colorscale": {
             "mode": "discrete",
-            "stops": "equidistant",
+            "stops": stops,
             "interpolation": "equidistant",
             "stopCount": num_steps,
             "colors": color_stops,
@@ -219,7 +236,20 @@ def create_map(session, csv_url, title, chart_id=None, query_script=None, num_st
         "dark-mode-invert": True,
     }
 
-    apply_and_refresh(session, chart_id, title, "d3-maps-choropleth", metadata)
+    if data is None:
+        apply_and_refresh(session, chart_id, title, "d3-maps-choropleth", metadata)
+    else:
+        response = session.patch(f"{API_BASE}/charts/{chart_id}", json={
+            "title": title, "type": "d3-maps-choropleth", "language": "nb-NO", "theme": "datawrapper",
+            "metadata": metadata,
+        })
+        response.raise_for_status()
+        print("Applied metadata")
+        response = session.put(f"{API_BASE}/charts/{chart_id}/data", data=df.to_csv(index=False).encode("utf-8"),
+                               headers={"Content-Type": "text/csv"})
+        response.raise_for_status()
+        print("Uploaded data into the chart")
+        print(f"Edit:    https://app.datawrapper.de/chart/{chart_id}/visualize")
 
     ## 4) Publish (live data is only refreshed automatically after the first publish)
     if publish:
