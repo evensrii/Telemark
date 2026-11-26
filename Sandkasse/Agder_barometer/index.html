@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tilstandsbarometer</title>
+<style>
+:root{
+  color-scheme:light;
+  --ink:#14202b; --ink2:#44525e; --line:rgba(20,32,43,.18); --panel:#fff;
+  --norge:#00566e; --region:#c00000;
+  --tema:#C6F2FF;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.4 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #1a5fb4;outline-offset:2px}
+.kort{container-type:inline-size;max-width:1320px;margin:0 auto;background:var(--tema);transition:background-color .35s}
+.topp{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:20px 24px 8px}
+h1{margin:0;font-size:clamp(1.35rem,3.4cqi,2rem);line-height:1.15;font-weight:700;text-wrap:balance}
+.faner,.visning{display:inline-flex;background:rgba(255,255,255,.65);border:1px solid var(--line);border-radius:8px;padding:3px;gap:2px}
+.faner{margin:16px 24px 0;max-width:calc(100% - 48px)}
+.faner button,.visning button{border:0;background:none;border-radius:6px;padding:7px 14px;font-weight:600;line-height:1.2}
+.faner button:hover:not([aria-selected=true]),.visning button:hover:not([aria-pressed=true]){background:rgba(20,32,43,.08)}
+.faner [aria-selected=true],.visning [aria-pressed=true]{background:var(--ink);color:#fff}
+.legende{display:flex;gap:20px;font-weight:700;font-size:1.1rem}
+.legende span{display:inline-flex;align-items:center;gap:8px}
+.verktoy{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:6px 24px 4px;font-size:.92rem}
+.verktoy label{display:inline-flex;gap:7px;align-items:center;cursor:pointer}
+.velger{position:relative}
+.velger summary{list-style:none;cursor:pointer;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.65);padding:7px 12px;font-weight:600}
+.velger summary::-webkit-details-marker{display:none}
+.velger summary::after{content:" ▾"}
+.velger .meny{position:absolute;z-index:20;top:calc(100% + 6px);left:0;width:min(400px,calc(100cqi - 48px));max-height:420px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.18);padding:10px}
+.velger .meny label{display:flex;align-items:flex-start;padding:5px 6px;border-radius:6px}
+.velger .meny label:hover{background:#f0f3f5}
+.velger .meny input{margin-top:4px;flex:none}
+.velger .meny button{border:0;background:none;text-decoration:underline;padding:6px;font-weight:600}
+.velger .meny button:disabled{color:#8a949c;cursor:default;text-decoration:none}
+.innhold{display:grid;grid-template-columns:minmax(0,1fr)}
+.scene{position:relative;min-width:0;touch-action:pan-y}
+.scene svg.radar{display:block;position:absolute;inset:0;overflow:visible}
+.etikett{position:absolute;display:flex;gap:8px;align-items:center;border:0;background:none;padding:4px 6px;border-radius:6px;font-weight:600;font-size:.9rem;line-height:1.22;text-align:left;transition:opacity .2s,background-color .15s}
+.etikett span{text-wrap:balance}
+.etikett.v{flex-direction:row-reverse;text-align:right}
+.etikett.m{text-align:center}
+.etikett:hover,.etikett.aktiv{background:rgba(255,255,255,.85)}
+.etikett.valgt{background:#fff;box-shadow:0 0 0 1.5px var(--ink)}
+.etikett.dempet{opacity:.28}
+.etikett svg,.trend svg{flex:none}
+.smal .etikett{flex-direction:column;gap:2px;font-size:.85rem;min-width:40px;min-height:40px;justify-content:center;padding:2px}
+.tips{position:absolute;z-index:10;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 22px rgba(0,0,0,.2);padding:10px 12px;width:250px;font-size:.88rem;line-height:1.3}
+.tips b.navn{display:block;margin-bottom:6px}
+.rad{display:flex;align-items:center;gap:8px;margin:2px 0;font-variant-numeric:tabular-nums}
+.rad .h{margin-left:auto;font-weight:700;white-space:nowrap}
+.prikk{width:11px;height:11px;border-radius:50%;flex:none}
+.trend{display:flex;gap:7px;align-items:center;margin-top:5px}
+.panel{background:var(--panel);margin:8px 24px 16px;border-radius:12px;padding:18px 20px;font-size:.95rem;min-width:0}
+.panel h2{font-size:1.12rem;line-height:1.25;margin:0 0 10px;text-wrap:balance}
+.panel h3{font-size:.95rem;margin:16px 0 6px}
+.panel p{margin:0 0 10px;max-width:75ch}
+.panel dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:14px 0 0;font-size:.9rem}
+.panel dt{color:var(--ink2)} .panel dd{margin:0;overflow-wrap:anywhere}
+.tilbake{display:block;border:0;background:none;padding:0;margin:0 0 10px;text-decoration:underline;font-size:.9rem}
+.soyle{margin:10px 0}
+.soyle .spor{height:12px;background:#e9edf0;border-radius:0 4px 4px 0;margin-top:3px}
+.soyle .fyll{height:100%;border-radius:0 4px 4px 0}
+.dom{display:inline-block;font-weight:700;margin:2px 0 8px}
+.filtre{display:flex;flex-wrap:wrap;gap:6px}
+.filtre button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-size:.9rem}
+.filtre button:hover:not(:disabled):not([aria-pressed=true]){background:#f0f3f5}
+.filtre button[aria-pressed=true]{background:var(--ink);color:#fff}
+.filtre button:disabled{opacity:.5;cursor:default}
+.filtre b{font-variant-numeric:tabular-nums}
+.tabellboks{overflow-x:auto;margin:8px 24px 16px;background:#fff;border-radius:12px;min-width:0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+caption{text-align:left;padding:12px 14px 4px;color:var(--ink2)}
+th,td{padding:8px 14px;text-align:left;border-bottom:1px solid #e3e8ec;vertical-align:top}
+th.t,td.t{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+thead th{border-bottom:2px solid var(--ink)} tbody th{font-weight:600;min-width:200px}
+td .trend{margin:0;white-space:nowrap}
+.fot{padding:4px 24px 18px;font-size:.82rem;color:var(--ink2)}
+.fot a{color:inherit}
+@container (min-width:1120px){
+  .innhold:not(.tabell){grid-template-columns:minmax(0,1fr) 320px}
+  .panel{margin:8px 24px 16px 0;align-self:start}
+}
+@container (max-width:560px){
+  .faner{display:flex;margin:12px 12px 0;max-width:none}
+  .faner button{flex:1;padding:8px 6px}
+  .topp,.verktoy,.fot{padding-left:14px;padding-right:14px}
+  .panel,.tabellboks{margin-left:12px;margin-right:12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="kort" id="kort">
+  <div class="faner" role="tablist" aria-label="Bærekraftsdimensjon" id="faner"></div>
+  <div class="topp"><h1 id="tittel"></h1><div class="legende" id="legende"></div></div>
+  <div class="verktoy">
+    <div class="visning" role="group" aria-label="Visning">
+      <button type="button" id="visDiagram">Diagram</button><button type="button" id="visTabell">Tabell</button>
+    </div>
+    <details class="velger" id="velger"><summary id="velgerTekst"></summary><div class="meny" id="meny"></div></details>
+    <label id="zoomLabel"><input type="checkbox" id="zoom"> Forstørr forskjellene (aksen starter på 60)</label>
+  </div>
+  <div class="innhold" id="innhold">
+    <div class="scene" id="scene"></div>
+    <div class="tabellboks" id="tabell" tabindex="0" role="region" aria-label="Tabell" hidden></div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+  <div class="fot" id="fot"></div>
+</main>
+<script src="data.js"></script>
+<script>
+(() => {
+'use strict';
+const D = window.BAROMETER_DATA, NS = 'http://www.w3.org/2000/svg';
+const $ = id => document.getElementById(id);
+const param = new URLSearchParams(location.search);
+const ro = matchMedia('(prefers-reduced-motion:reduce)');
+const FARGE = { norge: 'var(--norge)', region: 'var(--region)' };
+const TREND = {
+  opp:  { tekst: 'Positiv trend', farge: '#58b035', d: 'M8 2 15 14H1Z' },
+  flat: { tekst: 'Ingen/liten endring', farge: '#ffc000', d: 'M2 1 14 8 2 15Z' },
+  ned:  { tekst: 'Negativ trend', farge: '#e3120b', d: 'M1 2H15L8 14Z' }
+};
+const NIVAA = {
+  over:  { tekst: `Bedre enn ${D.sammenligning}`, test: i => i.indeks > 100 },
+  likt:  { tekst: `Likt med ${D.sammenligning}`, test: i => i.indeks === 100 },
+  under: { tekst: `Svakere enn ${D.sammenligning}`, test: i => i.indeks < 100 }
+};
+const MIN_VALGT = 3, AKSE_MAKS = 140, STEG = 20;
+
+const S = {
+  tema: D.temaer.find(t => t.id === param.get('tema')) || D.temaer[0],
+  skjult: new Set(), valgt: null, hover: null, filter: null, tabell: false, zoom: false,
+  verdier: []              // verdiene som er tegnet akkurat nå (for animasjon)
+};
+
+/* ---------- små hjelpere ---------- */
+function el(tag, attr = {}, ...barn) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attr)) {
+    if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+    else if (k === 'class') n.className = v;
+    else if (k === 'disabled') n.disabled = v;
+    else if (v != null) n.setAttribute(k, v);
+  }
+  n.append(...barn.filter(b => b != null));
+  return n;
+}
+function sv(tag, attr, forelder) {
+  const n = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attr)) n.setAttribute(k, v);
+  if (forelder) forelder.append(n);
+  return n;
+}
+const tall = (v, d) => v.toLocaleString('nb-NO', { minimumFractionDigits: d, maximumFractionDigits: d });
+const verdi = (i, v) => tall(v, i.desimaler) + (i.enhet ? ' ' + i.enhet : '');
+const aktive = () => S.tema.indikatorer.filter(i => !S.skjult.has(i.kode));
+const nivaa = i => Object.values(NIVAA).find(n => n.test(i)).tekst;
+function ikon(t, str = 16) {
+  const s = sv('svg', { viewBox: '0 0 16 16', width: str, height: str, 'aria-hidden': 'true' });
+  sv('path', { d: TREND[t].d, fill: TREND[t].farge, stroke: '#14202b', 'stroke-width': .9, 'stroke-linejoin': 'round' }, s);
+  return s;
+}
+const trendRad = (i, periode = true) => el('div', { class: 'trend' }, ikon(i.trend), TREND[i.trend].tekst + (periode ? ` (${i.trendperiode})` : ''));
+const prikk = f => { const p = el('span', { class: 'prikk' }); p.style.background = f; return p; };
+const passerFilter = i => !S.filter || (S.filter in TREND ? i.trend === S.filter : NIVAA[S.filter].test(i));
+
+/* ---------- radar ---------- */
+let G = null;   // geometri og elementreferanser for tegnet radar
+const radius = v => G.R * Math.max(0, (v - G.min) / (AKSE_MAKS - G.min));
+const punkt = (k, r) => [G.cx + r * Math.cos(G.vinkel(k)), G.cy + r * Math.sin(G.vinkel(k))];
+const sti = rs => 'M' + rs.map((r, k) => punkt(k, r).map(x => x.toFixed(2)).join(',')).join('L') + 'Z';
+
+function tegnRadar(animer) {
+  const scene = $('scene'), B = scene.clientWidth;
+  if (!B || S.tabell) return;
+  const liste = aktive(), n = liste.length, smal = B < 760;
+  const lb = Math.min(230, Math.max(160, (B - 400) / 2));          // plass til etikett på hver side
+  const R = smal ? Math.min(220, B / 2 - 50) : Math.max(140, Math.min(240, (B - 2 * lb - 60) / 2));
+  const loft = !smal && R < 195 ? 48 : 0;                           // løfter toppetiketten når naboene kommer tett på
+  const H = 2 * R + (smal ? 110 : 180) + loft;
+  const fokusKode = scene.contains(document.activeElement) ? document.activeElement.dataset.kode : null;
+  G = { R, cx: B / 2, cy: (H + loft) / 2, n, liste, smal, min: S.zoom ? 60 : 0, vinkel: k => -Math.PI / 2 + k * 2 * Math.PI / n, etiketter: [] };
+
+  scene.replaceChildren();
+  scene.style.height = H + 'px';
+  scene.classList.toggle('smal', smal);
+  const svg = sv('svg', { class: 'radar', width: B, height: H, 'aria-hidden': 'true' }, scene);
+  G.kile = sv('path', { fill: 'rgba(255,255,255,.6)', d: '' }, svg);
+  for (let v = G.min + STEG; v <= AKSE_MAKS; v += STEG)
+    sv('path', { d: sti(Array(n).fill(radius(v))), fill: 'none', stroke: 'rgba(20,32,43,.17)', 'stroke-width': 1 }, svg);
+  G.strek = sv('line', { x1: G.cx, y1: G.cy, x2: G.cx, y2: G.cy, stroke: 'rgba(20,32,43,.45)', 'stroke-width': 1 }, svg);
+  sv('path', { d: sti(Array(n).fill(radius(100))), fill: 'none', stroke: FARGE.norge, 'stroke-width': 3, 'stroke-linejoin': 'round' }, svg);
+  G.flate = sv('path', { fill: FARGE.region, 'fill-opacity': .07, stroke: FARGE.region, 'stroke-width': 3, 'stroke-linejoin': 'round' }, svg);
+  for (let v = G.min; v <= AKSE_MAKS; v += STEG) {
+    const t = sv('text', { x: G.cx - 10, y: G.cy - radius(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#14202b', stroke: S.tema.bakgrunn, 'stroke-width': 3, 'paint-order': 'stroke' }, svg);
+    t.textContent = v;
+  }
+  G.pN = liste.map((_, k) => { const [x, y] = punkt(k, radius(100)); return sv('circle', { cx: x, cy: y, r: 5, fill: FARGE.norge, stroke: S.tema.bakgrunn, 'stroke-width': 1.5 }, svg); });
+  G.pR = liste.map(() => sv('circle', { r: 5.5, fill: FARGE.region, stroke: S.tema.bakgrunn, 'stroke-width': 1.5 }, svg));
+
+  liste.forEach((i, k) => {
+    const c = Math.cos(G.vinkel(k)), s = Math.sin(G.vinkel(k));
+    const side = smal || Math.abs(c) < .12 ? 'm' : c > 0 ? 'h' : 'v';
+    const [x, y] = punkt(k, R + (smal ? 26 : 14) + (k === 0 ? loft : 0));
+    const b = el('button', {
+      type: 'button', class: 'etikett ' + side, 'data-kode': i.kode, 'aria-pressed': S.valgt === i.kode,
+      'aria-label': `${i.kode} ${i.navn}. Indeks ${tall(i.indeks, 1)}, ${nivaa(i).toLowerCase()}. ${TREND[i.trend].tekst}.`,
+      onclick: () => velg(i.kode),
+      onfocus: e => { if (e.target.matches(':focus-visible')) settHover(k); },
+      onblur: () => settHover(null),
+      onpointerenter: e => { if (e.pointerType === 'mouse') settHover(k); },
+      onpointerleave: () => settHover(null)
+    }, el('span', {}, smal ? i.kode : `${i.kode} ${i.navn}`), ikon(i.trend, smal ? 13 : 18));
+    b.style.left = x + 'px'; b.style.top = y + 'px';
+    if (!smal) {
+      b.style.width = 'max-content';
+      b.style.maxWidth = (side === 'm' ? 250 : Math.min(lb + 24, side === 'h' ? B - x - 4 : x - 4)) + 'px';
+    }
+    b.style.transform = `translate(${side === 'm' ? -50 : side === 'h' ? 0 : -100}%,${smal ? -50 : -50 + 50 * s}%)`;
+    scene.append(b); G.etiketter.push(b);
+    if (!smal) {            // krymp til faktisk tekstbredde, slik at trendmarkøren står inntil teksten
+      const o = document.createRange(); o.selectNodeContents(b.firstChild);
+      const bredde = Math.max(...[...o.getClientRects()].map(q => q.width));
+      if (bredde > 0) b.firstChild.style.width = Math.ceil(bredde) + 1 + 'px';
+    }
+  });
+  G.tips = el('div', { class: 'tips', hidden: '' }); scene.append(G.tips);
+
+  const maal = liste.map(i => i.indeks);
+  const fra = S.verdier.length === n ? S.verdier.slice() : Array(n).fill(100);
+  clearTimeout(tegnRadar.t); cancelAnimationFrame(tegnRadar.f);
+  if (animer && !ro.matches) {
+    const start = performance.now(), gG = G;
+    const ramme = naa => {
+      if (gG !== G) return;
+      const p = Math.min(1, Math.max(0, (naa - start) / 450)), e = 1 - Math.pow(1 - p, 3);
+      plasser(maal.map((m, k) => fra[k] + (m - fra[k]) * e));
+      if (p < 1) tegnRadar.f = requestAnimationFrame(ramme);
+    };
+    plasser(fra); tegnRadar.f = requestAnimationFrame(ramme);
+    tegnRadar.t = setTimeout(() => { if (gG === G) plasser(maal); }, 700);  // sikrer sluttilstand i bakgrunnsfaner
+  } else plasser(maal);
+  settHover(null);
+  if (fokusKode) { const b = G.etiketter.find(b => b.dataset.kode === fokusKode); if (b) b.focus({ preventScroll: true }); }
+}
+function plasser(vs) {
+  S.verdier = vs;
+  G.flate.setAttribute('d', sti(vs.map(radius)));
+  vs.forEach((v, k) => { const [x, y] = punkt(k, radius(v)); G.pR[k].setAttribute('cx', x); G.pR[k].setAttribute('cy', y); });
+}
+function marker() {
+  if (!G || !G.tips) return;
+  const vk = G.liste.findIndex(i => i.kode === S.valgt), k = S.hover ?? (vk < 0 ? null : vk);
+  G.liste.forEach((i, j) => {
+    const b = G.etiketter[j], d = !passerFilter(i);
+    b.classList.toggle('aktiv', j === S.hover); b.classList.toggle('valgt', i.kode === S.valgt); b.classList.toggle('dempet', d);
+    b.setAttribute('aria-pressed', i.kode === S.valgt);
+    G.pR[j].setAttribute('r', j === k ? 8 : 5.5); G.pN[j].setAttribute('r', j === k ? 7 : 5);
+    G.pR[j].setAttribute('opacity', d ? .25 : 1); G.pN[j].setAttribute('opacity', d ? .25 : 1);
+  });
+  if (k == null) { G.kile.setAttribute('d', ''); G.strek.setAttribute('x2', G.cx); G.strek.setAttribute('y2', G.cy); return; }
+  const h = Math.PI / G.n, p = a => [G.cx + G.R * Math.cos(a), G.cy + G.R * Math.sin(a)].join(',');
+  G.kile.setAttribute('d', `M${G.cx},${G.cy}L${p(G.vinkel(k) - h)}A${G.R},${G.R} 0 0 1 ${p(G.vinkel(k) + h)}Z`);
+  const [x, y] = punkt(k, G.R); G.strek.setAttribute('x2', x); G.strek.setAttribute('y2', y);
+}
+function settHover(k) {
+  if (!G.tips) return;      // figuren er under opptegning
+  S.hover = k; marker();
+  const t = G.tips; t.hidden = k == null;
+  if (k == null) return;
+  const i = G.liste[k];
+  t.replaceChildren(
+    el('b', { class: 'navn' }, `${i.kode} ${i.navn}`),
+    el('div', { class: 'rad' }, prikk(FARGE.region), D.region, el('span', { class: 'h' }, verdi(i, i.region))),
+    el('div', { class: 'rad' }, prikk(FARGE.norge), D.sammenligning, el('span', { class: 'h' }, verdi(i, i.norge))),
+    el('div', { class: 'rad' }, 'Indeks', el('span', { class: 'h' }, tall(i.indeks, 1))), trendRad(i));
+  // Boksen legges inn mot sentrum, slik at punktet og etiketten er synlige
+  const [x, y] = punkt(k, radius(i.indeks)), c = Math.cos(G.vinkel(k)), B = $('scene').clientWidth;
+  const bx = c >= 0 ? x - t.offsetWidth - 22 : x + 22;
+  t.style.left = Math.max(4, Math.min(B - t.offsetWidth - 4, bx)) + 'px';
+  t.style.top = Math.max(4, Math.min($('scene').clientHeight - t.offsetHeight - 4, y - t.offsetHeight / 2)) + 'px';
+}
+function naermeste(e) {     // hele sektoren er treffflate
+  const r = $('scene').getBoundingClientRect(), dx = e.clientX - r.left - G.cx, dy = e.clientY - r.top - G.cy, a = Math.hypot(dx, dy);
+  if (a > G.R + 8 || a < 12) return null;
+  return Math.round(((Math.atan2(dy, dx) + Math.PI / 2 + 2 * Math.PI) % (2 * Math.PI)) / (2 * Math.PI / G.n)) % G.n;
+}
+$('scene').addEventListener('pointermove', e => {
+  if (!G || e.pointerType !== 'mouse' || e.target.closest('.etikett')) return;
+  const k = naermeste(e); if (k !== S.hover) settHover(k);
+});
+$('scene').addEventListener('pointerleave', () => G && settHover(null));
+$('scene').addEventListener('click', e => {
+  if (!G || e.target.closest('.etikett')) return;
+  const k = naermeste(e); if (k != null) velg(G.liste[k].kode);
+});
+function velg(kode) { S.valgt = S.valgt === kode ? null : kode; marker(); tegnPanel(); }
+
+/* ---------- panel ---------- */
+function tegnPanel() {
+  const p = $('panel'), i = aktive().find(x => x.kode === S.valgt);
+  p.hidden = S.tabell;
+  if (i) {
+    const maks = Math.max(i.region, i.norge);
+    const soyle = (navn, v, f) => {
+      const fyll = el('div', { class: 'fyll' }); fyll.style.cssText = `width:${100 * v / maks}%;background:${f}`;
+      return el('div', { class: 'soyle' }, el('div', { class: 'rad' }, navn, el('span', { class: 'h' }, verdi(i, v))), el('div', { class: 'spor' }, fyll));
+    };
+    p.replaceChildren(
+      el('button', { type: 'button', class: 'tilbake', onclick: () => velg(i.kode) }, '← Til oversikten'),
+      el('h2', {}, `${i.kode} ${i.navn}`),
+      el('span', { class: 'dom' }, `Indeks ${tall(i.indeks, 1)} – ${nivaa(i).toLowerCase().replace(D.sammenligning.toLowerCase(), D.sammenligning)}`),
+      soyle(D.region, i.region, FARGE.region), soyle(D.sammenligning, i.norge, FARGE.norge), trendRad(i),
+      el('dl', {}, ...[['Siste tall', i.aar], ['Best', i.best === 'lav' ? 'Lav verdi' : 'Høy verdi'], ['Kilde', i.kilde], ['Merknad', i.merknad]]
+        .filter(r => r[1]).flatMap(([a, b]) => [el('dt', {}, a), el('dd', {}, b)])));
+    return;
+  }
+  const liste = aktive();
+  const knapp = (id, tekst, ik) => {
+    const ant = liste.filter(x => id in TREND ? x.trend === id : NIVAA[id].test(x)).length;
+    return el('button', { type: 'button', 'aria-pressed': S.filter === id, disabled: !ant && S.filter !== id, 'data-filter': id,
+      onclick: () => { S.filter = S.filter === id ? null : id; marker(); tegnPanel(); p.querySelector(`[data-filter=${id}]`).focus(); } },
+      ik, el('b', {}, String(ant)), tekst);
+  };
+  p.replaceChildren(
+    el('h2', {}, 'Oversikt'), el('p', {}, S.tema.oppsummering),
+    el('h3', {}, `${D.region} sammenlignet med ${D.sammenligning}`),
+    el('div', { class: 'filtre', role: 'group', 'aria-label': 'Framhev etter nivå' }, ...Object.entries(NIVAA).map(([k, v]) => knapp(k, v.tekst))),
+    el('h3', {}, `Trend i ${D.region}`),
+    el('div', { class: 'filtre', role: 'group', 'aria-label': 'Framhev etter trend' }, ...Object.entries(TREND).map(([k, v]) => knapp(k, v.tekst, ikon(k)))),
+    el('h3', {}, 'Slik leser du figuren'),
+    el('p', {}, `Verdiene er indeksert, og ${D.sammenligning} er alltid 100. Over 100 betyr at ${D.region} gjør det bedre enn ${D.sammenligning}, og under 100 at ${D.region} gjør det dårligere. Velg en indikator i figuren for å se tallene bak.`));
+}
+
+/* ---------- tabell ---------- */
+function tegnTabell() {
+  const t = $('tabell'); t.hidden = !S.tabell;
+  if (!S.tabell) return;
+  t.replaceChildren(el('table', {},
+    el('caption', {}, `${S.tema.tittel}. Indeks: ${D.sammenligning} = 100, over 100 er bedre.`),
+    el('thead', {}, el('tr', {}, ...[['Indikator'], [D.region, 't'], [D.sammenligning, 't'], ['Indeks', 't'], ['Trend'], ['Trendperiode'], ['Siste tall'], ['Kilde']].map(([x, c]) => el('th', { scope: 'col', class: c || '' }, x)))),
+    el('tbody', {}, ...aktive().map(i => el('tr', {},
+      el('th', { scope: 'row' }, `${i.kode} ${i.navn}`),
+      el('td', { class: 't' }, verdi(i, i.region)), el('td', { class: 't' }, verdi(i, i.norge)), el('td', { class: 't' }, tall(i.indeks, 1)),
+      el('td', {}, trendRad(i, false)), el('td', {}, i.trendperiode), el('td', {}, i.aar),
+      el('td', {}, i.kilde + (i.merknad ? `. ${i.merknad}` : '')))))));
+}
+
+/* ---------- kontroller ---------- */
+function tegnVelger() {
+  const n = S.tema.indikatorer.length, ant = aktive().length;
+  $('velgerTekst').textContent = `Velg indikatorer (${ant} av ${n})`;
+  $('meny').replaceChildren(
+    el('button', { type: 'button', disabled: ant === n, onclick: () => { S.tema.indikatorer.forEach(i => S.skjult.delete(i.kode)); endret(); $('velgerTekst').focus(); } }, 'Vis alle'),
+    ...S.tema.indikatorer.map(i => {
+      const paa = !S.skjult.has(i.kode), inn = el('input', { type: 'checkbox', 'data-kode': i.kode, disabled: paa && ant <= MIN_VALGT });
+      inn.checked = paa;
+      inn.addEventListener('change', () => {
+        if (paa) S.skjult.add(i.kode); else S.skjult.delete(i.kode);
+        if (S.skjult.has(S.valgt)) S.valgt = null;
+        endret(); $('meny').querySelector(`[data-kode="${i.kode}"]`).focus({ preventScroll: true });
+      });
+      return el('label', {}, inn, `${i.kode} ${i.navn}`);
+    }));
+}
+function endret(animer = true) {
+  if (S.filter && !aktive().some(passerFilter)) S.filter = null;
+  const topp = $('meny').scrollTop; tegnVelger(); $('meny').scrollTop = topp; tegnRadar(animer); tegnPanel(); tegnTabell();
+}
+function settTema(t, fokus) {
+  S.tema = t; S.valgt = null; S.filter = null;
+  $('kort').style.setProperty('--tema', t.bakgrunn);
+  $('tittel').textContent = t.tittel;
+  [...$('faner').children].forEach(b => { const p = b.dataset.id === t.id; b.setAttribute('aria-selected', p); b.tabIndex = p ? 0 : -1; if (p && fokus) b.focus(); });
+  endret();
+}
+function settVisning(tabell) {
+  S.tabell = tabell;
+  $('visDiagram').setAttribute('aria-pressed', !tabell); $('visTabell').setAttribute('aria-pressed', tabell);
+  $('scene').hidden = tabell; $('zoomLabel').hidden = tabell; $('innhold').classList.toggle('tabell', tabell);
+  endret(false);
+}
+D.temaer.forEach((t, k) => $('faner').append(el('button', { type: 'button', role: 'tab', 'data-id': t.id, 'aria-controls': 'innhold',
+  onclick: () => settTema(t),
+  onkeydown: e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) settTema(D.temaer[(k + d + D.temaer.length) % D.temaer.length], true); }
+}, t.tittel.replace(' bærekraft', '').replace('Klima- og miljømessig', 'Klima og miljø'))));
+if (param.get('meny') === '0') $('faner').hidden = true;
+[[D.sammenligning, FARGE.norge], [D.region, FARGE.region]].forEach(([navn, f]) => {
+  const s = sv('svg', { width: 30, height: 12, 'aria-hidden': 'true' });
+  sv('line', { x1: 0, x2: 30, y1: 6, y2: 6, 'stroke-width': 3, style: `stroke:${f}` }, s); sv('circle', { cx: 15, cy: 6, r: 5, style: `fill:${f}` }, s);
+  $('legende').append(el('span', {}, s, navn));
+});
+$('visDiagram').onclick = () => settVisning(false);
+$('visTabell').onclick = () => settVisning(true);
+$('zoom').onchange = e => { S.zoom = e.target.checked; tegnRadar(false); };
+document.addEventListener('click', e => { if (e.target.isConnected && !$('velger').contains(e.target)) $('velger').open = false; });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if ($('velger').open) { $('velger').open = false; $('velgerTekst').focus(); }
+  else if (S.hover != null) settHover(null);
+  else if (S.valgt) velg(S.valgt);
+});
+$('fot').append('Kilde: ', el('a', { href: D.kildeUrl, target: '_blank', rel: 'noopener' }, D.kilde), '. Prototype.');
+
+settTema(S.tema); settVisning(false);
+
+let forrigeB = 0;
+new ResizeObserver(() => { const b = $('scene').clientWidth; if (b && b !== forrigeB) { forrigeB = b; tegnRadar(false); } }).observe($('scene'));
+// Gir siden som bygger inn barometeret beskjed om høyden, slik at iframen kan tilpasses
+if (parent !== window) new ResizeObserver(() => parent.postMessage({ type: 'barometer-hoyde', hoyde: Math.ceil($('kort').getBoundingClientRect().height) }, '*')).observe($('kort'));
+})();
+</script>
+</body>
+</html>
