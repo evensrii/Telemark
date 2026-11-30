@@ -39,7 +39,6 @@ Scripts are developed interactively: they're run cell-by-cell in a Jupyter/VS Co
 
 - **Run a single dataset script**: `python "Python/Queries/<topic>/<script>.py"` from an activated `analyse` env, with the three env vars above set. Prints status ("New data detected..." / "No new data detected...") to stdout.
 - **Run the full pipeline**: `python "Python/Automatisering/Task scheduler/master_script.py"` — iterates the entire `SCRIPTS` list, writes one log file per task into `Python/Automatisering/Task scheduler/logs/`, and a master log `00_master_run.log`, then sends a summary email.
-- **React map app**: `cd "Egne applikasjoner/Pilot web-app kart" && npm start` (dev) / `npm run build` / `npm run deploy` (publishes to GitHub Pages under `kart-bedrifter`).
 - No linter, formatter, or test runner is configured for the Python code.
 
 ### Running Python from Claude Code (Windows)
