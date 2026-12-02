@@ -84,6 +84,7 @@ SCRIPTS = [
 
     ## Mobilitet og infrastruktur
     (os.path.join(PYTHON_PATH, "Queries/05_Mobilitet_og_infrastruktur/Pendling/pendling_per_kommune.py"), "Mobilitet og infrastruktur - Pendling per kommune"),
+    (os.path.join(PYTHON_PATH, "Queries/05_Mobilitet_og_infrastruktur/Pendling/nettopendling_etter_naering.py"), "Mobilitet og infrastruktur - Nettopendling etter naering"),
 
     ## Idrett, friluftsliv og frivillighet (husk, ingen komma i oppgavenavn)
     (os.path.join(PYTHON_PATH, "Queries/07_Idrett_friluftsliv_og_frivillighet/Friluftsliv/andel_jegere.py"), "Idrett friluftsliv og frivillighet - Jegere"),

@@ -1,0 +1,124 @@
+/// Sysselsatte etter bosted og arbeidssted, og nettopendling, per år, kommune og næring. Kilde: SSB tabell 13470, via Python/Queries/05_Mobilitet_og_infrastruktur/Pendling/nettopendling_etter_naering.py
+table Nettopendling
+	lineageTag: 67a2772c-49c6-413d-861b-db3eab0f5cc9
+
+	/// Sysselsatte etter arbeidssted minus sysselsatte etter bosted. Positive verdier betyr netto innpendling til kommunen i næringen, negative netto utpendling.
+	measure Nettopendling = SUM(Nettopendling[Nettopendling (antall)])
+		formatString: #,##0
+		lineageTag: 2abca423-437d-4de5-90da-9980641274a0
+
+	/// Sysselsatte personer som bor i kommunen (4. kvartal)
+	measure 'Sysselsatte etter bosted' = SUM(Nettopendling[Sysselsatte etter bosted (antall)])
+		formatString: #,##0
+		lineageTag: b952e6e7-d1c6-4ce7-8a5d-df4435655015
+
+	/// Sysselsatte personer som arbeider i kommunen (4. kvartal)
+	measure 'Sysselsatte etter arbeidssted' = SUM(Nettopendling[Sysselsatte etter arbeidssted (antall)])
+		formatString: #,##0
+		lineageTag: 81df1dae-dfc7-459e-b079-26d7815e93e4
+
+	/// Dynamisk diagramtittel med valgt kommune og år
+	measure Diagramtittel =
+			"Nettopendling " & SELECTEDVALUE ( Nettopendling[Kommune], "(flere kommuner)" )
+			    & " fordelt på næring. 4. kvartal " & SELECTEDVALUE ( Nettopendling[År], "(flere år)" )
+		isHidden
+		lineageTag: b232d9d0-fac5-44a3-b18b-42d2ed4ce24b
+
+	column År
+		dataType: int64
+		formatString: 0
+		lineageTag: 7188e047-eaa0-4ef8-a7d3-c54a21c188dc
+		summarizeBy: none
+		sourceColumn: År
+
+	column Kommunenummer
+		dataType: string
+		isHidden
+		lineageTag: 5d1d6e2a-5a9c-4bfe-b6fc-a33e6f993791
+		summarizeBy: none
+		sourceColumn: Kommunenummer
+
+	/// Telemark (fylket) eller kommune, 2024-inndeling med sammenslåtte tidsserier
+	column Kommune
+		dataType: string
+		lineageTag: 7cd919aa-1f28-4e9c-9b58-a78c1fa1935c
+		summarizeBy: none
+		sourceColumn: Kommune
+		sortByColumn: Kommunenummer
+
+	column NACE-kode
+		dataType: string
+		isHidden
+		lineageTag: f31f14cf-1559-48af-82bb-a1014aab18f3
+		summarizeBy: none
+		sourceColumn: NACE-kode
+
+	/// Næring, SSBs hovedgrupper (SN2007)
+	column Næring
+		dataType: string
+		lineageTag: 20d6bc2f-3790-4e1e-91a4-72c917b09cbb
+		summarizeBy: none
+		sourceColumn: Næring
+		sortByColumn: Næringsrekkefølge
+
+	column Næringsrekkefølge
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9586536f-fbfb-4ced-b03a-a09e0dd43e1d
+		summarizeBy: none
+		sourceColumn: Næringsrekkefølge
+
+	column 'Sysselsatte etter bosted (antall)'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: cb6d96ff-827a-4f87-acb4-74396f274777
+		summarizeBy: sum
+		sourceColumn: Sysselsatte etter bosted
+
+	column 'Sysselsatte etter arbeidssted (antall)'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 1e0bf33a-06e0-4ad2-a51d-a6a69dec660b
+		summarizeBy: sum
+		sourceColumn: Sysselsatte etter arbeidssted
+
+	column 'Nettopendling (antall)'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 85b533d8-85bf-49a8-a312-9b36df93f82c
+		summarizeBy: sum
+		sourceColumn: Nettopendling
+
+	partition Nettopendling = m
+		mode: import
+		source =
+				let
+				    // CSV published by the Python ETL pipeline to GitHub
+				    #"Hentet CSV fra GitHub" = Csv.Document(
+				        Web.Contents("https://raw.githubusercontent.com/evensrii/Telemark/main/Data/05_Mobilitet%20og%20infrastruktur/Pendling/nettopendling_etter_naering.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ),
+				    #"Forfremmet overskrifter" = Table.PromoteHeaders(#"Hentet CSV fra GitHub", [PromoteAllScalars = true]),
+				    #"Endret datatyper" = Table.TransformColumnTypes(
+				        #"Forfremmet overskrifter",
+				        {
+				            {"År", Int64.Type},
+				            {"Kommunenummer", type text},
+				            {"Kommune", type text},
+				            {"NACE-kode", type text},
+				            {"Næring", type text},
+				            {"Næringsrekkefølge", Int64.Type},
+				            {"Sysselsatte etter bosted", Int64.Type},
+				            {"Sysselsatte etter arbeidssted", Int64.Type},
+				            {"Nettopendling", Int64.Type}
+				        }
+				    )
+				in
+				    #"Endret datatyper"
+
+	annotation PBI_ResultType = Table
+
