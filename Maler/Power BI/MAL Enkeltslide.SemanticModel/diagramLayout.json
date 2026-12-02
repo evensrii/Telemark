@@ -1,0 +1,71 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 6197.8428821563721
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 636,
+            "y": 7145.8428821563721
+          },
+          "nodeIndex": "Måltabell",
+          "nodeLineageTag": "c368c39f-3dd1-4fd4-92f6-3a3c76b012df",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 881,
+            "y": 6582.23638343811
+          },
+          "nodeIndex": "Kommunetabell",
+          "nodeLineageTag": "935bb6c6-b9cf-40fe-be62-09581d9715af",
+          "size": {
+            "height": 421,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 588,
+            "y": 6583.7849369049072
+          },
+          "nodeIndex": "Befolkning_historisk_og_framskrevet",
+          "nodeLineageTag": "2d1e733c-91c7-476e-aadc-ee3db89714b7",
+          "size": {
+            "height": 366,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {},
+          "nodeIndex": "Kontaktpersoner",
+          "nodeLineageTag": "1d53b7f4-d59a-48ea-b563-4120d19b8ca6",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Alle tabeller",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Alle tabeller",
+  "defaultDiagram": "Alle tabeller"
+}

@@ -1,0 +1,166 @@
+table Måltabell
+	lineageTag: c368c39f-3dd1-4fd4-92f6-3a3c76b012df
+
+	measure Historisk =
+			
+			VAR SisteHistoriskeAar =
+			    CALCULATE (
+			        MAXX (
+			            Befolkning_historisk_og_framskrevet,
+			            YEAR ( Befolkning_historisk_og_framskrevet[År] )
+			        ),
+			        REMOVEFILTERS ( Befolkning_historisk_og_framskrevet[År] ),
+			        Befolkning_historisk_og_framskrevet[Type] = "Historisk"
+			    )
+			VAR GjeldendeAar =
+			    YEAR ( SELECTEDVALUE ( Befolkning_historisk_og_framskrevet[År] ) )
+			VAR HistoriskVerdi =
+			    CALCULATE (
+			        SUM ( Befolkning_historisk_og_framskrevet[Personer] ),
+			        Befolkning_historisk_og_framskrevet[Type] = "Historisk"
+			    )
+			RETURN
+			    IF ( GjeldendeAar <= SisteHistoriskeAar, HistoriskVerdi )
+		formatString: #,0
+		lineageTag: 5f8e5cd9-c27e-412f-9a3c-900ed742fa76
+
+	measure Framskrevet =
+			
+			VAR SisteHistoriskeAar =
+			    CALCULATE (
+			        MAXX (
+			            Befolkning_historisk_og_framskrevet,
+			            YEAR ( Befolkning_historisk_og_framskrevet[År] )
+			        ),
+			        REMOVEFILTERS ( Befolkning_historisk_og_framskrevet[År] ),
+			        Befolkning_historisk_og_framskrevet[Type] = "Historisk"
+			    )
+			VAR GjeldendeAar =
+			    YEAR ( SELECTEDVALUE ( Befolkning_historisk_og_framskrevet[År] ) )
+			VAR Projeksjon =
+			    CALCULATE (
+			        SUM ( Befolkning_historisk_og_framskrevet[Personer] ),
+			        Befolkning_historisk_og_framskrevet[Type] = "Hovedalternativet (MMMM)"
+			    )
+			VAR HistoriskVerdi =
+			    CALCULATE (
+			        SUM ( Befolkning_historisk_og_framskrevet[Personer] ),
+			        Befolkning_historisk_og_framskrevet[Type] = "Historisk"
+			    )
+			RETURN
+			SWITCH (
+			    TRUE (),
+			    GjeldendeAar < SisteHistoriskeAar, BLANK (),
+			    GjeldendeAar = SisteHistoriskeAar, HistoriskVerdi,
+			    Projeksjon
+			)
+		formatString: #,0
+		lineageTag: 4c2cafef-bda4-4d0a-94a4-7fdf3db70bc8
+
+	measure Befolkningsendring =
+			
+			VAR SisteHistoriskeAar =
+			    CALCULATE (
+			        MAXX (
+			            Befolkning_historisk_og_framskrevet,
+			            YEAR ( Befolkning_historisk_og_framskrevet[År] )
+			        ),
+			        REMOVEFILTERS ( Befolkning_historisk_og_framskrevet[År] ),
+			        Befolkning_historisk_og_framskrevet[Type] = "Historisk"
+			    )
+			VAR SisteFramskrevetAar =
+			    CALCULATE (
+			        MAXX (
+			            Befolkning_historisk_og_framskrevet,
+			            YEAR ( Befolkning_historisk_og_framskrevet[År] )
+			        ),
+			        REMOVEFILTERS ( Befolkning_historisk_og_framskrevet[År] ),
+			        Befolkning_historisk_og_framskrevet[Type] = "Hovedalternativet (MMMM)"
+			    )
+			VAR Startverdi =
+			    CALCULATE (
+			        SUM ( Befolkning_historisk_og_framskrevet[Personer] ),
+			        REMOVEFILTERS ( Befolkning_historisk_og_framskrevet[År] ),
+			        Befolkning_historisk_og_framskrevet[Type] = "Historisk",
+			        YEAR ( Befolkning_historisk_og_framskrevet[År] ) = SisteHistoriskeAar
+			    )
+			VAR Sluttverdi =
+			    CALCULATE (
+			        SUM ( Befolkning_historisk_og_framskrevet[Personer] ),
+			        REMOVEFILTERS ( Befolkning_historisk_og_framskrevet[År] ),
+			        Befolkning_historisk_og_framskrevet[Type] = "Hovedalternativet (MMMM)",
+			        YEAR ( Befolkning_historisk_og_framskrevet[År] ) = SisteFramskrevetAar
+			    )
+			RETURN
+			    Sluttverdi - Startverdi
+		formatString: +#,##0;-#,##0;0
+		lineageTag: ef616024-7996-44b3-87e2-c4b9d29e8d0d
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Befolkningsendring %' =
+			
+			VAR SisteHistoriskeAar =
+			    CALCULATE (
+			        MAXX (
+			            Befolkning_historisk_og_framskrevet,
+			            YEAR ( Befolkning_historisk_og_framskrevet[År] )
+			        ),
+			        REMOVEFILTERS ( Befolkning_historisk_og_framskrevet[År] ),
+			        Befolkning_historisk_og_framskrevet[Type] = "Historisk"
+			    )
+			VAR SisteFramskrevetAar =
+			    CALCULATE (
+			        MAXX (
+			            Befolkning_historisk_og_framskrevet,
+			            YEAR ( Befolkning_historisk_og_framskrevet[År] )
+			        ),
+			        REMOVEFILTERS ( Befolkning_historisk_og_framskrevet[År] ),
+			        Befolkning_historisk_og_framskrevet[Type] = "Hovedalternativet (MMMM)"
+			    )
+			VAR Startverdi =
+			    CALCULATE (
+			        SUM ( Befolkning_historisk_og_framskrevet[Personer] ),
+			        REMOVEFILTERS ( Befolkning_historisk_og_framskrevet[År] ),
+			        Befolkning_historisk_og_framskrevet[Type] = "Historisk",
+			        YEAR ( Befolkning_historisk_og_framskrevet[År] ) = SisteHistoriskeAar
+			    )
+			VAR Sluttverdi =
+			    CALCULATE (
+			        SUM ( Befolkning_historisk_og_framskrevet[Personer] ),
+			        REMOVEFILTERS ( Befolkning_historisk_og_framskrevet[År] ),
+			        Befolkning_historisk_og_framskrevet[Type] = "Hovedalternativet (MMMM)",
+			        YEAR ( Befolkning_historisk_og_framskrevet[År] ) = SisteFramskrevetAar
+			    )
+			RETURN
+			    DIVIDE ( Sluttverdi - Startverdi, Startverdi )
+		formatString: +0.0 %;-0.0 %;0.0 %
+		lineageTag: a723a54a-fea8-467f-8cee-e3b13e8f9a84
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure Dummy_tomt_kort_ikke_slett = ""
+		lineageTag: 7ca6a929-f414-41a9-b5c0-7e2230ffe579
+
+	column 'Skjul denne kolonnen'
+		dataType: string
+		isHidden
+		lineageTag: 8f649b3d-0a07-4c45-bed3-947b4a4a806c
+		summarizeBy: none
+		sourceColumn: Skjul denne kolonnen
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Måltabell = m
+		mode: import
+		source =
+				let
+				    Kilde = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Skjul denne kolonnen" = _t]),
+				    #"Endret type" = Table.TransformColumnTypes(Kilde,{{"Skjul denne kolonnen", type text}})
+				in
+				    #"Endret type"
+
+	annotation PBI_ResultType = Table
+

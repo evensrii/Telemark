@@ -1,0 +1,86 @@
+table Befolkning_historisk_og_framskrevet
+	lineageTag: 2d1e733c-91c7-476e-aadc-ee3db89714b7
+
+	column Kommunenummer
+		dataType: string
+		lineageTag: 25864f82-19e3-44f3-a556-cf9a003a8369
+		summarizeBy: none
+		sourceColumn: Kommunenummer
+
+		annotation SummarizationSetBy = Automatic
+
+	column Kommune
+		dataType: string
+		lineageTag: d7e2d2ae-286d-480a-b4f4-95c4d11187da
+		summarizeBy: none
+		sourceColumn: Kommune
+
+		annotation SummarizationSetBy = Automatic
+
+	column Aldersgruppe
+		dataType: string
+		lineageTag: 07931e99-8710-465d-86b9-6771b929ac0e
+		summarizeBy: none
+		sourceColumn: Aldersgruppe
+
+		annotation SummarizationSetBy = Automatic
+
+	column År
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 02550631-f2d0-41fa-ad78-dc2e7c3decba
+		summarizeBy: none
+		sourceColumn: År
+
+		variation Variasjon
+			isDefault
+			relationship: cbf8245b-8662-47a7-af3c-f9bc74c77f30
+			defaultHierarchy: LocalDateTable_c56e5c69-b872-477e-b412-86a4f3a62c2f.Datohierarki
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Type
+		dataType: string
+		lineageTag: 41e39124-f74d-44e6-8efe-9084a2f7c7ee
+		summarizeBy: none
+		sourceColumn: Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Personer
+		dataType: int64
+		formatString: 0
+		lineageTag: 7eedc1bd-ef93-4fce-b9d7-b0e130936899
+		summarizeBy: sum
+		sourceColumn: Personer
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortColumn
+		dataType: int64
+		formatString: 0
+		lineageTag: 53a7aa34-719b-4169-8036-d340be5b1436
+		summarizeBy: sum
+		sourceColumn: SortColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Befolkning_historisk_og_framskrevet = m
+		mode: import
+		source =
+				let
+				  Kilde = Csv.Document(Web.Contents("https://raw.githubusercontent.com/evensrii/Telemark/refs/heads/main/Data/01_Befolkning/Befolkningsframskrivinger/befolkning_historisk_og_framskrevet.csv"), [Delimiter = ",", Columns = 7, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Forfremmede overskrifter" = Table.PromoteHeaders(Kilde, [PromoteAllScalars = true]),
+				  #"Endret kolonnetype" = Table.TransformColumnTypes(#"Forfremmede overskrifter", {{"Kommunenummer", Int64.Type}, {"Kommune", type text}, {"Alder", type text}, {"År", type date}, {"Type", type text}, {"Personer", Int64.Type}, {"SortColumn", Int64.Type}}, "no"),
+				    #"Endret type" = Table.TransformColumnTypes(#"Endret kolonnetype",{{"Kommunenummer", type text}}),
+				    #"Kolonner med nye navn" = Table.RenameColumns(#"Endret type",{{"Alder", "Aldersgruppe"}}),
+				    #"Filtrerte rader" = Table.SelectRows(#"Kolonner med nye navn", each ([Type] = "Historisk" or [Type] = "Hovedalternativet (MMMM)"))
+				in
+				  #"Filtrerte rader"
+
+	annotation PBI_NavigationStepName = Navigasjon
+
+	annotation PBI_ResultType = Table
+

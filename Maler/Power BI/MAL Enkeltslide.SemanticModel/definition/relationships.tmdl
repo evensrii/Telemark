@@ -1,0 +1,5 @@
+relationship cbf8245b-8662-47a7-af3c-f9bc74c77f30
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Befolkning_historisk_og_framskrevet.År
+	toColumn: LocalDateTable_c56e5c69-b872-477e-b412-86a4f3a62c2f.Date
+

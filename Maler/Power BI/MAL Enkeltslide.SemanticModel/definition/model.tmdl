@@ -1,0 +1,23 @@
+model Model
+	culture: nb-NO
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: nb-NO
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Måltabell","Kommunetabell","Befolkning_historisk_og_framskrevet","Kontaktpersoner"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DateTableTemplate_1d12429f-ef53-4fdf-8c55-9b0eb9400f65
+ref table Måltabell
+ref table Kommunetabell
+ref table Befolkning_historisk_og_framskrevet
+ref table LocalDateTable_c56e5c69-b872-477e-b412-86a4f3a62c2f
+ref table Kontaktpersoner
+
+ref cultureInfo nb-NO
+

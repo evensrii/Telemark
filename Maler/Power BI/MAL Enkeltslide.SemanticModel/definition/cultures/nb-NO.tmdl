@@ -1,0 +1,1097 @@
+cultureInfo nb-NO
+
+	linguisticMetadata =
+			{
+			  "Version": "4.1.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "måltabell": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Måltabell"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "måltabell": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "måltabell.skjul_denne_kolonnen": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Måltabell",
+			          "ConceptualProperty": "Skjul denne kolonnen"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "skjul denne kolonnen": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "kommunetabell": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Kommunetabell"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "kommunetabell": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "kommunetabell.kommuner_2023": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Kommunetabell",
+			          "ConceptualProperty": "Kommuner 2023"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "kommuner 2023": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "kommunetabell.kommunenr_2023": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Kommunetabell",
+			          "ConceptualProperty": "Kommunenr 2023"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "kommunenr 2023": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "kommunetabell.kommunenavn_2023": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Kommunetabell",
+			          "ConceptualProperty": "Kommunenavn 2023"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "kommunenavn 2023": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "kommunetabell.kommuner_2024": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Kommunetabell",
+			          "ConceptualProperty": "Kommuner 2024"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "kommuner 2024": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "kommunetabell.kommunenr_2024": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Kommunetabell",
+			          "ConceptualProperty": "Kommunenr 2024"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "kommunenr 2024": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "kommunetabell.kommunenavn_2024": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Kommunetabell",
+			          "ConceptualProperty": "Kommunenavn 2024"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "kommunenavn 2024": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "kommunetabell.fylke_2023": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Kommunetabell",
+			          "ConceptualProperty": "Fylke 2023"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "fylke 2023": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "kommunetabell.fylkesnr_2023": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Kommunetabell",
+			          "ConceptualProperty": "Fylkesnr 2023"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "fylkesnr 2023": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "kommunetabell.fylkesnavn_2023": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Kommunetabell",
+			          "ConceptualProperty": "Fylkesnavn 2023"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "fylkesnavn 2023": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "kommunetabell.fylke_2024": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Kommunetabell",
+			          "ConceptualProperty": "Fylke 2024"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "fylke 2024": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "kommunetabell.fylkesnr_2024": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Kommunetabell",
+			          "ConceptualProperty": "Fylkesnr 2024"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "fylkesnr 2024": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "kommunetabell.fylkesnavn_2024": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Kommunetabell",
+			          "ConceptualProperty": "Fylkesnavn 2024"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "fylkesnavn 2024": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "kommunetabell.fylkesnr_2019": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Kommunetabell",
+			          "ConceptualProperty": "Fylkesnr 2019"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "fylkesnr 2019": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "kommunetabell.alle_kommuner": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Kommunetabell",
+			          "ConceptualProperty": "Alle kommuner"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "alle kommuner": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "kommunetabell.alle_kommunenr": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Kommunetabell",
+			          "ConceptualProperty": "Alle kommunenr"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "alle kommunenr": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "kommunetabell.alle_kommunenavn": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Kommunetabell",
+			          "ConceptualProperty": "Alle kommunenavn"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "alle kommunenavn": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "kommunetabell.alle_kommunenavn_uten_parente": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Kommunetabell",
+			          "ConceptualProperty": "Alle kommunenavn uten parentes"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "alle kommunenavn uten parente": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "kommunetabell.region": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Kommunetabell",
+			          "ConceptualProperty": "Region"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "region": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "location": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.818
+			          }
+			        },
+			        {
+			          "province": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "area": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "district": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "section": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "zone": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "continent": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        }
+			      ]
+			    }
+			  },
+			  "Relationships": {
+			    "kommunetabell_has_region": {
+			      "Binding": {
+			        "ConceptualEntity": "Kommunetabell"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "kommunetabell": {
+			          "Target": {
+			            "Entity": "kommunetabell"
+			          }
+			        },
+			        "kommunetabell.region": {
+			          "Target": {
+			            "Entity": "kommunetabell.region"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "kommunetabell"
+			            },
+			            "Object": {
+			              "Role": "kommunetabell.region"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "kommunetabells_have_regions"
+			        }
+			      ]
+			    },
+			    "kommunetabell_has_alle_kommunenavn_uten_parente": {
+			      "Binding": {
+			        "ConceptualEntity": "Kommunetabell"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "kommunetabell": {
+			          "Target": {
+			            "Entity": "kommunetabell"
+			          }
+			        },
+			        "kommunetabell.alle_kommunenavn_uten_parente": {
+			          "Target": {
+			            "Entity": "kommunetabell.alle_kommunenavn_uten_parente"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "kommunetabell"
+			            },
+			            "Object": {
+			              "Role": "kommunetabell.alle_kommunenavn_uten_parente"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "kommunetabells_have_alle_kommunenavn_uten_parentes"
+			        }
+			      ]
+			    },
+			    "kommunetabell_has_alle_kommunenavn": {
+			      "Binding": {
+			        "ConceptualEntity": "Kommunetabell"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "kommunetabell": {
+			          "Target": {
+			            "Entity": "kommunetabell"
+			          }
+			        },
+			        "kommunetabell.alle_kommunenavn": {
+			          "Target": {
+			            "Entity": "kommunetabell.alle_kommunenavn"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "kommunetabell"
+			            },
+			            "Object": {
+			              "Role": "kommunetabell.alle_kommunenavn"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "kommunetabells_have_alle_kommunenavns"
+			        }
+			      ]
+			    },
+			    "kommunetabell_has_alle_kommunenr": {
+			      "Binding": {
+			        "ConceptualEntity": "Kommunetabell"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "kommunetabell": {
+			          "Target": {
+			            "Entity": "kommunetabell"
+			          }
+			        },
+			        "kommunetabell.alle_kommunenr": {
+			          "Target": {
+			            "Entity": "kommunetabell.alle_kommunenr"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "kommunetabell"
+			            },
+			            "Object": {
+			              "Role": "kommunetabell.alle_kommunenr"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "kommunetabells_have_alle_kommunenrs"
+			        }
+			      ]
+			    },
+			    "kommunetabell_has_alle_kommuner": {
+			      "Binding": {
+			        "ConceptualEntity": "Kommunetabell"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "kommunetabell": {
+			          "Target": {
+			            "Entity": "kommunetabell"
+			          }
+			        },
+			        "kommunetabell.alle_kommuner": {
+			          "Target": {
+			            "Entity": "kommunetabell.alle_kommuner"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "kommunetabell"
+			            },
+			            "Object": {
+			              "Role": "kommunetabell.alle_kommuner"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "kommunetabells_have_alle_kommuners"
+			        }
+			      ]
+			    },
+			    "kommunetabell_has_fylkesnr_2019": {
+			      "Binding": {
+			        "ConceptualEntity": "Kommunetabell"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "kommunetabell": {
+			          "Target": {
+			            "Entity": "kommunetabell"
+			          }
+			        },
+			        "kommunetabell.fylkesnr_2019": {
+			          "Target": {
+			            "Entity": "kommunetabell.fylkesnr_2019"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "kommunetabell"
+			            },
+			            "Object": {
+			              "Role": "kommunetabell.fylkesnr_2019"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "kommunetabells_have_fylkesnr_2019"
+			        }
+			      ]
+			    },
+			    "kommunetabell_has_fylkesnavn_2024": {
+			      "Binding": {
+			        "ConceptualEntity": "Kommunetabell"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "kommunetabell": {
+			          "Target": {
+			            "Entity": "kommunetabell"
+			          }
+			        },
+			        "kommunetabell.fylkesnavn_2024": {
+			          "Target": {
+			            "Entity": "kommunetabell.fylkesnavn_2024"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "kommunetabell"
+			            },
+			            "Object": {
+			              "Role": "kommunetabell.fylkesnavn_2024"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "kommunetabells_have_fylkesnavn_2024"
+			        }
+			      ]
+			    },
+			    "kommunetabell_has_fylkesnr_2024": {
+			      "Binding": {
+			        "ConceptualEntity": "Kommunetabell"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "kommunetabell": {
+			          "Target": {
+			            "Entity": "kommunetabell"
+			          }
+			        },
+			        "kommunetabell.fylkesnr_2024": {
+			          "Target": {
+			            "Entity": "kommunetabell.fylkesnr_2024"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "kommunetabell"
+			            },
+			            "Object": {
+			              "Role": "kommunetabell.fylkesnr_2024"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "kommunetabells_have_fylkesnr_2024"
+			        }
+			      ]
+			    },
+			    "kommunetabell_has_fylke_2024": {
+			      "Binding": {
+			        "ConceptualEntity": "Kommunetabell"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "kommunetabell": {
+			          "Target": {
+			            "Entity": "kommunetabell"
+			          }
+			        },
+			        "kommunetabell.fylke_2024": {
+			          "Target": {
+			            "Entity": "kommunetabell.fylke_2024"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "kommunetabell"
+			            },
+			            "Object": {
+			              "Role": "kommunetabell.fylke_2024"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "kommunetabells_have_fylke_2024"
+			        }
+			      ]
+			    },
+			    "kommunetabell_has_fylkesnavn_2023": {
+			      "Binding": {
+			        "ConceptualEntity": "Kommunetabell"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "kommunetabell": {
+			          "Target": {
+			            "Entity": "kommunetabell"
+			          }
+			        },
+			        "kommunetabell.fylkesnavn_2023": {
+			          "Target": {
+			            "Entity": "kommunetabell.fylkesnavn_2023"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "kommunetabell"
+			            },
+			            "Object": {
+			              "Role": "kommunetabell.fylkesnavn_2023"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "kommunetabells_have_fylkesnavn_2023"
+			        }
+			      ]
+			    },
+			    "kommunetabell_has_fylkesnr_2023": {
+			      "Binding": {
+			        "ConceptualEntity": "Kommunetabell"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "kommunetabell": {
+			          "Target": {
+			            "Entity": "kommunetabell"
+			          }
+			        },
+			        "kommunetabell.fylkesnr_2023": {
+			          "Target": {
+			            "Entity": "kommunetabell.fylkesnr_2023"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "kommunetabell"
+			            },
+			            "Object": {
+			              "Role": "kommunetabell.fylkesnr_2023"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "kommunetabells_have_fylkesnr_2023"
+			        }
+			      ]
+			    },
+			    "kommunetabell_has_fylke_2023": {
+			      "Binding": {
+			        "ConceptualEntity": "Kommunetabell"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "kommunetabell": {
+			          "Target": {
+			            "Entity": "kommunetabell"
+			          }
+			        },
+			        "kommunetabell.fylke_2023": {
+			          "Target": {
+			            "Entity": "kommunetabell.fylke_2023"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "kommunetabell"
+			            },
+			            "Object": {
+			              "Role": "kommunetabell.fylke_2023"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "kommunetabells_have_fylke_2023"
+			        }
+			      ]
+			    },
+			    "kommunetabell_has_kommunenavn_2024": {
+			      "Binding": {
+			        "ConceptualEntity": "Kommunetabell"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "kommunetabell": {
+			          "Target": {
+			            "Entity": "kommunetabell"
+			          }
+			        },
+			        "kommunetabell.kommunenavn_2024": {
+			          "Target": {
+			            "Entity": "kommunetabell.kommunenavn_2024"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "kommunetabell"
+			            },
+			            "Object": {
+			              "Role": "kommunetabell.kommunenavn_2024"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "kommunetabells_have_kommunenavn_2024"
+			        }
+			      ]
+			    },
+			    "kommunetabell_has_kommunenr_2024": {
+			      "Binding": {
+			        "ConceptualEntity": "Kommunetabell"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "kommunetabell": {
+			          "Target": {
+			            "Entity": "kommunetabell"
+			          }
+			        },
+			        "kommunetabell.kommunenr_2024": {
+			          "Target": {
+			            "Entity": "kommunetabell.kommunenr_2024"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "kommunetabell"
+			            },
+			            "Object": {
+			              "Role": "kommunetabell.kommunenr_2024"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "kommunetabells_have_kommunenr_2024"
+			        }
+			      ]
+			    },
+			    "kommunetabell_has_kommuner_2024": {
+			      "Binding": {
+			        "ConceptualEntity": "Kommunetabell"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "kommunetabell": {
+			          "Target": {
+			            "Entity": "kommunetabell"
+			          }
+			        },
+			        "kommunetabell.kommuner_2024": {
+			          "Target": {
+			            "Entity": "kommunetabell.kommuner_2024"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "kommunetabell"
+			            },
+			            "Object": {
+			              "Role": "kommunetabell.kommuner_2024"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "kommunetabells_have_kommuner_2024"
+			        }
+			      ]
+			    },
+			    "kommunetabell_has_kommunenavn_2023": {
+			      "Binding": {
+			        "ConceptualEntity": "Kommunetabell"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "kommunetabell": {
+			          "Target": {
+			            "Entity": "kommunetabell"
+			          }
+			        },
+			        "kommunetabell.kommunenavn_2023": {
+			          "Target": {
+			            "Entity": "kommunetabell.kommunenavn_2023"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "kommunetabell"
+			            },
+			            "Object": {
+			              "Role": "kommunetabell.kommunenavn_2023"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "kommunetabells_have_kommunenavn_2023"
+			        }
+			      ]
+			    },
+			    "kommunetabell_has_kommunenr_2023": {
+			      "Binding": {
+			        "ConceptualEntity": "Kommunetabell"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "kommunetabell": {
+			          "Target": {
+			            "Entity": "kommunetabell"
+			          }
+			        },
+			        "kommunetabell.kommunenr_2023": {
+			          "Target": {
+			            "Entity": "kommunetabell.kommunenr_2023"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "kommunetabell"
+			            },
+			            "Object": {
+			              "Role": "kommunetabell.kommunenr_2023"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "kommunetabells_have_kommunenr_2023"
+			        }
+			      ]
+			    },
+			    "kommunetabell_has_kommuner_2023": {
+			      "Binding": {
+			        "ConceptualEntity": "Kommunetabell"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "kommunetabell": {
+			          "Target": {
+			            "Entity": "kommunetabell"
+			          }
+			        },
+			        "kommunetabell.kommuner_2023": {
+			          "Target": {
+			            "Entity": "kommunetabell.kommuner_2023"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "kommunetabell"
+			            },
+			            "Object": {
+			              "Role": "kommunetabell.kommuner_2023"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "kommunetabells_have_kommuner_2023"
+			        }
+			      ]
+			    },
+			    "måltabell_has_eksempelmål": {
+			      "Binding": {
+			        "ConceptualEntity": "Måltabell"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "måltabell": {
+			          "Target": {
+			            "Entity": "måltabell"
+			          }
+			        },
+			        "måltabell.eksempelmål": {
+			          "Target": {
+			            "Entity": "måltabell.eksempelmål"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "måltabell"
+			            },
+			            "Object": {
+			              "Role": "måltabell.eksempelmål"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "måltabells_have_eksempelmål"
+			        }
+			      ]
+			    },
+			    "kommunetabell_in_region": {
+			      "Binding": {
+			        "ConceptualEntity": "Kommunetabell"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "kommunetabell": {
+			          "Target": {
+			            "Entity": "kommunetabell"
+			          }
+			        },
+			        "kommunetabell.region": {
+			          "Target": {
+			            "Entity": "kommunetabell.region"
+			          }
+			        }
+			      },
+			      "SemanticSlots": {
+			        "Where": {
+			          "Role": "kommunetabell.region"
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Preposition": {
+			            "Subject": {
+			              "Role": "kommunetabell"
+			            },
+			            "Prepositions": [
+			              {
+			                "in": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "kommunetabell.region"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "kommunetabells_are_in_regions"
+			        }
+			      ]
+			    }
+			  },
+			  "Agents": {
+			    "Internal": {
+			      "Version": "1.1.0"
+			    }
+			  }
+			}
+		contentType: json
+

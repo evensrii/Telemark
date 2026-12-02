@@ -1,0 +1,167 @@
+table Kommunetabell
+	lineageTag: 935bb6c6-b9cf-40fe-be62-09581d9715af
+
+	column 'Kommuner 2023'
+		dataType: string
+		lineageTag: e21c1895-d23e-4cc2-9483-e58e098bbd61
+		summarizeBy: none
+		sourceColumn: Kommuner 2023
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Kommunenr 2023'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9aa9b3e9-dd14-418c-8e9d-7e88ddc4c987
+		summarizeBy: sum
+		sourceColumn: Kommunenr 2023
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Kommunenavn 2023'
+		dataType: string
+		lineageTag: 3a7f864f-bb9a-4a8b-b4c1-30b7376ded25
+		summarizeBy: none
+		sourceColumn: Kommunenavn 2023
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Kommuner 2024'
+		dataType: string
+		lineageTag: 50fcb22c-cd00-489c-947a-58893a53e380
+		summarizeBy: none
+		sourceColumn: Kommuner 2024
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Kommunenr 2024'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4607d007-5a53-469b-943f-e60a9b3883f6
+		summarizeBy: sum
+		sourceColumn: Kommunenr 2024
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Kommunenavn 2024'
+		dataType: string
+		lineageTag: 9987c53b-6ccb-40dc-a9c2-b564c341769b
+		summarizeBy: none
+		sourceColumn: Kommunenavn 2024
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fylke 2023'
+		dataType: string
+		lineageTag: c9189f2a-c6af-4909-9f49-8179393bd0f2
+		summarizeBy: none
+		sourceColumn: Fylke 2023
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fylkesnr 2023'
+		dataType: int64
+		formatString: 0
+		lineageTag: b13f6a7b-6d6c-4a57-963d-99cf86f4b722
+		summarizeBy: sum
+		sourceColumn: Fylkesnr 2023
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fylkesnavn 2023'
+		dataType: string
+		lineageTag: de96e1d1-3aba-4810-8432-a89b38a0daee
+		summarizeBy: none
+		sourceColumn: Fylkesnavn 2023
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fylke 2024'
+		dataType: string
+		lineageTag: 2c22c4ba-3d2e-4a30-b000-5296966bfa31
+		summarizeBy: none
+		sourceColumn: Fylke 2024
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fylkesnr 2024'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3985ab9a-d295-4578-9b1f-e5933c082c50
+		summarizeBy: sum
+		sourceColumn: Fylkesnr 2024
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fylkesnavn 2024'
+		dataType: string
+		lineageTag: fd7db133-7562-4efc-a36f-c58b84777666
+		summarizeBy: none
+		sourceColumn: Fylkesnavn 2024
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fylkesnr 2019'
+		dataType: int64
+		formatString: 0
+		lineageTag: ac663446-5c0a-4e51-ba8c-e6b2c11654bd
+		summarizeBy: sum
+		sourceColumn: Fylkesnr 2019
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Alle kommuner'
+		dataType: string
+		lineageTag: c10c7d13-7a45-4f24-b1d1-bac96538d824
+		summarizeBy: none
+		sourceColumn: Alle kommuner
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Alle kommunenr'
+		dataType: int64
+		formatString: 0
+		lineageTag: fb26b20a-99c0-4603-acc7-47479c303ee9
+		summarizeBy: sum
+		sourceColumn: Alle kommunenr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Alle kommunenavn'
+		dataType: string
+		lineageTag: 50d813ba-d64e-4ae7-9ab6-70fdce39108f
+		summarizeBy: none
+		sourceColumn: Alle kommunenavn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Alle kommunenavn uten parentes'
+		dataType: string
+		lineageTag: e6e6bfb4-f58d-46eb-becb-2c18b4d7dbef
+		summarizeBy: none
+		sourceColumn: Alle kommunenavn uten parentes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 22803497-8ae4-482c-96c5-d6ad9e59a7b7
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Kommunetabell = m
+		mode: import
+		source =
+				let
+				    Kilde = Csv.Document(Web.Contents("https://github.com/evensrii/Telemark/raw/refs/heads/main/Maler/Kommunetabeller/kommunetabell%202024.csv"),[Delimiter=";", Columns=18, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Forfremmede overskrifter" = Table.PromoteHeaders(Kilde, [PromoteAllScalars=true]),
+				    #"Endret type" = Table.TransformColumnTypes(#"Forfremmede overskrifter",{{"Kommuner 2023", type text}, {"Kommunenr 2023", Int64.Type}, {"Kommunenavn 2023", type text}, {"Kommuner 2024", type text}, {"Kommunenr 2024", Int64.Type}, {"Kommunenavn 2024", type text}, {"Fylke 2023", type text}, {"Fylkesnr 2023", Int64.Type}, {"Fylkesnavn 2023", type text}, {"Fylke 2024", type text}, {"Fylkesnr 2024", Int64.Type}, {"Fylkesnavn 2024", type text}, {"Fylkesnr 2019", Int64.Type}, {"Alle kommuner", type text}, {"Alle kommunenr", Int64.Type}, {"Alle kommunenavn", type text}, {"Alle kommunenavn uten parentes", type text}, {"Region", type text}})
+				in
+				    #"Endret type"
+
+	annotation PBI_NavigationStepName = Navigasjon
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,62 @@
+table Kontaktpersoner
+	lineageTag: 1d53b7f4-d59a-48ea-b563-4120d19b8ca6
+
+	column Navn
+		dataType: string
+		lineageTag: 3397a620-fa43-4d00-ab36-2ba1330b9ce0
+		summarizeBy: none
+		sourceColumn: Navn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tittel
+		dataType: string
+		lineageTag: 990a54f6-2e66-4e0b-8abf-33d8ffeed3a1
+		summarizeBy: none
+		sourceColumn: Tittel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Epost
+		dataType: string
+		lineageTag: ab3c21d9-da13-42aa-ae4d-37f0eb56dc66
+		summarizeBy: none
+		sourceColumn: Epost
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bilde-URL
+		dataType: string
+		lineageTag: 7b3aaabc-5b25-4dde-8d84-2f3e2030a993
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: Bilde-URL
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nettside
+		dataType: string
+		lineageTag: 49638f09-fa03-43c7-9156-baa21df36c35
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: Nettside
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Kontaktpersoner = m
+		mode: import
+		source =
+				let
+				  Kilde = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("tdLLagIxFAbgVwkD7jTphW666oXWFqkUdSdSjp3T8ZhMIidxwAfySXyxnjhqW+jWxUAu/yTf/Mx0WgyWyDGRGgYuq92WS3UPEYtu8QyVDbJIHlJgBR7cZr9h2zc0SO4uocMa2H5tnEXtg+wvUlrFW2MqSov1XH+G2mCDPjKRmRziZu7C3NRA3jyQK5HNIPgENq3k7ODzvL2lc3UhsqrzeN25v+FSppmnl6uqmHWnxZMcrMbgPUY1IorIAhjttmVFDf5GZ4GO+6DmffB89IwSaMuSQQs7meXLnOtNAqN6gXVMDVL6o+6/jtuaJSbVo14cY2et+4AS8In1cfnTNDFZ9YZut1XjbIsN2X/YmHO6Rgc6HmNnrDrfJmJxtb9I7v14rYx78tgGSoZE0er3Yb+Yzb4B", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Navn = _t, Tittel = _t, Epost = _t, #"Bilde-URL" = _t]),
+				    #"Erstattet verdi" = Table.ReplaceValue(Kilde,"github","raw.githubusercontent",Replacer.ReplaceText,{"Bilde-URL"}),
+				    #"Erstattet verdi1" = Table.ReplaceValue(#"Erstattet verdi","/blob","",Replacer.ReplaceText,{"Bilde-URL"}),
+				    #"Egendefinert lagt til" = Table.AddColumn(#"Erstattet verdi1", "Nettside", each "telemarkfylke.no/kunnskap-om-telemark"),
+				    #"Endret type" = Table.TransformColumnTypes(#"Egendefinert lagt til",{{"Nettside", type text}}),
+				    #"Erstattet verdi2" = Table.ReplaceValue(#"Endret type","jpg","png",Replacer.ReplaceText,{"Bilde-URL"})
+				in
+				    #"Erstattet verdi2"
+
+	annotation PBI_NavigationStepName = Navigasjon
+
+	annotation PBI_ResultType = Table
+
