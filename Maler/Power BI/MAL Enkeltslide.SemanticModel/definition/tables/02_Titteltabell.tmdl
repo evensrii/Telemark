@@ -1,0 +1,26 @@
+table 02_Titteltabell
+	lineageTag: 11592d4f-3ae0-4940-809a-a0e7ca820380
+
+	measure Tittel = "Tittel_1"
+		lineageTag: bfdf3ee6-c6d5-4d39-8d20-da082ba0b3af
+
+	column 'Skjul denne kolonnen'
+		dataType: string
+		isHidden
+		lineageTag: 1c084106-1b83-4437-a8fa-0fc0e5ed0132
+		summarizeBy: none
+		sourceColumn: Skjul denne kolonnen
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 02_Titteltabell = m
+		mode: import
+		source =
+				let
+				    Kilde = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Skjul denne kolonnen" = _t]),
+				    #"Endret type" = Table.TransformColumnTypes(Kilde,{{"Skjul denne kolonnen", type text}})
+				in
+				    #"Endret type"
+

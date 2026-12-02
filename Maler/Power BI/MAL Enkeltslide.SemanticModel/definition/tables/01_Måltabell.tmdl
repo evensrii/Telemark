@@ -1,4 +1,4 @@
-table Måltabell
+table 01_Måltabell
 	lineageTag: c368c39f-3dd1-4fd4-92f6-3a3c76b012df
 
 	measure Historisk =
@@ -153,7 +153,7 @@ table Måltabell
 
 		annotation SummarizationSetBy = Automatic
 
-	partition Måltabell = m
+	partition 01_Måltabell = m
 		mode: import
 		source =
 				let

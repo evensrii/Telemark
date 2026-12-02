@@ -1,0 +1,31 @@
+table '03_Kommuner i Telemark'
+	lineageTag: a7e54835-fdc9-43d2-82f3-ab9c591abb2d
+
+	column Kommunenummer
+		dataType: string
+		lineageTag: 091bc3de-24f8-4f22-83c3-8c5af89dac2b
+		summarizeBy: none
+		sourceColumn: Kommunenummer
+
+		annotation SummarizationSetBy = Automatic
+
+	column Kommune
+		dataType: string
+		lineageTag: a76b6fa6-59d5-4aba-ab46-47b7935cab5d
+		summarizeBy: none
+		sourceColumn: Kommune
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '03_Kommuner i Telemark' = m
+		mode: import
+		source =
+				let
+				  Kilde = Csv.Document(Web.Contents("https://github.com/evensrii/Telemark/raw/refs/heads/main/Data/0_Annet/Korrespondansetabeller/kommuner_i_telemark.csv"), [Delimiter = ";", Columns = 2, QuoteStyle = QuoteStyle.None]),
+				  #"Forfremmede overskrifter" = Table.PromoteHeaders(Kilde, [PromoteAllScalars = true]),
+				  #"Endret kolonnetype" = Table.TransformColumnTypes(#"Forfremmede overskrifter", {{"Kommunenummer", Int64.Type}, {"Kommune", type text}}, "no"),
+				  #"Erstattet verdi" = Table.ReplaceValue(#"Endret kolonnetype", "�", "ø", Replacer.ReplaceText, {"Kommune"}),
+				  #"Endret kolonnetype 1" = Table.TransformColumnTypes(#"Erstattet verdi", {{"Kommunenummer", type text}})
+				in
+				  #"Endret kolonnetype 1"
+

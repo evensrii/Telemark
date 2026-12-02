@@ -5,39 +5,13 @@
       "ordinal": 0,
       "scrollPosition": {
         "x": 0,
-        "y": 6197.8428821563721
+        "y": 6369
       },
       "nodes": [
         {
           "location": {
-            "x": 636,
-            "y": 7145.8428821563721
-          },
-          "nodeIndex": "Måltabell",
-          "nodeLineageTag": "c368c39f-3dd1-4fd4-92f6-3a3c76b012df",
-          "size": {
-            "height": 104,
-            "width": 234
-          },
-          "zIndex": 0
-        },
-        {
-          "location": {
-            "x": 881,
-            "y": 6582.23638343811
-          },
-          "nodeIndex": "Kommunetabell",
-          "nodeLineageTag": "935bb6c6-b9cf-40fe-be62-09581d9715af",
-          "size": {
-            "height": 421,
-            "width": 234
-          },
-          "zIndex": 0
-        },
-        {
-          "location": {
             "x": 588,
-            "y": 6583.7849369049072
+            "y": 17330.910378575325
           },
           "nodeIndex": "Befolkning_historisk_og_framskrevet",
           "nodeLineageTag": "2d1e733c-91c7-476e-aadc-ee3db89714b7",
@@ -48,9 +22,63 @@
           "zIndex": 0
         },
         {
-          "location": {},
+          "location": {
+            "x": 577,
+            "y": 10980.928691029549
+          },
           "nodeIndex": "Kontaktpersoner",
           "nodeLineageTag": "1d53b7f4-d59a-48ea-b563-4120d19b8ca6",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 636,
+            "y": 17892.96832382679
+          },
+          "nodeIndex": "01_Måltabell",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 588,
+            "y": 9149.56634581089
+          },
+          "nodeIndex": "02_Titteltabell",
+          "nodeLineageTag": "11592d4f-3ae0-4940-809a-a0e7ca820380",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 343,
+            "y": 7409.55643761158
+          },
+          "nodeIndex": "03_Kommuner i Telemark",
+          "nodeLineageTag": "a7e54835-fdc9-43d2-82f3-ab9c591abb2d",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 627,
+            "y": 7373.55643761158
+          },
+          "nodeIndex": "04_Kommuner - korrespondanse over tid",
+          "nodeLineageTag": "14043d2e-a28b-4458-a427-cf2dd13e3e55",
           "size": {
             "height": 200,
             "width": 234

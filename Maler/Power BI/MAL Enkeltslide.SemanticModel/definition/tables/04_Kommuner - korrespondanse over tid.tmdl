@@ -1,0 +1,54 @@
+table '04_Kommuner - korrespondanse over tid'
+	lineageTag: 14043d2e-a28b-4458-a427-cf2dd13e3e55
+
+	column 'Kommunenummer --> 2019'
+		dataType: string
+		lineageTag: 5c062990-acd0-4737-be9c-3cbd8f2427ba
+		summarizeBy: none
+		sourceColumn: Kommunenummer --> 2019
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Kommunenavn --> 2019'
+		dataType: string
+		lineageTag: caa76548-eff9-4918-b4be-e3f3677d78fe
+		summarizeBy: none
+		sourceColumn: Kommunenavn --> 2019
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Kommunenummer 2020-2023'
+		dataType: string
+		lineageTag: 408ca5e4-2cc0-42ea-9b5b-0884a4d5f49f
+		summarizeBy: none
+		sourceColumn: Kommunenummer 2020-2023
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Kommunenummer 2024 -->'
+		dataType: string
+		lineageTag: c6bdee01-20a5-43b4-8998-5ad2cd4e7fa0
+		summarizeBy: none
+		sourceColumn: Kommunenummer 2024 -->
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Kommunenavn 2024 -->'
+		dataType: string
+		lineageTag: 8ccf67bf-0ea4-4e3f-a6eb-ef17182e8727
+		summarizeBy: none
+		sourceColumn: Kommunenavn 2024 -->
+
+		annotation SummarizationSetBy = Automatic
+
+	partition '04_Kommuner - korrespondanse over tid' = m
+		mode: import
+		source =
+				let
+				  Kilde = Csv.Document(Web.Contents("https://raw.githubusercontent.com/evensrii/Telemark/refs/heads/main/Data/0_Annet/Korrespondansetabeller/kommuner_i_telemark_over_tid.csv"), [Delimiter = ";", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Forfremmede overskrifter" = Table.PromoteHeaders(Kilde, [PromoteAllScalars = true]),
+				  #"Endret kolonnetype" = Table.TransformColumnTypes(#"Forfremmede overskrifter", {{"Kommunenummer --> 2019", type text}, {"Kommunenavn --> 2019", type text}, {"Kommunenummer 2020-2023", type text}, {"Kommunenummer 2024 -->", Int64.Type}, {"Kommunenavn 2024 -->", type text}}, "no"),
+				  #"Endret kolonnetype 1" = Table.TransformColumnTypes(#"Endret kolonnetype", {{"Kommunenummer 2024 -->", type text}})
+				in
+				  #"Endret kolonnetype 1"
+
