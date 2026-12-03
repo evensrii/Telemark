@@ -6,7 +6,7 @@ from pyjstat import pyjstat
 
 from Helper_scripts.utility_functions import fetch_data
 from Helper_scripts.github_functions import handle_output_data
-from Helper_scripts.datawrapper_functions import handle_dw_map_output
+from Helper_scripts.datawrapper_functions import add_map_label_columns
 
 # Capture the name of the current script
 script_name = os.path.basename(__file__)
@@ -241,7 +241,7 @@ df_result["Andel"] = df_result["Andel"].astype(int)
 print("\n=== Final result (CSV) ===")
 print(df_result.to_string(index=False))
 
-# Datawrapper version (same rows, unrounded 2050 values; see Helper_scripts/datawrapper_functions.py)
+# Source values for the Datawrapper map columns (same rows, unrounded 2050 values; see add_map_label_columns)
 df_dw = df_result[["Kommune", "Label"]].merge(
     df_andel_2050[["Region_clean", "andel_presis"]],
     left_on="Kommune",
@@ -298,20 +298,17 @@ task_name = "Befolkning - Andel 67 pluss"
 github_folder = "Data/01_Befolkning/Befolkningsframskrivinger"
 temp_folder = os.environ.get("TEMP_FOLDER")
 
-# Call the function and get the "New Data" status
-is_new_data = handle_output_data(df_result, file_name, github_folder, temp_folder, keepcsv=True)
-
-# Datawrapper version: dw_andel_67_pluss.csv (not part of the "new data" status)
-# The values are the projection for 2050 (see df_2050 above)
-handle_dw_map_output(
+# Map columns for Datawrapper: one-decimal values without the year in the name, "Label+Value", "Data_fra_aar"
+df_result = add_map_label_columns(
+    df_result,
     df_dw,
     value_column="andel_presis",
     value_name="Andel",
     year="2050",
-    file_name=file_name,
-    github_folder=github_folder,
-    temp_folder=temp_folder,
 )
+
+# Call the function and get the "New Data" status
+is_new_data = handle_output_data(df_result, file_name, github_folder, temp_folder, keepcsv=True)
 
 # Write the "New Data" status to a unique log file
 log_dir = os.environ.get("LOG_FOLDER", os.getcwd())

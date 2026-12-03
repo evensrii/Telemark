@@ -8,7 +8,7 @@ description: Write, modify, test or debug a dataset query script in Python/Queri
 Each dataset on the site is produced by one script in `Python/Queries/<topic>/...`. The script fetches data, reshapes it with pandas, and hands the result to `handle_output_data`. That function compares it with the CSV already on GitHub and uploads it only if something changed. `master_script.py` runs every registered script on a schedule.
 
 A copy-ready skeleton is in [template.py](template.py). Good references in the repo:
-- `Python/Queries/01_Befolkning/Husholdninger/aleneboende.py` — SSB v2 GET, JSON-stat2, landet/fylke/kommuner, plus a Datawrapper `dw_` file.
+- `Python/Queries/01_Befolkning/Husholdninger/aleneboende.py` — SSB v2 GET, JSON-stat2, landet/fylke/kommuner, plus the map columns for a Datawrapper map.
 - `Python/Queries/05_Mobilitet_og_infrastruktur/Pendling/nettopendling_etter_naering.py` — SSB v2 GET as CSV with codes and texts, codelists for merged time series, explicit `value_columns`.
 
 ## Workflow for a new script
@@ -50,13 +50,24 @@ Key/identifier columns (`Kommune`, `Kommunenummer`, `Label`, `År`, date columns
 Practical consequences:
 - Keep column names and dtypes stable between runs. Renaming a column, or switching between `int` and `float` (`5` vs `5.0`), shows up as a change and causes a spurious upload. Use `astype("Int64")` for integer columns that can contain missing values.
 - Keep row order deterministic (`sort_values(...).reset_index(drop=True)`) so value diffs line up row by row.
-- Putting the year in a column header (`f"Andel aleneboende ({year})"`) is a deliberate pattern for Everviz/Datawrapper tables. A new year then shows up as a header change.
+- Some older non-map scripts put the year in a column header (`f"Andel ({year})"`), so a new year shows up as a header change. Map files don't: their year is in `Data_fra_aar` (see the Datawrapper section).
 
 Reuse `fetch_data` and `handle_output_data`. Don't write your own HTTP or GitHub logic in a query script: the diff, report and upload behaviour is centralised in `Helper_scripts` on purpose.
 
-## Optional: Datawrapper map file
+## Datawrapper map datasets
 
-For map datasets, `Helper_scripts.datawrapper_functions.handle_dw_map_output(df, value_column, value_name, year, file_name, github_folder, temp_folder)` also publishes a `dw_<file_name>` next to the main CSV, with unrounded values for tooltips. Its errors are printed, not raised, and it doesn't affect the new-data status. See `aleneboende.py`.
+The Datawrapper maps (listed in `Sandkasse/Datawrapper/Migrering/kart_opprettet.csv`) read the scripts' own CSVs as live external data. (Until 2026-12-03 they used separate `dw_` copies; those are gone.) For a map dataset, before `handle_output_data`, add the map columns with:
+
+```python
+from Helper_scripts.datawrapper_functions import add_map_label_columns
+df = add_map_label_columns(df, source_df, value_column=..., value_name=..., year=...)
+```
+
+- `source_df` holds the unrounded values in `value_column`. It is often a separate frame (`df_dw` with an `andel_presis` column), or `df` itself if `df` isn't rounded. Rows are matched on `Label`.
+- The value column is renamed to `value_name`, without the year (`Andel aleneboende (2026)` → `Andel aleneboende`), and gets one-decimal values for the tooltips.
+- `Label+Value` (e.g. `Bamble<br>37%`) and `Data_fra_aar` (e.g. `2026` or `2022-2026`) are added.
+
+The maps refer to the value column by name, so **never put the year in a map file's headers**. A new year shows up as a value change in `Data_fra_aar`. Any `value_columns` you pass must use the year-free name, e.g. `["Andel", "Label+Value", "Data_fra_aar"]`.
 
 ## Debugging "why didn't it update?"
 

@@ -7,7 +7,7 @@ from datetime import datetime
 # Import the utility functions from the Helper_scripts folder
 from Helper_scripts.utility_functions import fetch_data
 from Helper_scripts.github_functions import handle_output_data
-from Helper_scripts.datawrapper_functions import handle_dw_map_output
+from Helper_scripts.datawrapper_functions import add_map_label_columns
 
 # Capture the name of the current script
 script_name = os.path.basename(__file__)
@@ -175,7 +175,7 @@ df_output["Label"] = df_output["Kommune"]
 print("\n--- Output DataFrame ---")
 print(df_output.to_string(index=False))
 
-# Datawrapper version (same rows, values not rounded to whole numbers; see Helper_scripts/datawrapper_functions.py)
+# Source values for the Datawrapper map columns (same rows, values not rounded to whole numbers; see add_map_label_columns)
 df_dw = df[["Kommune", "Andel oppfyller pedagognormen"]].copy()
 df_dw["Label"] = df_dw["Kommune"]
 
@@ -186,6 +186,15 @@ task_name = "Folkehelse - Pedagognorm barnehager"
 github_folder = "Data/08_Folkehelse og levekår/Oppvekst og levekår"
 temp_folder = os.environ.get("TEMP_FOLDER")
 
+# Map columns for Datawrapper: one-decimal values without the year in the name, "Label+Value", "Data_fra_aar"
+df_output = add_map_label_columns(
+    df_output,
+    df_dw,
+    value_column="Andel oppfyller pedagognormen",
+    value_name="Andel",
+    year=str(current_year),
+)
+
 # Call the function and get the "New Data" status
 is_new_data = handle_output_data(
     df_output,
@@ -193,18 +202,7 @@ is_new_data = handle_output_data(
     github_folder,
     temp_folder,
     keepcsv=True,
-    value_columns=[andel_col],
-)
-
-# Datawrapper version: dw_pedagognorm_barnehager.csv (not part of the "new data" status)
-handle_dw_map_output(
-    df_dw,
-    value_column="Andel oppfyller pedagognormen",
-    value_name="Andel",
-    year=str(current_year),
-    file_name=file_name,
-    github_folder=github_folder,
-    temp_folder=temp_folder,
+    value_columns=['Andel', "Label+Value", "Data_fra_aar"],
 )
 
 # Write the "New Data" status to a unique log file

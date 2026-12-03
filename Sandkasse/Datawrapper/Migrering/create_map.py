@@ -5,8 +5,8 @@ from datawrapper_map import create_map
 ## formatted according to Formatering/formatering_map.txt. The map logic is in datawrapper_map.py
 ## (shared with create_maps_from_list.py, which creates several maps from a list).
 
-CSV_URL = "https://raw.githubusercontent.com/evensrii/Telemark/refs/heads/main/Data/01_Befolkning/Husholdninger/dw_aleneboende.csv"
-CHART_TITLE = "Andel aleneboende (test av dw_-fil)"
+CSV_URL = "https://raw.githubusercontent.com/evensrii/Telemark/refs/heads/main/Data/01_Befolkning/Husholdninger/aleneboende.csv"
+CHART_TITLE = "Andel aleneboende (test)"
 
 # Description (subtitle below the title), "" for none
 DESCRIPTION = ""

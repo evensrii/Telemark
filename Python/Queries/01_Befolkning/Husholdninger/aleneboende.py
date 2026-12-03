@@ -5,7 +5,7 @@ from pyjstat import pyjstat
 # Import the utility functions from the Helper_scripts folder
 from Helper_scripts.utility_functions import fetch_data
 from Helper_scripts.github_functions import handle_output_data
-from Helper_scripts.datawrapper_functions import handle_dw_map_output
+from Helper_scripts.datawrapper_functions import add_map_label_columns
 
 # Capture the name of the current script
 script_name = os.path.basename(__file__)
@@ -159,7 +159,7 @@ df_final = pd.concat(
 
 print(df_final)
 
-# Datawrapper version (same rows, unrounded values; see Helper_scripts/datawrapper_functions.py)
+# Source values for the Datawrapper map columns (same rows, unrounded values; see add_map_label_columns)
 df_dw = pd.concat(
     [
         df_andel_kommuner[["Region", "andel_presis", "Label"]],
@@ -178,19 +178,17 @@ task_name = "Befolkning - Aleneboende"
 github_folder = "Data/01_Befolkning/Husholdninger"
 temp_folder = os.environ.get("TEMP_FOLDER")
 
-# Call the function and get the "New Data" status
-is_new_data = handle_output_data(df_final, file_name, github_folder, temp_folder, keepcsv=True)
-
-# Datawrapper version: dw_aleneboende.csv (not part of the "new data" status)
-handle_dw_map_output(
+# Map columns for Datawrapper: one-decimal values without the year in the name, "Label+Value", "Data_fra_aar"
+df_final = add_map_label_columns(
+    df_final,
     df_dw,
     value_column="andel_presis",
     value_name="Andel aleneboende",
     year=year_landet,
-    file_name=file_name,
-    github_folder=github_folder,
-    temp_folder=temp_folder,
 )
+
+# Call the function and get the "New Data" status
+is_new_data = handle_output_data(df_final, file_name, github_folder, temp_folder, keepcsv=True)
 
 # Write the "New Data" status to a unique log file
 log_dir = os.environ.get("LOG_FOLDER", os.getcwd())

@@ -10,7 +10,7 @@ from pyjstat import pyjstat
 # Import the utility functions from the Helper_scripts folder
 from Helper_scripts.utility_functions import delete_files_in_temp_folder, fetch_data
 from Helper_scripts.github_functions import upload_github_file, download_github_file, compare_to_github, handle_output_data
-from Helper_scripts.datawrapper_functions import handle_dw_map_output
+from Helper_scripts.datawrapper_functions import add_map_label_columns
 
 # Capture the name of the current script
 script_name = os.path.basename(__file__)
@@ -178,20 +178,17 @@ task_name = "Arbeid og naeringsliv - Sysselsatte i kommunene"
 github_folder = "Data/03_Arbeid og næringsliv/01_Arbeidsliv/Sysselsetting"
 temp_folder = os.environ.get("TEMP_FOLDER")
 
-# Call the function and get the "New Data" status
-is_new_data = handle_output_data(df, file_name, github_folder, temp_folder, keepcsv=True)
-
-# Datawrapper version: dw_sysselsetting_i_kommunene.csv (not part of the "new data" status)
-# (the values from SSB are not rounded by this script, so they are used as they are)
-handle_dw_map_output(
+# Map columns for Datawrapper: one-decimal values without the year in the name, "Label+Value", "Data_fra_aar"
+df = add_map_label_columns(
+    df,
     df,
     value_column=f"Andel sysselsatte ({most_recent_year})",
     value_name="Andel sysselsatte",
     year=most_recent_year,
-    file_name=file_name,
-    github_folder=github_folder,
-    temp_folder=temp_folder,
 )
+
+# Call the function and get the "New Data" status
+is_new_data = handle_output_data(df, file_name, github_folder, temp_folder, keepcsv=True)
 
 # Write the "New Data" status to a unique log file
 log_dir = os.environ.get("LOG_FOLDER", os.getcwd())  # Default to current working directory

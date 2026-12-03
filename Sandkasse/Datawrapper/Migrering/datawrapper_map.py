@@ -32,7 +32,7 @@ BASEMAP_URL = "https://raw.githubusercontent.com/evensrii/Telemark/refs/heads/ma
 # ("Region", "Kommune", "Område" ...).
 LABEL_COLUMN = "Label+Value"
 
-# Column with the year/period of the data in the dw_ files (e.g. "2026" or "2022-2026"), shown in the tooltip
+# Column with the year/period of the data in the map CSVs (e.g. "2026" or "2022-2026"), shown in the tooltip
 # title as "Vinje (2026)". Set to text in the chart, otherwise Datawrapper reads "2026" as a date
 # ("Thu Jan 01 2026 00:00:00 GMT+0100 ...").
 YEAR_COLUMN = "Data_fra_aar"
@@ -70,14 +70,14 @@ def create_map(session, csv_url, title, chart_id=None, query_script=None, num_st
                stops="equidistant", colors=None, download_data=True):
     """Create (chart_id=None) or update a map. Returns the chart id.
 
-    csv_url:      raw GitHub URL of the dw_ file
+    csv_url:      raw GitHub URL of the map CSV (made by the query script)
     query_script: query script relative to PYTHONPATH (for the data source), or None
     num_steps:    number of color steps (5 standard; 3 and 2 have fixed colors, others are calculated)
     description:  Datawrapper "Description" (subtitle below the title), metadata.describe.intro
     folder_id:    Datawrapper folder to put the map in (None: leave where it is / team root)
     publish:      publish the map (Datawrapper only refreshes live data automatically after the first publish)
     data:         DataFrame uploaded into the chart (static data, e.g. Folkehelseundersøkelsen) instead of
-                  linking csv_url live; needs the same columns as a dw_ file (region, value, "Label+Value")
+                  linking csv_url live; needs the same columns as a map CSV (region, value, "Label+Value")
     share:        True/False to force/skip share (%) formatting; None: "Andel" in the value column or title
     decimals:     0 or 1: fixed decimals in tooltips and legend; None: the standard rules below
     source:       (name, url) for the data source; None: deduced from query_script
@@ -90,7 +90,7 @@ def create_map(session, csv_url, title, chart_id=None, query_script=None, num_st
     print(f"Source: {source_name or '(none)'} {source_url}")
 
     ## Read the CSV: the first column is the region names, the value column is the first column after it
-    ## that is not "Label", "Label+Value" or "Data_fra_aar" (the dw_ files made by Helper_scripts/datawrapper_functions.py)
+    ## that is not "Label", "Label+Value" or "Data_fra_aar" (map columns added by Helper_scripts/datawrapper_functions.py)
     df = data.copy() if data is not None else pd.read_csv(csv_url)
     df.columns = [c.strip() for c in df.columns]
     key_column = df.columns[0]

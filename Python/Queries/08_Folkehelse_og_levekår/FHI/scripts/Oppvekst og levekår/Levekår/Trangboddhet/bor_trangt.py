@@ -37,7 +37,7 @@ sys.path.append(pythonpath)
 
 from Helper_scripts.utility_functions import fetch_data
 from Helper_scripts.github_functions import handle_output_data
-from Helper_scripts.datawrapper_functions import handle_dw_map_output
+from Helper_scripts.datawrapper_functions import add_map_label_columns
 
 # Capture the name of the current script
 script_name = os.path.basename(__file__)
@@ -232,7 +232,7 @@ if not aggregates_df.empty:
     aggregates_df = aggregates_df.set_index('Kommune').loc[["Telemark", "Hele landet"]].reset_index()
 df_bor_trangt = pd.concat([kommuner_df, aggregates_df], ignore_index=True)
 
-# Datawrapper version (same rows, unrounded values; see Helper_scripts/datawrapper_functions.py)
+# Source values for the Datawrapper map columns (same rows, unrounded values; see add_map_label_columns)
 df_bor_trangt_dw = df_bor_trangt[['Kommune', 'andel_presis', 'Label']].copy()
 df_bor_trangt = df_bor_trangt.drop(columns=['andel_presis'])
 
@@ -277,24 +277,21 @@ print(f"\nAfter processing: {len(df)} rows and {len(df.columns)} columns")
 # %%
 # Compare bor_trangt.csv with GitHub and upload if changed
 print("\nComparing bor_trangt.csv with GitHub...")
+# Map columns for Datawrapper: one-decimal values without the year in the name, "Label+Value", "Data_fra_aar"
+df_bor_trangt = add_map_label_columns(
+    df_bor_trangt,
+    df_bor_trangt_dw,
+    value_column="andel_presis",
+    value_name="Andel",
+    year=str(latest_year),
+)
+
 has_changes_bor_trangt = handle_output_data(
     df=df_bor_trangt,
     file_name=output_filename,
     github_folder=github_folder,
     temp_folder=temp_folder,
     keepcsv=True
-)
-
-# Datawrapper version: dw_bor_trangt.csv (not part of the "new data" status).
-# trangboddhet.csv (long format, all years) is not a map file and gets no dw_ version.
-handle_dw_map_output(
-    df_bor_trangt_dw,
-    value_column="andel_presis",
-    value_name="Andel",
-    year=str(latest_year),
-    file_name=output_filename,
-    github_folder=github_folder,
-    temp_folder=temp_folder,
 )
 
 if has_changes_bor_trangt:

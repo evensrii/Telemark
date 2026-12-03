@@ -35,7 +35,7 @@ sys.path.append(pythonpath)
 
 from Helper_scripts.utility_functions import fetch_data
 from Helper_scripts.github_functions import handle_output_data
-from Helper_scripts.datawrapper_functions import handle_dw_map_output
+from Helper_scripts.datawrapper_functions import add_map_label_columns
 
 # Capture the name of the current script
 script_name = os.path.basename(__file__)
@@ -157,7 +157,7 @@ df = df.drop(columns=["SortOrder"])
 # Add Label column
 df["Label"] = df["Kommune"]
 
-# Datawrapper version (same rows, unrounded values; see Helper_scripts/datawrapper_functions.py)
+# Source values for the Datawrapper map columns (same rows, unrounded values; see add_map_label_columns)
 df_dw = df[["Kommune", "andel_presis", "Label"]].copy()
 
 # Final column order
@@ -174,24 +174,22 @@ print(f"\nAfter processing: {len(df)} rows and {len(df.columns)} columns")
 # %%
 # Compare with GitHub and upload if changed
 print("\nComparing with GitHub...")
+# Map columns for Datawrapper: one-decimal values without the year in the name, "Label+Value", "Data_fra_aar"
+df = add_map_label_columns(
+    df,
+    df_dw,
+    value_column="andel_presis",
+    value_name="Andel",
+    year=year,
+)
+
 has_changes = handle_output_data(
     df=df,
     file_name=output_filename,
     github_folder=github_folder,
     temp_folder=temp_folder,
     keepcsv=True,
-    value_columns=[f"Andel ({year})"],
-)
-
-# Datawrapper version: dw_<output_filename> (not part of the "new data" status)
-handle_dw_map_output(
-    df_dw,
-    value_column="andel_presis",
-    value_name="Andel",
-    year=year,
-    file_name=output_filename,
-    github_folder=github_folder,
-    temp_folder=temp_folder,
+    value_columns=['Andel', "Label+Value", "Data_fra_aar"],
 )
 
 if has_changes:

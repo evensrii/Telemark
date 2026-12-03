@@ -14,7 +14,7 @@ from Helper_scripts.github_functions import upload_github_file
 from Helper_scripts.github_functions import download_github_file
 from Helper_scripts.github_functions import compare_to_github
 from Helper_scripts.github_functions import handle_output_data
-from Helper_scripts.datawrapper_functions import handle_dw_map_output
+from Helper_scripts.datawrapper_functions import add_map_label_columns
 
 # Capture the name of the current script
 script_name = os.path.basename(__file__)
@@ -232,7 +232,7 @@ df_pivot_flyktninger.columns = [
     "Label",
 ]
 
-# Datawrapper versions (same rows, unrounded values; see Helper_scripts/datawrapper_functions.py)
+# Source values for the Datawrapper map columns (same rows, unrounded values; see add_map_label_columns)
 df_dw_arbeidsinnvandrere = df_pivot[["Region", "Arbeidsinnvandrere_presis"]].copy()
 df_dw_arbeidsinnvandrere["Label"] = df_dw_arbeidsinnvandrere["Region"]
 df_dw_flyktninger = df_pivot[["Region", "Flyktninger og deres familieinnvandrede_presis"]].copy()
@@ -246,29 +246,27 @@ task_name = "Innvandrere - Flyktninger og arbeidsinnvandrere"
 github_folder = "Data/09_Innvandrere og inkludering/Innvandrerbefolkningen"
 temp_folder = os.environ.get("TEMP_FOLDER")
 
-# Process both files and track their status
-is_new_data1 = handle_output_data(df_pivot_arbeidsinnvandrere, file_name1, github_folder, temp_folder, keepcsv=True)
-is_new_data2 = handle_output_data(df_pivot_flyktninger, file_name2, github_folder, temp_folder, keepcsv=True)
-
-# Datawrapper versions: dw_andel_arbeidsinnvandrere.csv and dw_andel_flyktninger.csv (not part of the "new data" status)
-handle_dw_map_output(
+# Map columns for Datawrapper: one-decimal values without the year in the name, "Label+Value", "Data_fra_aar"
+df_pivot_arbeidsinnvandrere = add_map_label_columns(
+    df_pivot_arbeidsinnvandrere,
     df_dw_arbeidsinnvandrere,
     value_column="Arbeidsinnvandrere_presis",
     value_name="Andel arbeidsinnvandrere",
     year=str(most_recent_year.year),
-    file_name=file_name1,
-    github_folder=github_folder,
-    temp_folder=temp_folder,
 )
-handle_dw_map_output(
+
+# Process both files and track their status
+is_new_data1 = handle_output_data(df_pivot_arbeidsinnvandrere, file_name1, github_folder, temp_folder, keepcsv=True)
+# Map columns for Datawrapper: one-decimal values without the year in the name, "Label+Value", "Data_fra_aar"
+df_pivot_flyktninger = add_map_label_columns(
+    df_pivot_flyktninger,
     df_dw_flyktninger,
     value_column="Flyktninger og deres familieinnvandrede_presis",
     value_name="Andel flyktninger",
     year=str(most_recent_year.year),
-    file_name=file_name2,
-    github_folder=github_folder,
-    temp_folder=temp_folder,
 )
+
+is_new_data2 = handle_output_data(df_pivot_flyktninger, file_name2, github_folder, temp_folder, keepcsv=True)
 
 # Write a single status file that indicates if either file has new data
 log_dir = os.environ.get("LOG_FOLDER", os.getcwd())

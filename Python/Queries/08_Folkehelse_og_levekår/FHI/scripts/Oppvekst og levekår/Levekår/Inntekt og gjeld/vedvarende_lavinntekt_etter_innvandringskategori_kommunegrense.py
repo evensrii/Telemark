@@ -35,7 +35,7 @@ sys.path.append(pythonpath)
 
 from Helper_scripts.utility_functions import fetch_data
 from Helper_scripts.github_functions import handle_output_data
-from Helper_scripts.datawrapper_functions import handle_dw_map_output
+from Helper_scripts.datawrapper_functions import add_map_label_columns
 
 # Capture the name of the current script
 script_name = os.path.basename(__file__)
@@ -159,6 +159,14 @@ df_0_17_dw = reshape_for_everviz(df_base, '0-17 år')
 df_alle_aldre = df_alle_aldre_dw.drop(columns=['andel_presis'])
 df_0_17 = df_0_17_dw.drop(columns=['andel_presis'])
 
+# Map columns for Datawrapper: one-decimal values without the year in the name, "Label+Value", "Data_fra_aar"
+df_alle_aldre = add_map_label_columns(
+    df_alle_aldre, df_alle_aldre_dw, value_column="andel_presis", value_name="Andel", year=str(latest_period)
+)
+df_0_17 = add_map_label_columns(
+    df_0_17, df_0_17_dw, value_column="andel_presis", value_name="Andel", year=str(latest_period)
+)
+
 ####################################################################
 ### EDITABLE SECTION END                                         ###
 ####################################################################
@@ -172,12 +180,6 @@ output_files = [
     ("vedvarende_lavinntekt_0-17.csv", df_0_17),
 ]
 
-# Datawrapper versions (same rows, unrounded values), per output file
-dw_frames = {
-    "vedvarende_lavinntekt_alle_aldre.csv": df_alle_aldre_dw,
-    "vedvarende_lavinntekt_0-17.csv": df_0_17_dw,
-}
-
 # Compare with GitHub and upload if changed
 print("\nComparing with GitHub...")
 for file_name, df_out in output_files:
@@ -188,17 +190,6 @@ for file_name, df_out in output_files:
         github_folder=github_folder,
         temp_folder=temp_folder,
         keepcsv=True
-    )
-    # Datawrapper version: dw_<file_name> (not part of the "new data" status;
-    # see Helper_scripts/datawrapper_functions.py)
-    handle_dw_map_output(
-        dw_frames[file_name],
-        value_column="andel_presis",
-        value_name="Andel",
-        year=str(latest_period),
-        file_name=file_name,
-        github_folder=github_folder,
-        temp_folder=temp_folder,
     )
     if has_changes:
         print(f"    ✓ New data detected and uploaded to GitHub")

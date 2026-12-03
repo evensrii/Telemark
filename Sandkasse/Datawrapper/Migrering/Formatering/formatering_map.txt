@@ -26,9 +26,9 @@ One row per municipality. Columns:
   Always this column name; the text is made ready (rounding, %) by the query script.
 Rows that are not municipalities (e.g. "Norge", "Telemark") may be in the CSV; the map ignores them.
 
-Data files for maps: the "dw_" version of the query script's CSV (e.g. dw_aleneboende.csv next to
-aleneboende.csv), made by Helper_scripts/datawrapper_functions.py. The original CSVs are used by Everviz and
-are not changed. The dw_ files have:
+Data files for maps: the query script's own CSV (e.g. aleneboende.csv), with map columns added by
+Helper_scripts/datawrapper_functions.py (add_map_label_columns). (Until 2026-12-03 the maps used separate
+"dw_" copies of the CSVs; those are gone.) The map CSVs have:
 - the value column under a fixed name without the year (e.g. "Andel aleneboende"), with one decimal, so the
   maps keep working when the year changes (the map settings refer to the column by name)
 - "Label+Value": shares rounded to a whole number with "%" ("Skien<br>41%"). Other values with no unit:
@@ -54,8 +54,8 @@ Standard: 5 steps, colors from light to dark:
  5  #c7a869
 
 Municipalities with missing data: grey. This is Datawrapper's default (light grey, label shows the name only;
-checked 2026-11-10 with dw_bor_trangt.csv, where Tokke and Vinje are empty), so nothing has to be set.
-The dw_ files keep missing values empty (not 0), so they are shown as missing.
+checked 2026-11-10 with bor_trangt.csv, where Tokke and Vinje are empty), so nothing has to be set.
+The map CSVs keep missing values empty (not 0), so they are shown as missing.
 
 With 2 steps: the second lightest and the second darkest of the 5 colors: #f0e1bd, #d4b67c
 
