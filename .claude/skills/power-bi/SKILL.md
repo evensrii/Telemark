@@ -7,7 +7,12 @@ description: Create a Power BI report (PBIP project, usually a single page) for 
 
 Builds a Power BI project (`.pbip` + `.Report` + `.SemanticModel` folders) from the team's template, with data read live from the CSVs this repo publishes to GitHub. The result is usually one page: a title, one or two dropdown slicers and one main visual.
 
-This skill **replaces the planning mode** of the `powerbi-authoring:powerbi-report-cli` plugin skill: the short plan in step 2, confirmed by the user, is the approval. Still use that plugin's authoring references and its `powerbi-report-author` CLI for PBIR mechanics (roles, formatting property names, enum values, validation, preview). Never guess PBIR property names: look them up with `powerbi-report-author formatting search|describe-object <visualType> ...`.
+## Relationship to the plugin skills
+
+This skill is the Telemark-specific layer on top of the `powerbi-authoring` plugin. When both could apply, this skill decides what to build and where, and the plugin supplies the PBIR mechanics.
+
+- **`powerbi-authoring:powerbi-report-cli`**: this skill **replaces its planning mode**. The short plan in step 2, confirmed by the user, is the approval. Still use that plugin's authoring references and its `powerbi-report-author` CLI for PBIR mechanics (roles, formatting property names, enum values, validation, preview). Never guess PBIR property names: look them up with `powerbi-report-author formatting search|describe-object <visualType> ...`. Publishing to Fabric/Power BI Service, downloading and rebinding are done with that skill, and only when the user asks.
+- **`powerbi-authoring:semantic-model-authoring` and its `powerbi-modeling-mcp` server**: **don't use them to build or change the model** of these reports. Edit the TMDL files on disk (step 4) and reload. The MCP server writes to the model open in Desktop, and a Ctrl+S in Desktop rewrites the TMDL files, so using both would leave two writers overwriting each other. One exception: in step 7 the MCP server may be used **read-only** to run a DAX query against the open Desktop model to check numbers against the source data.
 
 ## Fixed locations
 
@@ -86,7 +91,7 @@ CSVs written by `handle_output_data` are comma-separated UTF-8; check the actual
    - `powerbi-report-author preview "<Report folder>" --host desktop --status`
    - If `hasUnsavedChanges` is true (it is right after a refresh), ask the user to press Ctrl+S before you reload anything. Saving rewrites the model files (adds `lineageTag`s, may drop quotes) and may write the slicer state the user clicked, so re-apply your intended defaults afterwards if needed.
    - After file edits: `--reload`, then separately `--screenshot "<dir>\<name>.png"` into a fresh folder under `%LOCALAPPDATA%\Power BI Report Authoring\Screenshots\`. Read the PNG, fix issues, repeat, and delete the screenshot folder at the end.
-   - Check at least one number against the source data (the CSV or the SSB table) for a chosen kommune and year.
+   - Check at least one number against the source data (the CSV or the SSB table) for a chosen kommune and year. Prefer a read-only DAX query against the open model (`powerbi-modeling-mcp`, connect to the Desktop instance, `dax_query_operations`) over reading values off a screenshot; never use the MCP to change the model.
 8. **Finish:** tell the user where the project is, what's on the page, any defaults that won't move by themselves, and that the project is not in git. Remind the user that the year slicer only follows new data while no year is saved in it: if they pick a year and save in Desktop, that year becomes the fixed default until the saved filter is removed. Never publish to Fabric/Power BI Service unless asked.
 
 ## Gotchas learned so far
