@@ -26,14 +26,16 @@ This skill **replaces the planning mode** of the `powerbi-authoring:powerbi-repo
 |---|---|
 | `01_Måltabell` | **All general measures.** Keep `Dummy_tomt_kort_ikke_slett` and the hidden column `Skjul denne kolonnen`. |
 | `02_Titteltabell` | **Only dynamic DAX titles** (text measures for visual titles/subtitles). The placeholder `Tittel = "Tittel_1"` may be replaced or kept. |
-| `03_Kommuner i Telemark` | `Kommunenummer` (text) and `Kommune` for the 17 current (2024-) kommuner. No row for Telemark fylke. |
+| `03_Kommuner i Telemark` | `Kommunenummer` (text) and `Kommune` for the 17 current (2024-) kommuner, Telemark (40) and Hele landet (00). |
 | `04_Kommuner - korrespondanse over tid` | Kommunenummer/-navn before 2020 (`Kommunenummer --> 2019`, `Kommunenavn --> 2019`), 2020–2023 (`Kommunenummer 2020-2023`) and from 2024 (`Kommunenummer 2024 -->`, `Kommunenavn 2024 -->`). One row per pre-2020 kommune, so Bø and Sauherad both map to Midt-Telemark (4020). |
 | `Kontaktpersoner` | Used by the template's contact/link elements. Leave it. |
 | Data table(s) | One Import table per dataset CSV, named after the dataset (e.g. `Nettopendling`). Hide columns that are only summed by measures, and hide key/sort columns. |
 
 Kommune handling:
-- Data with current kommunenummer (40xx) and no Telemark row: relate `'03_Kommuner i Telemark'[Kommunenummer]` (one) → `<data>[Kommunenummer]` (many), single direction, both columns text; slicer on `'03_Kommuner i Telemark'[Kommune]`.
-- Data that also contains a Telemark total row (e.g. kommunenummer `40`): slicer directly on the data table's `Kommune` column, with `sortByColumn: Kommunenummer` so Telemark ("40") comes first.
+- Data with current kommunenummer (40xx), with or without Telemark (`40`) and Hele landet (`00`) rows: relate `'03_Kommuner i Telemark'[Kommunenummer]` (one) → `<data>[Kommunenummer]` (many), single direction, both columns text; slicer on `'03_Kommuner i Telemark'[Kommune]`. Table 03 already has the Telemark and Hele landet rows (source: `Data/0_Annet/Korrespondansetabeller/kommuner_i_telemark.csv`), so they match data rows with those codes.
+- The codes must match as text: `Kommunenummer` must be typed text in the data table's M (never via `Int64.Type` first, which turns `00` into `0`), and the dataset CSV should use `00` for Hele landet. If a source uses `0`, fix it in the Python query script.
+- If the dataset lacks Telemark and/or Hele landet rows, keep those choices out of the slicer with a visual-level filter on `'03_Kommuner i Telemark'[Kommunenummer]` (exclude `40`/`00`).
+- To sort the slicer, set `sortByColumn: Kommunenummer` on `'03_Kommuner i Telemark'[Kommune]`: text order gives Hele landet (`00`), Telemark (`40`), then kommunene in number order.
 - Data with old codes (08xx/38xx): prefer fixing it in the Python query script (SSB's merged time series codelists `agg_KommSummer`/`agg_KommFylker`, or mapping and summing before upload). Otherwise map in Power Query with a merge against table 04 and sum merged kommuner after mapping.
 
 TMDL rules: tabs for indentation; names with spaces/special characters in single quotes; descriptions as `///` above the object; `formatString` on every numeric measure (`#,##0`, `0.0 %`, `+#,##0;-#,##0;0`); no `lineageTag` on new objects (Desktop adds them); multi-line DAX inside triple backticks; `//` comments only inside M or DAX. Add `ref table '<name>'` to `model.tmdl` for every new table (and its name to the `PBI_QueryOrder` annotation). M partition pattern:
@@ -62,7 +64,8 @@ CSVs written by `handle_output_data` are comma-separated UTF-8; check the actual
   - Slicer: `Maler/Power BI/MAL Enkeltslide.Report/definition/pages/36f81d8f0de10b355303/visuals/2ab5c26d1eb089cc28d0/visual.json`. Dropdown mode; header text in capitals (e.g. `'VELG KOMMUNE'`, `'VELG ÅR'`), Segoe UI Bold 10 `#6B6B6B`; items Segoe UI Semibold 12 `#222222`.
   - Chart: `.../visuals/30debd7773c7b6ff8ada/visual.json`. Title left-aligned Segoe UI Bold 18 `#222222`; subtitle Segoe UI 14 `#6B6B6B` (set explicitly, or hide it); padding 15/20/10/20; border `#E5E4E4`; custom drop shadow `#005260` at 92 % transparency; axis labels 14 `#6B6B6B`; gridlines `#E2E2E0` solid 1 px; data labels Segoe UI Semibold 10 `#3A3A3A`.
   - Main data colour `#005260`. Further series: theme colours `#337580`, `#B7AD61`, `#C54564`, `#7B5881`, `#009BC2`, `#4CAA81`.
-- Slicers are dropdowns. Single select: `selection.strictSingleSelect = true`. Multi select: `strictSingleSelect = false`, `singleSelect = false`, `selectAllCheckboxEnabled = true`. Preselect a default (e.g. Telemark, latest year) with `objects.general[].properties.filter` using an `In` condition, the same shape as the template slicer. Ask the user which slicers should be single select if it isn't obvious.
+- Slicers are dropdowns. Single select: `selection.strictSingleSelect = true`. Multi select: `strictSingleSelect = false`, `singleSelect = false`, `selectAllCheckboxEnabled = true`. Preselect a fixed default (e.g. Telemark) with `objects.general[].properties.filter` using an `In` condition, the same shape as the template slicer. Ask the user which slicers should be single select if it isn't obvious.
+- **Year slicers always default to the latest year, and must follow new data automatically, showing the actual year (e.g. "2025", never a label like "Siste år").** A saved `filter` on a year value freezes it, so never preset a year. Instead, put the slicer on the year column (e.g. `<data>[År]`), make it single select (`strictSingleSelect = true`), sort it descending (`query.sortDefinition` on `År`, `"direction": "Descending"`), and write **no** `filter` in `objects.general`. A single-select slicer with no saved selection selects its first item when the report opens, which is the latest year. After every Ctrl+S in Desktop, open the year slicer's `visual.json` and remove any `filter` that Desktop wrote, then reload. This behaviour comes from community reports, not Microsoft docs: on the first report built this way, check after a reload that the slicer opens on the latest year, and record the result here.
 - Dynamic titles: a text measure in `02_Titteltabell` (e.g. `"Nettopendling " & SELECTEDVALUE('03_Kommuner i Telemark'[Kommune]) & ", " & SELECTEDVALUE(<data>[År])`), bound to the visual title with `"text": { "expr": { "Measure": { "Expression": { "SourceRef": { "Entity": "02_Titteltabell" } }, "Property": "<measure>" } } }`.
 
 ## Workflow
@@ -84,7 +87,7 @@ CSVs written by `handle_output_data` are comma-separated UTF-8; check the actual
    - If `hasUnsavedChanges` is true (it is right after a refresh), ask the user to press Ctrl+S before you reload anything. Saving rewrites the model files (adds `lineageTag`s, may drop quotes) and may write the slicer state the user clicked, so re-apply your intended defaults afterwards if needed.
    - After file edits: `--reload`, then separately `--screenshot "<dir>\<name>.png"` into a fresh folder under `%LOCALAPPDATA%\Power BI Report Authoring\Screenshots\`. Read the PNG, fix issues, repeat, and delete the screenshot folder at the end.
    - Check at least one number against the source data (the CSV or the SSB table) for a chosen kommune and year.
-8. **Finish:** tell the user where the project is, what's on the page, any defaults that won't move by themselves (e.g. a year slicer preset to the latest year), and that the project is not in git. Never publish to Fabric/Power BI Service unless asked.
+8. **Finish:** tell the user where the project is, what's on the page, any defaults that won't move by themselves, and that the project is not in git. Remind the user that the year slicer only follows new data while no year is saved in it: if they pick a year and save in Desktop, that year becomes the fixed default until the saved filter is removed. Never publish to Fabric/Power BI Service unless asked.
 
 ## Gotchas learned so far
 
@@ -95,5 +98,5 @@ CSVs written by `handle_output_data` are comma-separated UTF-8; check the actual
 - Axis label colour is `labelColor`, not `color`.
 - `sortDefinition` belongs under `visual.query`, next to `queryState`.
 - Textbox `paragraphs` must be a native JSON array, not a string.
-- A preset year slicer stays on that year when new data arrives; say so, or add a "latest year" measure/flag if the user wants it to move automatically.
+- A year slicer with a saved year filter stays on that year when new data arrives. See the year-slicer rule under "Page and visual conventions" for how to avoid it.
 - Desktop bumps `$schema` versions on save; a resulting `PBIR_SCHEMA_UNREACHABLE` warning is harmless.
