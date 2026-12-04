@@ -173,6 +173,7 @@ SCRIPTS = [
     (os.path.join(PYTHON_PATH, "Queries/Bystrategi_Grenland/Trafikk/tellepunkter.py"), "Bystrategi Grenland - Tellepunkter"),
     (os.path.join(PYTHON_PATH, "Queries/Bystrategi_Grenland/Trafikk/dogntrafikk_tellepunkter.py"), "Bystrategi Grenland - Dogntrafikk tellepunkter"),
     (os.path.join(PYTHON_PATH, "Queries/Bystrategi_Grenland/Trafikksikkerhet/trafikkulykker_vegkart.py"), "Bystrategi Grenland - Trafikkulykker Vegkart"),
+    (os.path.join(PYTHON_PATH, "Queries/Bystrategi_Grenland/Trafikksikkerhet/trafikkulykker_ssb.py"), "Bystrategi Grenland - Trafikkulykker SSB"),
     (os.path.join(PYTHON_PATH, "Queries/Bystrategi_Grenland/Kollektivtransport/buss_punktlighet.py"), "Bystrategi Grenland - Buss punktlighet"),
 
     ## Boligbehovsanalyse
