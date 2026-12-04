@@ -1,0 +1,112 @@
+<div class="tfk-faner" data-navn="Velg trinn">
+  <div data-fane="5.–7. trinn (2023)">
+    <iframe title="Vil bo i kommunen som voksen (5.–7. trinn, 2023)" aria-label="Kart" src="https://datawrapper.dwcdn.net/MfiVO/1/?dark=false" scrolling="no" height="597"></iframe>
+  </div>
+  <div data-fane="8.–10. trinn (2026)">
+    <iframe title="Vil bo i kommunen som voksen (8.–10. trinn, 2026)" aria-label="Kart" src="https://datawrapper.dwcdn.net/w1wbS/1/?dark=false" scrolling="no" height="597"></iframe>
+  </div>
+</div>
+
+<style>
+  .tfk-faner { --tfk-aktiv: #005260; --tfk-linje: #d5dadd; width: 100%; }
+  /* !important hindrer at nettsidens egne iframe-regler gjør kartet bredere enn tekstkolonnen */
+  .tfk-faner .tfk-paneler, .tfk-faner [data-fane] { width: 100%; max-width: 100%; min-width: 0; }
+  .tfk-faner iframe { display: block; box-sizing: border-box; width: 100% !important; max-width: 100% !important; min-width: 0 !important; margin: 0; border: 0; }
+
+  .tfk-faner .tfk-liste { display: flex; gap: 4px; margin: 0 0 16px; border-bottom: 1px solid var(--tfk-linje); overflow-x: auto; }
+  .tfk-faner .tfk-fane {
+    appearance: none; margin: 0; padding: 10px 22px; cursor: pointer; white-space: nowrap;
+    font: inherit; font-size: 16px; font-weight: 600; line-height: 1.4; color: #555;
+    background: transparent; border: 0; border-bottom: 3px solid transparent; border-radius: 6px 6px 0 0;
+    transition: background-color .15s, color .15s, border-color .15s;
+  }
+  .tfk-faner .tfk-fane:hover { background: #f0f3f4; color: #111; }
+  .tfk-faner .tfk-fane[aria-selected="true"] { color: var(--tfk-aktiv); border-bottom-color: var(--tfk-aktiv); }
+  .tfk-faner .tfk-fane:focus-visible { outline: 2px solid var(--tfk-aktiv); outline-offset: -2px; }
+
+  /* Panelene ligger oppå hverandre. Skjulte kart beholder dermed riktig bredde, og siden hopper ikke ved fanebytte. */
+  .tfk-faner.tfk-klar .tfk-paneler { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .tfk-faner.tfk-klar .tfk-paneler > div { grid-area: 1 / 1; visibility: hidden; }
+  .tfk-faner.tfk-klar .tfk-paneler > div.tfk-vis { visibility: visible; }
+</style>
+
+<script>
+(function () {
+  function lagFaner(boks, nr) {
+    var paneler = Array.prototype.slice.call(boks.querySelectorAll(":scope > [data-fane]"));
+    if (!paneler.length) return;
+
+    var liste = document.createElement("div");
+    liste.className = "tfk-liste";
+    liste.setAttribute("role", "tablist");
+    liste.setAttribute("aria-label", boks.getAttribute("data-navn") || "Velg visning");
+
+    var innhold = document.createElement("div");
+    innhold.className = "tfk-paneler";
+
+    var knapper = paneler.map(function (panel, i) {
+      var id = "tfk-" + nr + "-" + i;
+      var knapp = document.createElement("button");
+      knapp.type = "button";
+      knapp.className = "tfk-fane";
+      knapp.id = id + "-fane";
+      knapp.textContent = panel.getAttribute("data-fane");
+      knapp.setAttribute("role", "tab");
+      knapp.setAttribute("aria-controls", id);
+      panel.id = id;
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", knapp.id);
+      knapp.addEventListener("click", function () { velg(i); });
+      liste.appendChild(knapp);
+      innhold.appendChild(panel);
+      return knapp;
+    });
+
+    function velg(valgt) {
+      knapper.forEach(function (knapp, i) {
+        knapp.setAttribute("aria-selected", i === valgt);
+        knapp.tabIndex = i === valgt ? 0 : -1;
+        paneler[i].classList.toggle("tfk-vis", i === valgt);
+      });
+    }
+
+    // Piltaster, Home og End flytter mellom fanene
+    liste.addEventListener("keydown", function (e) {
+      var n = knapper.length;
+      var i = knapper.indexOf(e.target);
+      var ny = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+      if (i < 0 || ny === undefined) return;
+      e.preventDefault();
+      velg(ny);
+      knapper[ny].focus();
+    });
+
+    boks.appendChild(liste);
+    boks.appendChild(innhold);
+    boks.classList.add("tfk-klar");
+    velg(Math.max(0, paneler.findIndex(function (p) { return p.hasAttribute("data-start"); })));
+  }
+
+  function start() {
+    document.querySelectorAll(".tfk-faner:not(.tfk-klar)").forEach(function (boks) {
+      lagFaner(boks, Math.random().toString(36).slice(2, 7));
+    });
+  }
+
+  // Datawrapper sender riktig høyde for hvert kart; juster iframen deretter
+  if (!window.tfkFanerLytter) {
+    window.tfkFanerLytter = true;
+    window.addEventListener("message", function (e) {
+      var hoyder = e.data && e.data["datawrapper-height"];
+      if (!hoyder) return;
+      document.querySelectorAll(".tfk-faner iframe").forEach(function (iframe) {
+        if (iframe.contentWindow !== e.source) return;
+        Object.keys(hoyder).forEach(function (id) { iframe.style.height = hoyder[id] + "px"; });
+      });
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>

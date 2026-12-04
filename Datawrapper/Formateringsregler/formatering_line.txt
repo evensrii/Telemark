@@ -1,0 +1,191 @@
+//// Formatting reference: line charts (Datawrapper type "d3-lines")
+
+Source: chart OO3us ("Andel sysselsatte innvandrere"), fetched 2026-11-06 via GET https://api.datawrapper.de/v3/charts/OO3us
+Data at the time: Sandkasse/Datawrapper/Migrering/Dummy data/linjediagram.csv (5 series, 2015-2025)
+
+The general rules in formatering_generelt.txt (palette, data source, "Andel" = %, footer, language, live data)
+apply too. This file only has rules specific to line charts; where they disagree, this file wins.
+
+Part 1 is your own rules, written in plain language.
+Part 2 is the technical reference: the API keys and values that make OO3us look the way it does.
+Where they disagree, Part 1 wins.
+Keys are set with PATCH https://api.datawrapper.de/v3/charts/{id} and body {"metadata": {...}}.
+
+
+////////////////////////////////////////////////////////////
+//// PART 1: CUSTOM RULES
+////////////////////////////////////////////////////////////
+
+// Colors
+Ordinary series get colors from the palette in formatering_generelt.txt, in column order.
+Country and county series (reference lines) are grey (Stein #7B7B7A), see "Reference lines" in Part 2.
+
+
+// Lines and symbols
+If 5 series or more, dont use line symbols. Country and county series (reference lines, see Part 2) are not counted,
+and never get symbols. Example: Befolkningen, Gruppe 1-land, Gruppe 2-land, Hele landet, Telemark = 3 series counted,
+so the three ordinary lines get symbols.
+Symbols are only shown on the first and last value of each line, not on every point.
+
+
+// Value labels and series labels
+If more than 6 series in total (country and county series included), use a legend instead of series labels.
+Value labels (first and last point) are still shown.
+If 3 or more other series (country and county series not counted), put the country and county series in the legend
+instead of giving them series labels. The other series keep their series labels.
+(Rounding of values: see formatering_generelt.txt)
+
+
+// Axes and grid lines
+Y-axis min: Below lowest value (padding of 10 % of the data range), rounded down to a multiple of the step,
+            never below 0 (unless the data has negative values)
+Y-axis max: Above highest value (padding of 10 % of the data range), rounded up to a multiple of the step,
+            never above 100 for shares ("Andel" in the title)
+Step:       A round number (1, 2 or 5 times 10, 100, 0.1 etc.) close to a fifth of the data range,
+            so the rounding follows the size of the numbers
+Min span:   If the data range is less than 20 % of the largest value, widen it around its middle to that size
+            before applying the rules above, so small changes don't look dramatic
+Example:    values 44.5-72.0, range 27.5, step 5: 44.5 - 2.75 = 41.75 -> 40, 72.0 + 2.75 = 74.75 -> 75
+            values 1200-4000 -> 500-4500, values 0.2-0.8 -> 0.1-0.9, values -3.1 to 4.2 -> -4 to 6
+            values 63.7-65.9 (narrow) -> 56-74
+The range is calculated from the data each time the chart script runs, not when Datawrapper refreshes the data.
+
+
+// Size
+
+
+// Other
+
+
+// Optional: area fill (off by default; only when asked for, e.g. "Coloring below each line")
+Fill the area between each line and the zero line with the line's own color, semi-transparent (opacity 0.3).
+With area fill: no dots (symbols) or value labels on the lines, and the series names in a legend (not at the
+line ends). A series with only scattered single values (no two values in a row, e.g. "Mdir enkeltår") is
+shown as dots only, in the color of the series it belongs to (shared word in the name), without fill or
+legend entry. Reference: chart cWPn1; look as the Everviz chart for norskeutslipp.
+Key: metadata.visualize.custom-area-fills, one entry per series:
+  {"id": <unique id>, "from": "<series name>", "to": "--zero-baseline--", "color": "<line color>",
+   "opacity": 0.3, "colorNegative": "#F76454", "interpolation": "linear", "useMixedColors": false}
+
+
+// Optional: highlighted period (off by default; only when asked for, e.g. "Highlight between 2020 and 2023,
+// named 'Vestfold og Telemark'")
+A grey shaded band over the period on the x axis, with a short text in its top left corner.
+Reference: chart HMOHj.
+Keys (metadata.visualize):
+  range-annotations  [{"id": <id>, "type": "x", "display": "range", "color": "#888", "opacity": 10,
+                       "strokeType": "solid", "strokeWidth": 1, "pattern": {"gap": 3, "type": "solid", "width": 3},
+                       "position": {"x0": "2020/01/01 00:00", "x1": "2023/01/01 00:00", "y0": "0", "y1": "0",
+                                    "yAxis": "y"},
+                       "showMobile": true, "showDesktop": true}]
+                     (x0/x1: the start and end year as dates; y0/y1 are not used for type "x")
+  text-annotations   [{"id": <id>, "text": "Vestfold og Telemark", "align": "tl", "size": 14, "bold": false,
+                       "italic": false, "underline": false, "bg": false, "dx": 0, "dy": 0,
+                       "position": {"x": "2020/01/01 14:00", "y": "<top of the y axis>"},
+                       "connectorLine": {"enabled": false}, "showMobile": true, "showDesktop": true,
+                       "mobileFallback": true}]
+                     (text at the start of the band, at the top of the y axis, left-aligned under that point)
+
+
+
+////////////////////////////////////////////////////////////
+//// PART 2: TECHNICAL REFERENCE (from OO3us)
+////////////////////////////////////////////////////////////
+
+//// Chart level (top level, not under "metadata")
+
+type        "d3-lines"
+(language and theme: see formatering_generelt.txt)
+
+
+//// metadata.visualize: colors
+
+base-color         1       (index in the theme palette; a hex code also works, e.g. "#00818c")
+color-category     {"map": {"<series name>": "<hex>", ...}}   (color per series; overrides base-color)
+                   OO3us:
+                     Befolkningen     #337580
+                     Gruppe 1-land    #c54564
+                     Gruppe 2-land    #b7ad61
+                     Hele landet      #7b7b7a   (grey: reference line)
+                     Telemark         #7b7b7a   (grey: reference line)
+                   (the map also contains two old, long series names; they are leftovers and have no effect)
+variate-colors     false   (true = Datawrapper makes its own shades when several lines share a color)
+label-colors       true    (series labels get the line's color)
+value-label-colors true    (value labels get the line's color)
+
+
+//// metadata.visualize: lines (one entry per series name, must match the CSV header)
+
+lines.<series>.width                 not set in OO3us = default 2 px
+                                     ("style0" = 2 px, "style1" = 3 px, "style2" = 4 px, "style3" = 1 px,
+                                      measured from test exports, not documented)
+lines.<series>.dash                  not set = solid line, "style1" = dotted, "style3" = long dashes
+                                     (seen in a PNG export of OO3us; "style2" not checked)
+                                     Which series get which style: see "Reference lines" below.
+lines.<series>.symbols.enabled       true on Befolkningen, Gruppe 1-land, Gruppe 2-land
+                                     (not set on Hele landet and Telemark = no symbols)
+lines.<series>.symbols.on            "every" in OO3us (symbol on every point). Part 1 rule: "both" = first and
+                                     last point only (other options: "first", "last")
+lines.<series>.symbols.size          4.5
+lines.<series>.symbols.shape         not set = circle
+lines.<series>.symbols.style         not set = filled ("fill"); "hollow" gives an outline only
+lines.<series>.valueLabels.enabled   true      (value shown at the first and last point, seen in OO3us)
+lines.<series>.colorKey              true = series shown in the legend above the chart (with its dash pattern)
+lines.<series>.directLabel           false = no series label at the end of the line
+                                     (legend is set per series; found in chart gO4ry, where only Hele landet and
+                                      Telemark were put in the legend. The top-level "legend" key has no effect)
+
+Series names in "lines" and "color-category" must match the CSV header exactly.
+
+
+//// Reference lines (national and county level)
+
+Series that represent the whole country or the county are reference lines: grey, dashed, no symbols.
+The two levels must have different dash patterns so they can be told apart.
+
+Level      Possible series names                 Color      lines.<series>.dash   Symbols
+Country    "Hele landet", "Norge", "Landet"      #7b7b7a    "style1" (dotted)        off
+County     "Telemark", "Fylket"                  #7b7b7a    "style3" (long dashes)   off
+
+Match the series name exactly as listed (it must equal the CSV header).
+Value labels stay on, as for the other series.
+
+
+//// metadata.visualize: axes and grid lines
+
+x-grid               "off"      (vertical grid lines; "on" = on)
+y-grid               "on"       (horizontal grid lines)
+x-grid-format        "YYYY"     (show the x-axis as years)
+y-grid-format        "0%"       (y-axis labels with % sign; "0" = whole numbers without %)
+                                (value labels follow this format too, so "0"/"0%" also rounds them to
+                                 whole numbers; seen in PNG exports)
+tooltip-number-format "0.0"     (tooltips, set separately from the y-axis; "0.0%" for shares.
+                                 Found in chart ybCga)
+y-grid-labels        "auto"
+y-grid-label-align   "left"
+y-grid-subdivide     true
+scale-y              "linear"   ("log" = logarithmic)
+custom-range-y       ["40", ""] (y min 40, max automatic; "" = automatic)
+custom-range-x       ["", ""]   (automatic)
+custom-ticks-x/-y    ""         (automatic)
+
+
+//// metadata.visualize: other
+
+interpolation        "linear"   (straight lines; "monotone-x" = smoothed, "step-after" = steps)
+show-tooltips        true
+connector-lines      true       (lines from series labels to the line end when labels must be moved apart)
+label-margin         0
+highlighted-series   []         (series to emphasise; the others are toned down)
+text-annotations     []         (text placed in the chart)
+range-annotations    []         (shaded areas/bands)
+custom-area-fills    []         (fill between lines)
+dark-mode-invert     true
+labeling             not set in OO3us = default (series labels at the right end of the lines)
+
+
+//// metadata.visualize: height
+
+plotHeightMode       "ratio"    ("fixed" = fixed height in px)
+plotHeightRatio      0.6        (plot height = 0.6 x width)
+plotHeightFixed      400        (only used when plotHeightMode = "fixed")

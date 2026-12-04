@@ -1,0 +1,1 @@
+Rå inndata ligger på C:\Users\eve1509\Telemark fylkeskommune\Analysenettverket i TFK - Generelt\Prosjekter\Ungdata pluss\Nettsider\Kommuneresultater

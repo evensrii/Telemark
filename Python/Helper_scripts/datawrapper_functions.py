@@ -9,7 +9,7 @@ import pandas as pd
 ##   - "Label+Value": map label with the name and the value on two lines, e.g. "Bamble<br>37%"
 ##   - "Data_fra_aar": the year (or period) of the data, e.g. "2026" or "2022-2026", for use in tooltips
 ## A new year is detected by handle_output_data as a value change (in "Data_fra_aar"), not a header change.
-## Rules: Sandkasse/Datawrapper/Migrering/Formatering/formatering_map.txt
+## Rules: Datawrapper/Formateringsregler/formatering_map.txt
 
 
 def is_share(name):
