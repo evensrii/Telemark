@@ -1,26 +1,26 @@
 Loaded .env file from: C:\Analyse\Telemark\Python\token.env
 GITHUB_TOKEN loaded successfully.
-[2026-12-03 08:14:56] Loaded .env file from: C:\Analyse\Telemark\Python\token.env
-[2026-12-03 08:14:56] GITHUB_TOKEN loaded successfully.
-[2026-12-03 08:15:08] Latest date in GitHub files: 2026-11-30
-[2026-12-03 08:15:08] Querying data for 2026-12-01
-[2026-12-03 08:15:08] API Response status code: 200
+[2026-12-04 08:14:21] Loaded .env file from: C:\Analyse\Telemark\Python\token.env
+[2026-12-04 08:14:21] GITHUB_TOKEN loaded successfully.
+[2026-12-04 08:14:32] Latest date in GitHub files: 2026-12-01
+[2026-12-04 08:14:32] Querying data for 2026-12-02
+[2026-12-04 08:14:33] API Response status code: 200
 Saved file to C:\Analyse\Telemark\Python\Temp\2026.csv
-[2026-12-03 08:15:16] Row count changed: 408765 -> 409989
+[2026-12-04 08:14:40] Row count changed: 409989 -> 411213
 
 Added rows (showing up to 10):
-Antall mlere: 1276.0, Forbruk (kWh): 2719.757, Gruppe: Husholdninger, Knr: 4010, Kommunenavn: Siljan, Tid: 2026-11-30 23:00:00+00:00
-Antall mlere: 290.0, Forbruk (kWh): 2293.639, Gruppe: Næring (unntatt industri), Knr: 4022, Kommunenavn: Seljord, Tid: 2026-11-30 23:00:00+00:00
-Antall mlere: 91.0, Forbruk (kWh): 360.152, Gruppe: Industri, Knr: 4022, Kommunenavn: Seljord, Tid: 2026-11-30 23:00:00+00:00
-Antall mlere: 2172.0, Forbruk (kWh): 3961.028, Gruppe: Husholdninger, Knr: 4022, Kommunenavn: Seljord, Tid: 2026-11-30 23:00:00+00:00
-Antall mlere: 201.0, Forbruk (kWh): 3447.458, Gruppe: Industri, Knr: 4005, Kommunenavn: Notodden, Tid: 2026-11-30 23:00:00+00:00
-Antall mlere: 525.0, Forbruk (kWh): 181451.22, Gruppe: Industri, Knr: 4001, Kommunenavn: Porsgrunn, Tid: 2026-11-30 23:00:00+00:00
-Antall mlere: 19576.0, Forbruk (kWh): 39280.453, Gruppe: Husholdninger, Knr: 4001, Kommunenavn: Porsgrunn, Tid: 2026-11-30 23:00:00+00:00
-Antall mlere: 870.0, Forbruk (kWh): 5876.512, Gruppe: Næring (unntatt industri), Knr: 4005, Kommunenavn: Notodden, Tid: 2026-11-30 23:00:00+00:00
-Antall mlere: 51.0, Forbruk (kWh): 344.618, Gruppe: Industri, Knr: 4010, Kommunenavn: Siljan, Tid: 2026-11-30 23:00:00+00:00
-Antall mlere: 1707.0, Forbruk (kWh): 14834.339, Gruppe: Næring (unntatt industri), Knr: 4001, Kommunenavn: Porsgrunn, Tid: 2026-11-30 23:00:00+00:00
+Antall mlere: 1276.0, Forbruk (kWh): 2480.729, Gruppe: Husholdninger, Knr: 4010, Kommunenavn: Siljan, Tid: 2026-12-01 23:00:00+00:00
+Antall mlere: 290.0, Forbruk (kWh): 2122.405, Gruppe: Næring (unntatt industri), Knr: 4022, Kommunenavn: Seljord, Tid: 2026-12-01 23:00:00+00:00
+Antall mlere: 91.0, Forbruk (kWh): 326.979, Gruppe: Industri, Knr: 4022, Kommunenavn: Seljord, Tid: 2026-12-01 23:00:00+00:00
+Antall mlere: 2172.0, Forbruk (kWh): 3644.194, Gruppe: Husholdninger, Knr: 4022, Kommunenavn: Seljord, Tid: 2026-12-01 23:00:00+00:00
+Antall mlere: 201.0, Forbruk (kWh): 3213.065, Gruppe: Industri, Knr: 4005, Kommunenavn: Notodden, Tid: 2026-12-01 23:00:00+00:00
+Antall mlere: 524.0, Forbruk (kWh): 195267.06, Gruppe: Industri, Knr: 4001, Kommunenavn: Porsgrunn, Tid: 2026-12-01 23:00:00+00:00
+Antall mlere: 19576.0, Forbruk (kWh): 35577.02, Gruppe: Husholdninger, Knr: 4001, Kommunenavn: Porsgrunn, Tid: 2026-12-01 23:00:00+00:00
+Antall mlere: 872.0, Forbruk (kWh): 5464.048, Gruppe: Næring (unntatt industri), Knr: 4005, Kommunenavn: Notodden, Tid: 2026-12-01 23:00:00+00:00
+Antall mlere: 51.0, Forbruk (kWh): 301.229, Gruppe: Industri, Knr: 4010, Kommunenavn: Siljan, Tid: 2026-12-01 23:00:00+00:00
+Antall mlere: 1709.0, Forbruk (kWh): 13961.381, Gruppe: Næring (unntatt industri), Knr: 4001, Kommunenavn: Porsgrunn, Tid: 2026-12-01 23:00:00+00:00
 ... and 1214 more rows
 File uploaded successfully: Data/04_Klima og ressursforvaltning/Kraft og energi/Elhub/2026.csv
 Keeping CSV file: C:\Analyse\Telemark\Python\Temp\2026.csv
-[2026-12-03 08:16:33] New data detected in 2026.csv and pushed to GitHub.
-[2026-12-03 08:16:33] New data status log written to C:\Analyse\Telemark\Python\Log\new_data_status_Klima_og_energi_-_Stromforbruk_(Elhub).log
+[2026-12-04 08:15:53] New data detected in 2026.csv and pushed to GitHub.
+[2026-12-04 08:15:53] New data status log written to C:\Analyse\Telemark\Python\Log\new_data_status_Klima_og_energi_-_Stromforbruk_(Elhub).log
