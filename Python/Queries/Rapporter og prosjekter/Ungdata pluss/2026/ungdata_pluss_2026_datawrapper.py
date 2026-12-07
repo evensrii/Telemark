@@ -92,11 +92,30 @@ df_maps[["tittel_kort", "beskrivelse_kart"]] = df_maps["beskrivelse"].apply(
     lambda t: pd.Series(tittel_og_beskrivelse(t))
 )
 df_maps["tittel"] = df_maps["tittel_kort"] + " (" + df_maps["trinn"] + ", " + df_maps["aar"].astype(str) + ")"
-df_maps["fane"] = df_maps["trinn"] + " (" + df_maps["aar"].astype(str) + ")"
+# Fanetekst i mockupene: "5. - 7. trinn (2023)"
+df_maps["fane"] = df_maps["trinn"].str.replace("–", " - ") + " (" + df_maps["aar"].astype(str) + ")"
+
+## Telemark samlet (radene for Telemark i inndata), rundet til hele prosent. Hele prosent også av
+## personvernhensyn: med én desimal kunne Telemark-tallet sammen med kommunetallene avsløre skjulte verdier.
+telemark = df_input[df_input["kommune"] == "Telemark"].set_index(["indikator", "trinn"])["andel_prosent"]
+
+
+def lag_intro(row):
+    andel = telemark.get((row.indikator, row.trinn))
+    if andel is None or pd.isna(andel):
+        print(f"Advarsel: ingen Telemark-verdi for {row.indikator}, {row.trinn}")
+        return row.beskrivelse_kart
+    linje = f"Telemark samlet: {int(math.floor(andel + 0.5))} %"
+    if row.beskrivelse_kart:
+        return f"{row.beskrivelse_kart}.<br><b>{linje}</b>"
+    return linje
+
+
+df_maps["intro"] = [lag_intro(row) for row in df_maps.itertuples()]
 
 pd.set_option("display.width", 250)
 pd.set_option("display.max_colwidth", 80)
-print(df_maps[["mappe", "fil", "tittel", "beskrivelse_kart"]])
+print(df_maps[["mappe", "fil", "tittel", "intro"]])
 
 ################# Felles intervaller #################
 
@@ -145,7 +164,7 @@ def ekstra_metadata(row):
     return {
         "title": row.tittel,
         "metadata": {
-            "describe": {"intro": row.beskrivelse_kart},
+            "describe": {"intro": row.intro},
             "annotate": {"notes": row.notat},
             "visualize": {
                 "colorscale": {
@@ -241,7 +260,7 @@ for row in df_maps.itertuples():
         row.csv,
         row.tittel,
         source=SOURCE,
-        description=row.beskrivelse_kart,
+        description=row.intro,
         folder_id=folder_id,
         num_steps=len(row.grenser) - 1,
     )
@@ -278,11 +297,14 @@ for indikator, d in df_maps[df_maps["mappe"] == "multiple_time_points"].groupby(
         print(f"{indikator}: mangler kart, ingen mockup")
         continue
     paneler = []
+    siste_aar = d["aar"].max()
     for row in d.itertuples():
         chart = register_by_file.loc[row.fil]
         src = chart["public_url"].rstrip("/") + "/?dark=false"
+        # Det nyeste tidspunktet (8.–10. trinn) vises først (data-start i malens skript)
+        start = " data-start" if row.aar == siste_aar else ""
         paneler.append(
-            f'  <div data-fane="{html.escape(row.fane)}">\n'
+            f'  <div data-fane="{html.escape(row.fane)}"{start}>\n'
             f'    <iframe title="{html.escape(row.tittel)}" aria-label="Kart" src="{src}" scrolling="no" '
             # Starthøyde; skriptet i malen justerer høyden etter det Datawrapper sender (embed-height er 400 rett
             # etter første publisering, som er for lavt)

@@ -175,6 +175,11 @@ SCRIPTS = [
     (os.path.join(PYTHON_PATH, "Queries/Bystrategi_Grenland/Trafikksikkerhet/trafikkulykker_vegkart.py"), "Bystrategi Grenland - Trafikkulykker Vegkart"),
     (os.path.join(PYTHON_PATH, "Queries/Bystrategi_Grenland/Trafikksikkerhet/trafikkulykker_ssb.py"), "Bystrategi Grenland - Trafikkulykker SSB"),
     (os.path.join(PYTHON_PATH, "Queries/Bystrategi_Grenland/Kollektivtransport/buss_punktlighet.py"), "Bystrategi Grenland - Buss punktlighet"),
+    (os.path.join(PYTHON_PATH, "Queries/Bystrategi_Grenland/Kollektivtransport/buss_passasjerer.py"), "Bystrategi Grenland - Buss passasjerer"),
+    (os.path.join(PYTHON_PATH, "Queries/Bystrategi_Grenland/Kollektivtransport/buss_ruter.py"), "Bystrategi Grenland - Buss ruter"),
+    (os.path.join(PYTHON_PATH, "Queries/Bystrategi_Grenland/Kollektivtransport/jernbane_passasjerer.py"), "Bystrategi Grenland - Jernbane passasjerer"),
+    (os.path.join(PYTHON_PATH, "Queries/Bystrategi_Grenland/Kollektivtransport/jernbane_punktlighet.py"), "Bystrategi Grenland - Jernbane punktlighet"),
+    (os.path.join(PYTHON_PATH, "Queries/Bystrategi_Grenland/Kollektivtransport/jernbane_stasjoner.py"), "Bystrategi Grenland - Jernbane stasjoner"),
 
     ## Boligbehovsanalyse
     (os.path.join(PYTHON_PATH, "Queries/Rapporter og prosjekter/Boligbehovsanalyse/Framtidig boligbehov/framtidig_boligbehov.py"), "Boligbehovsanalyse - Framtidig boligbehov"),
