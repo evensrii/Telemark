@@ -1,0 +1,38 @@
+Loaded .env file from: C:\Analyse\Telemark\Python\token.env
+GITHUB_TOKEN loaded successfully.
+Busspunktlighet (filoversikt) JSON data loaded successfully.
+Fant 35 Excel-filer
+Rå data: 3915 rader fra 35 filer
+  LineNumber    Year  ... ONTIME                                         Kildefil
+0        NaN     NaN  ...  Count  RTI_HIST_DETAIL_REGION_LINJE_RAWT24_012024.xlsx
+1     Totals  Totals  ...  44555  RTI_HIST_DETAIL_REGION_LINJE_RAWT24_012024.xlsx
+2     808001    2024  ...  11479  RTI_HIST_DETAIL_REGION_LINJE_RAWT24_012024.xlsx
+3     808002    2024  ...   5375  RTI_HIST_DETAIL_REGION_LINJE_RAWT24_012024.xlsx
+4     808003    2024  ...   7309  RTI_HIST_DETAIL_REGION_LINJE_RAWT24_012024.xlsx
+5     808004    2024  ...   2131  RTI_HIST_DETAIL_REGION_LINJE_RAWT24_012024.xlsx
+6     808005    2024  ...   2387  RTI_HIST_DETAIL_REGION_LINJE_RAWT24_012024.xlsx
+7     808006    2024  ...   2974  RTI_HIST_DETAIL_REGION_LINJE_RAWT24_012024.xlsx
+8     808007    2024  ...   2489  RTI_HIST_DETAIL_REGION_LINJE_RAWT24_012024.xlsx
+9     808008    2024  ...    233  RTI_HIST_DETAIL_REGION_LINJE_RAWT24_012024.xlsx
+
+[10 rows x 7 columns]
+Ferdig tabell: 3845 rader, perioder 2024-01-01 til 2026-11-01
+  LineNumber  ...                                         Kildefil
+0       8001  ...  RTI_HIST_DETAIL_REGION_LINJE_RAWT24_012024.xlsx
+1       8002  ...  RTI_HIST_DETAIL_REGION_LINJE_RAWT24_012024.xlsx
+2       8003  ...  RTI_HIST_DETAIL_REGION_LINJE_RAWT24_012024.xlsx
+3       8004  ...  RTI_HIST_DETAIL_REGION_LINJE_RAWT24_012024.xlsx
+4       8005  ...  RTI_HIST_DETAIL_REGION_LINJE_RAWT24_012024.xlsx
+5       8006  ...  RTI_HIST_DETAIL_REGION_LINJE_RAWT24_012024.xlsx
+6       8007  ...  RTI_HIST_DETAIL_REGION_LINJE_RAWT24_012024.xlsx
+7       8008  ...  RTI_HIST_DETAIL_REGION_LINJE_RAWT24_012024.xlsx
+8       8010  ...  RTI_HIST_DETAIL_REGION_LINJE_RAWT24_012024.xlsx
+9       8011  ...  RTI_HIST_DETAIL_REGION_LINJE_RAWT24_012024.xlsx
+
+[10 rows x 9 columns]
+All tasks completed successfully.
+Saved file to C:\Analyse\Telemark\Python\Temp\buss_punktlighet.csv
+[2026-12-07 08:27:48] No new data to upload. Skipping GitHub update.
+Keeping CSV file: C:\Analyse\Telemark\Python\Temp\buss_punktlighet.csv
+No new data detected.
+New data status log written to C:\Analyse\Telemark\Python\Log\new_data_status_Bystrategi_Grenland_-_Buss_punktlighet.log
