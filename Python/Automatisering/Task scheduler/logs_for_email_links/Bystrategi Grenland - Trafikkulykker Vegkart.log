@@ -1,0 +1,89 @@
+Loaded .env file from: C:\Analyse\Telemark\Python\token.env
+GITHUB_TOKEN loaded successfully.
+Trafikkulykker (NVDB/Vegkart) CSV data loaded successfully.
+Rå eksport: 13900 rader, 116 kolonner
+   OBJ.VEGOBJEKT-ID  ...  EGS.HISTORISK SIDEANLEGGSDEL METERVERDI (NY).11934
+0         107134439  ...                                                NaN 
+1         107148899  ...                                                NaN 
+2         107161303  ...                                                NaN 
+3         107166000  ...                                                NaN 
+4         107184627  ...                                                NaN 
+
+[5 rows x 116 columns]
+Ulykker uten koordinater: 626
+Ferdig tabell: 13900 rader, 56 kolonner
+   VEGOBJEKT_ID  ALVORLIGHETSGRAD  ... Fotgjenger involvert Syklist involvert
+0     107124145               NaN  ...                   Ja               NaN
+1     107124150               NaN  ...                  NaN               NaN
+2     107124155               NaN  ...                  NaN               NaN
+3     107124160               NaN  ...                  NaN               NaN
+4     107124168               NaN  ...                  NaN               NaN
+
+[5 rows x 56 columns]
+VEGOBJEKT_ID                          Int64
+ALVORLIGHETSGRAD                    float64
+ULYKKESDATO                             str
+ULYKKESKLOKKESLETT                      str
+UKEDAG                                  str
+MÅNED                                 int64
+ULYKKESKODE                             str
+ANTALL ENHETER                        Int64
+ANTALL DREPTE                         Int64
+ANTALL MEGET ALVORLIG SKADET          Int64
+ANTALL ALVORLIG SKADET                Int64
+ANTALL LETTERE SKADET                 Int64
+VEGTYPE                                 str
+STEDSFORHOLD                            str
+DEKKETYPE                               str
+FØREFORHOLD                             str
+VÆRFORHOLD                              str
+LYSFORHOLD                              str
+KJØREFELTTYPE                           str
+ANTALL KJØREFELT                      Int64
+TETTSTED                                str
+FARTSGRENSE                           Int64
+HISTORISK VEGKATEGORI                   str
+HISTORISK VEGNUMMER                   Int64
+UID                                     str
+UKEDAGSTYPE                             str
+ULYKKESTYPE                             str
+ULYKKESTYPE UNDERKATEGORI               str
+ÅR                                    Int64
+ANTALL ANDRE ENHETER                  Int64
+ANTALL BUSS                           Int64
+ANTALL FOTGJENGERE                    Int64
+ANTALL LASTEBIL                       Int64
+ANTALL LETT MC                        Int64
+ANTALL MC                             Int64
+ANTALL MOPED                          Int64
+ANTALL PERSONBIL                      Int64
+ANTALL SKINNEGÅENDE MATERIELL         Int64
+ANTALL LITEN ELEKTRISK MOTORVOGN      Int64
+ANTALL SYKKEL                         Int64
+ANTALL TRAKTOR                        Int64
+ANTALL UKJENTE ENHETER                Int64
+ANTALL VAREBIL                        Int64
+ÅRSDØGNTRAFIKK                        Int64
+VEGBELYSNING                            str
+FYLKENAVN                               str
+FYLKENUMMER                           Int64
+KOMMUNENAVN                             str
+KOMMUNENUMMER                         Int64
+VEGSYSTEMREFERANSE                      str
+VEGKATEGORI                             str
+VEGNUMMER                             Int64
+Latitude                            float64
+Longitude                           float64
+Fotgjenger involvert                    str
+Syklist involvert                       str
+dtype: object
+All tasks completed successfully.
+Saved file to C:\Analyse\Telemark\Python\Temp\trafikkulykker_vegkart.csv
+[2026-12-07 08:27:25] No new data to upload. Skipping GitHub update.
+Keeping CSV file: C:\Analyse\Telemark\Python\Temp\trafikkulykker_vegkart.csv
+No new data detected.
+New data status log written to C:\Analyse\Telemark\Python\Log\new_data_status_Bystrategi_Grenland_-_Trafikkulykker_Vegkart.log
+
+Errors/Warnings:
+C:\Analyse\Telemark\Python\Helper_scripts\utility_functions.py:72: DtypeWarning: Columns (0: LOK.KOMMUNENUMMER) have mixed types. Specify dtype option on import or set low_memory=False.
+  data = pd.read_csv(
