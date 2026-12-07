@@ -1,0 +1,56 @@
+Loaded .env file from: C:\Analyse\Telemark\Python\token.env
+GITHUB_TOKEN loaded successfully.
+SSB 12044 (trafikkulykker per år) CSV data loaded successfully.
+SSB 10209 (trafikkulykker per måned) CSV data loaded successfully.
+             Region - region  ... 12044: Personer drept eller skadd i veitrafikkulykker,
+0  K-4001 - K-4001 Porsgrunn  ...                                                 45    
+1  K-4001 - K-4001 Porsgrunn  ...                                                  0    
+2  K-4001 - K-4001 Porsgrunn  ...                                                  0    
+3  K-4001 - K-4001 Porsgrunn  ...                                                 69    
+4  K-4001 - K-4001 Porsgrunn  ...                                                  2    
+
+[5 rows x 4 columns]
+             Region - region  ... 10209: Drepte eller skadde i trafikkulykker,
+0  K-4001 - K-4001 Porsgrunn  ...                                            3
+1  K-4001 - K-4001 Porsgrunn  ...                                            0
+2  K-4001 - K-4001 Porsgrunn  ...                                            0
+3  K-4001 - K-4001 Porsgrunn  ...                                            3
+4  K-4001 - K-4001 Porsgrunn  ...                                            1
+
+[5 rows x 4 columns]
+Per år: 1190 rader, 2016-2025
+  Kommunenummer Kommunenavn    År  Statistikkvariabel  Antall Datokobling
+0          4001   Porsgrunn  2016              Drepte       0  2016-01-01
+1          4001   Porsgrunn  2016         Dødsulykker       0  2016-01-01
+2          4001   Porsgrunn  2016        Hardt skadde       2  2016-01-01
+3          4001   Porsgrunn  2016      Lettere skadde      66  2016-01-01
+4          4001   Porsgrunn  2016        Skadde i alt      69  2016-01-01
+5          4001   Porsgrunn  2016             Ulykker      45  2016-01-01
+6          4001   Porsgrunn  2016  Uoppgitt skadegrad       1  2016-01-01
+7          4001   Porsgrunn  2017              Drepte       0  2017-01-01
+8          4001   Porsgrunn  2017         Dødsulykker       0  2017-01-01
+9          4001   Porsgrunn  2017        Hardt skadde       2  2017-01-01
+Per måned: 21335 rader, 2011-11-01 til 2026-10-01
+         Dato    År  Måned  ... Kommunenavn             Statistikkvariabel Antall
+0  2011-11-01  2011     11  ...   Porsgrunn              Drepte (personer)      0
+1  2011-11-01  2011     11  ...   Porsgrunn                    Dødsulykker      0
+2  2011-11-01  2011     11  ...   Porsgrunn        Hardt skadde (personer)      1
+3  2011-11-01  2011     11  ...   Porsgrunn      Lettere skadde (personer)      2
+4  2011-11-01  2011     11  ...   Porsgrunn        Skadde i alt (personer)      3
+5  2011-11-01  2011     11  ...   Porsgrunn                        Ulykker      3
+6  2011-11-01  2011     11  ...   Porsgrunn  Uoppgitt skadegrad (personer)      0
+7  2011-12-01  2011     12  ...   Porsgrunn              Drepte (personer)      0
+8  2011-12-01  2011     12  ...   Porsgrunn                    Dødsulykker      0
+9  2011-12-01  2011     12  ...   Porsgrunn        Hardt skadde (personer)      0
+
+[10 rows x 7 columns]
+All tasks completed successfully.
+Saved file to C:\Analyse\Telemark\Python\Temp\trafikkulykker_ssb_ar.csv
+[2026-12-07 08:27:33] No new data to upload. Skipping GitHub update.
+Keeping CSV file: C:\Analyse\Telemark\Python\Temp\trafikkulykker_ssb_ar.csv
+Saved file to C:\Analyse\Telemark\Python\Temp\trafikkulykker_ssb_maned.csv
+[2026-12-07 08:27:34] No new data to upload. Skipping GitHub update.
+Keeping CSV file: C:\Analyse\Telemark\Python\Temp\trafikkulykker_ssb_maned.csv
+No new data detected in trafikkulykker_ssb_ar.csv.
+No new data detected in trafikkulykker_ssb_maned.csv.
+New data status log written to C:\Analyse\Telemark\Python\Log\new_data_status_Bystrategi_Grenland_-_Trafikkulykker_SSB.log
