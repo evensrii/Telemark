@@ -1,0 +1,45 @@
+Loaded .env file from: C:\Analyse\Telemark\Python\token.env
+GITHUB_TOKEN loaded successfully.
+Vegtrafikkindeks 2026 JSON data loaded successfully.
+Ingen publisert indeks for 2026 (ennå), hopper over.
+Vegtrafikkindeks 2025 JSON data loaded successfully.
+Vegtrafikkindeks 2024 JSON data loaded successfully.
+Vegtrafikkindeks 2023 JSON data loaded successfully.
+Vegtrafikkindeks 2022 JSON data loaded successfully.
+Vegtrafikkindeks 2021 JSON data loaded successfully.
+Vegtrafikkindeks 2020 JSON data loaded successfully.
+Vegtrafikkindeks 2019 JSON data loaded successfully.
+Vegtrafikkindeks 2018 JSON data loaded successfully.
+Hentet indeks for årene: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+All tasks completed successfully.
+Alle kombinasjoner: 432 rader
+  Indeksnavn    År    Område  ...       Døgn Kjøretøylengde Indeks
+0   Grenland  2025  Grenland  ...       Alle           Alle   0.55
+1   Grenland  2025  Grenland  ...       Alle         < 5,6m   0.58
+2   Grenland  2025  Grenland  ...       Alle         > 5,6m  -0.57
+3   Grenland  2025  Grenland  ...    Ukedøgn           Alle   0.85
+4   Grenland  2025  Grenland  ...    Ukedøgn         < 5,6m   0.87
+5   Grenland  2025  Grenland  ...    Ukedøgn         > 5,6m  -0.44
+6   Grenland  2025  Grenland  ...  Helgedøgn           Alle  -0.22
+7   Grenland  2025  Grenland  ...  Helgedøgn         < 5,6m  -0.11
+8   Grenland  2025  Grenland  ...  Helgedøgn         > 5,6m  -1.24
+9   Grenland  2025  Grenland  ...       Alle           Alle   1.18
+
+[10 rows x 7 columns]
+Antall rader: 8
+  Indeksnavn    År    Område  ... Minverdi Målverdi        Dato
+0   Grenland  2025  Grenland  ...       -5        0  2025-12-31
+1   Grenland  2024  Grenland  ...       -5        0  2024-12-31
+2   Grenland  2023  Grenland  ...       -5        0  2023-12-31
+3   Grenland  2022  Grenland  ...       -5        0  2022-12-31
+4   Grenland  2021  Grenland  ...       -5        0  2021-12-31
+5   Grenland  2020  Grenland  ...       -5        0  2020-12-31
+6   Grenland  2019  Grenland  ...       -5        0  2019-12-31
+7   Grenland  2018  Grenland  ...       -5        0  2018-12-31
+
+[8 rows x 11 columns]
+Saved file to C:\Analyse\Telemark\Python\Temp\vegtrafikkindeks.csv
+[2026-12-07 08:24:47] No new data to upload. Skipping GitHub update.
+Keeping CSV file: C:\Analyse\Telemark\Python\Temp\vegtrafikkindeks.csv
+No new data detected.
+New data status log written to C:\Analyse\Telemark\Python\Log\new_data_status_Bystrategi_Grenland_-_Vegtrafikkindeks.log
