@@ -30,8 +30,8 @@ textblock
   samboer, barn eller forelder) til en person med innvandringsgrunn Flukt som kom til Norge
   før eller samtidig.
 
-**Sammenligningsgrupper:** innvandrere og *øvrig befolkning* (personer uten innvandrerbakgrunn).
-Norskfødte med innvandrerforeldre er holdt utenfor sammenligningene, men er med i totalene.
+**Sammenligningsgrupper:** innvandrere, norskfødte med innvandrerforeldre og *øvrig befolkning*
+(personer uten innvandrerbakgrunn, dvs. innvandringskategori A, E, F og G).
 
 **Kommunereformen:** Skien hadde kommunenummer 0806 (til 2019), 3807 (2020-2023, i Vestfold og
 Telemark fylke) og 4003 (fra 2024). Alle tre kodene regnes som Skien, og tidligere bostedskommuner
@@ -123,23 +123,24 @@ generate alder = $aar - fodselsaar
 generate i_alder = alder >= $alder_min & alder <= $alder_maks
 generate kvinne = kjonn == '2'
 
-// Aldersgrupper med én formel. Under 18 år = 0. I tabellene for 20-66 år er gruppe 1 = 20-24 år.
-generate aldgr = (alder >= 18) + (alder >= 25) + (alder >= 30) + (alder >= 40) + (alder >= 50) + (alder >= 67)
-define-labels aldgrlbl 0 'Under 18 år' 1 '18-24 år' 2 '25-29 år' 3 '30-39 år' 4 '40-49 år' 5 '50-66 år' 6 '67 år og eldre'
+// Aldersgrupper med én formel. 18-19 år er egen gruppe, slik at gruppen 20-24 år er lik i
+// tabellene for alle aldre og i tabellene for 20-66 år. 20-24 år er referanse i regresjonene.
+generate aldgr = (alder >= 18) + (alder >= 20) + (alder >= 25) + (alder >= 30) + (alder >= 40) + (alder >= 50) + (alder >= 67)
+define-labels aldgrlbl 0 'Under 18 år' 1 '18-19 år' 2 '20-24 år' 3 '25-29 år' 4 '30-39 år' 5 '40-49 år' 6 '50-66 år' 7 '67 år og eldre'
 assign-labels aldgr aldgrlbl
 
-// ---- Innvandrerbakgrunn: innvandrere mot øvrig befolkning ----
-// Norskfødte med innvandrerforeldre (C) får manglende verdi og faller ut av sammenligningene.
-// Øvrig befolkning = A, E, F, G (og de få som mangler innvandringskategori).
-generate innv = 1 + (invkat != 'B') if invkat != 'C'
-define-labels innvlbl 1 'Innvandrere' 2 'Øvrig befolkning (uten innvandrerbakgrunn)'
+// ---- Innvandrerbakgrunn i tre grupper ----
+// 1 = innvandrer (B), 2 = norskfødt med innvandrerforeldre (C),
+// 3 = øvrig befolkning (A, E, F, G og de få som mangler innvandringskategori)
+generate innv = 1 + (invkat == 'C') + 2 * (invkat != 'B' & invkat != 'C')
+define-labels innvlbl 1 'Innvandrere' 2 'Norskfødte med innvandrerforeldre' 3 'Øvrig befolkning (uten innvandrerbakgrunn)'
 assign-labels innv innvlbl
 
-// ---- Innvandringsgrunn (bare innvandrere) ----
+// ---- Innvandringsgrunn (for innvandrere) ----
 // INNGRUNN1 finnes bare for ikke-nordiske innvandrere som kom fra 1990. Mangler havner i 5.
-// 0 = ikke innvandrer (norskfødte med innvandrerforeldre har også 0 og må filtreres med innv).
-generate innvgr = (innv == 2) + (innv == 1) * (2 + (inngrunn == 'FAM') + 2 * (inngrunn == 'ARB') + 3 * (inngrunn != 'FLU' & inngrunn != 'FAM' & inngrunn != 'ARB'))
-define-labels innvgrlbl 1 'Øvrig befolkning' 2 'Innvandrere: flukt' 3 'Innvandrere: familie' 4 'Innvandrere: arbeid' 5 'Innvandrere: utdanning, annet, ukjent eller mangler'
+// Øvrig befolkning har kode 1, slik at den blir referansegruppe i regresjonene.
+generate innvgr = (innv == 3) + 6 * (innv == 2) + (innv == 1) * (2 + (inngrunn == 'FAM') + 2 * (inngrunn == 'ARB') + 3 * (inngrunn != 'FLU' & inngrunn != 'FAM' & inngrunn != 'ARB'))
+define-labels innvgrlbl 1 'Øvrig befolkning' 2 'Innvandrere: flukt' 3 'Innvandrere: familie' 4 'Innvandrere: arbeid' 5 'Innvandrere: utdanning, annet, ukjent eller mangler' 6 'Norskfødte med innvandrerforeldre'
 assign-labels innvgr innvgrlbl
 generate flyktning = invkat == 'B' & inngrunn == 'FLU'
 
@@ -186,7 +187,7 @@ tabulate kjonn
 tabulate invkat, missing
 
 textblock
-**Innvandrere og øvrig befolkning** (norskfødte med innvandrerforeldre er ikke med):
+**Innvandrerbakgrunn i tre grupper, og innvandrere etter innvandringsgrunn:**
 endblock
 tabulate innv
 tabulate innvgr if innv == 1, cellpct freq
@@ -317,9 +318,14 @@ tabulate kjonn mottaker if i_alder == 1, colpct
 
 textblock
 ### Alder
+1. **Alle mottakere:** antall og andel av mottakerne i hver aldersgruppe.
+2. **20-66 år, kolonneprosent:** aldersfordelingen blant mottakerne («Ja») sammenlignet med
+   resten av befolkningen («Nei»). Viser om mottakerne er yngre eller eldre enn befolkningen ellers.
+3. **20-66 år, radprosent:** andelen av hver aldersgruppe som mottok sosialhjelp (kolonnen «Ja»).
 endblock
 tabulate aldgr if mottaker == 1, cellpct freq
 tabulate aldgr mottaker if i_alder == 1, colpct
+tabulate aldgr mottaker if i_alder == 1, rowpct
 summarize alder if mottaker == 1
 
 textblock
@@ -331,10 +337,9 @@ tabulate fodeland if mottaker == 1, rowsort() bottom(15)
 
 textblock
 ### Innvandrerbakgrunn og innvandringsgrunn
-Norskfødte med innvandrerforeldre er ikke med, så prosentene summerer seg ikke til alle mottakerne.
 endblock
 tabulate innv if mottaker == 1, cellpct freq
-tabulate innvgr if mottaker == 1 & innvgr > 0, cellpct freq
+tabulate innvgr if mottaker == 1, cellpct freq
 
 textblock
 ### Utdanningsnivå (20-66 år)
@@ -365,17 +370,20 @@ tabulate innv langtid if i_alder == 1, rowpct
 textblock
 ## 4.2 Etter innvandringsgrunn, botid og fødeland (20-66 år)
 endblock
-tabulate innvgr mottaker if i_alder == 1 & innvgr > 0, rowpct
+tabulate innvgr mottaker if i_alder == 1, rowpct
 tabulate botidgr mottaker if i_alder == 1 & innv == 1, rowpct
 tabulate botidgr mottaker if i_alder == 1 & flyktning == 1, rowpct
 tabulate fodeland_reg mottaker if i_alder == 1 & innv == 1, rowpct
 
 textblock
 ## 4.3 Skyldes forskjellen ulik alderssammensetning?
-Andel mottakere i hver aldersgruppe, først for innvandrere og så for øvrig befolkning (20-66 år).
+Andel mottakere i hver aldersgruppe (20-66 år), i rekkefølgen innvandrere, norskfødte med
+innvandrerforeldre og øvrig befolkning. Norskfødte med innvandrerforeldre er en ung gruppe, så
+aldersgruppene over 40 år kan være små.
 endblock
 tabulate aldgr mottaker if i_alder == 1 & innv == 1, rowpct
 tabulate aldgr mottaker if i_alder == 1 & innv == 2, rowpct
+tabulate aldgr mottaker if i_alder == 1 & innv == 3, rowpct
 
 textblock
 ## 4.4 Bor i familie med sosialhjelpsmottaker
@@ -391,7 +399,7 @@ Gjennomsnittlige marginaleffekter: endring i sannsynligheten for å motta sosial
 prosentpoeng) sammenlignet med øvrig befolkning, gitt samme alder og kjønn.
 Referanser: øvrig befolkning, 20-24 år og menn. Kontinuerlige variabler er winsorisert.
 endblock
-logit mottaker i.innvgr i.aldgr kvinne if i_alder == 1 & innvgr > 0, mfx(dydx)
+logit mottaker i.innvgr i.aldgr kvinne if i_alder == 1, mfx(dydx)
 
 
 // ============================================================================
@@ -443,8 +451,8 @@ generate sekundaer = flyktning == 1 & kort_botid == 1 & ant_annen >= 1
 generate sekundaer_streng = sekundaer == 1 & ant_annen >= 2
 assign-labels sekundaer jalbl
 assign-labels sekundaer_streng jalbl
-generate flgr = (innv == 2) + (innv == 1) * (2 + flyktning * (1 + kort_botid * (1 + sekundaer)))
-define-labels flgrlbl 1 'Øvrig befolkning' 2 'Andre innvandrere (ikke flukt)' 3 'Flyktninger, botid over maks_botid' 4 'Flyktninger, botid maks_botid eller mindre, bare bodd i Skien' 5 'Sekundærbosatte flyktninger'
+generate flgr = (innv == 3) + 2 * (innv == 2) + (innv == 1) * (3 + flyktning * (1 + kort_botid * (1 + sekundaer)))
+define-labels flgrlbl 1 'Øvrig befolkning' 2 'Norskfødte med innvandrerforeldre' 3 'Andre innvandrere (ikke flukt)' 4 'Flyktninger, botid over maks_botid' 5 'Flyktninger, botid maks_botid eller mindre, bare bodd i Skien' 6 'Sekundærbosatte flyktninger'
 assign-labels flgr flgrlbl
 
 // Botid ved innflytting til Skien (tilnærmet, i hele år)
@@ -552,11 +560,11 @@ tabulate utdniv if sekundaer == 1 & i_alder == 1, cellpct freq
 textblock
 ## 5.6 Mottar de sekundærbosatte oftere sosialhjelp?
 Andel mottakere (kolonnen «Ja») i hver gruppe, 20-66 år. Etter tabellen følger andelen for
-**hele befolkningen** 20-66 år (alle bosatte i Skien, også norskfødte med innvandrerforeldre).
+**hele befolkningen** 20-66 år (alle bosatte i Skien).
 endblock
-tabulate flgr mottaker if i_alder == 1 & flgr > 0, rowpct
+tabulate flgr mottaker if i_alder == 1, rowpct
 tabulate mottaker if i_alder == 1, cellpct freq
-tabulate flgr langtid if i_alder == 1 & flgr > 0, rowpct
+tabulate flgr langtid if i_alder == 1, rowpct
 
 textblock
 **Robusthet:** andel mottakere etter definisjonsvariant og første bosettingskommune (20-66 år).
@@ -758,11 +766,12 @@ tabulate botidgr mottaker if fam_til_fly == 1 & i_alder == 1, rowpct
 // ============================================================================
 // 7. OPPSUMMERING: alle grupper samlet
 // ============================================================================
-// Gjensidig utelukkende grupper (norskfødte med innvandrerforeldre = 0, holdes utenfor):
-//   1 Øvrig befolkning, 2 Andre innvandrere, 3 Familieinnvandrede til flyktninger,
-//   4 Andre flyktninger (ikke sekundærbosatt), 5 Sekundærbosatte flyktninger
-generate sumgr = (innv == 2) + (innv == 1) * (2 + fam_til_fly + flyktning * (2 + sekundaer))
-define-labels sumgrlbl 1 'Øvrig befolkning' 2 'Andre innvandrere' 3 'Familieinnvandrede til flyktninger' 4 'Andre flyktninger' 5 'Sekundærbosatte flyktninger'
+// Gjensidig utelukkende grupper som til sammen er hele befolkningen:
+//   1 Øvrig befolkning, 2 Norskfødte med innvandrerforeldre, 3 Andre innvandrere,
+//   4 Familieinnvandrede til flyktninger, 5 Andre flyktninger (ikke sekundærbosatt),
+//   6 Sekundærbosatte flyktninger
+generate sumgr = (innv == 3) + 2 * (innv == 2) + (innv == 1) * (3 + fam_til_fly + flyktning * (2 + sekundaer))
+define-labels sumgrlbl 1 'Øvrig befolkning' 2 'Norskfødte med innvandrerforeldre' 3 'Andre innvandrere' 4 'Familieinnvandrede til flyktninger' 5 'Andre flyktninger' 6 'Sekundærbosatte flyktninger'
 assign-labels sumgr sumgrlbl
 
 textblock
@@ -770,25 +779,25 @@ textblock
 Antall personer, andel sosialhjelpsmottakere, andel langtidsmottakere og andel som bor i familie
 med mottaker, for hver gruppe. Siste tabell er hele befolkningen 20-66 år.
 endblock
-tabulate sumgr if i_alder == 1 & sumgr > 0
-tabulate sumgr mottaker if i_alder == 1 & sumgr > 0, rowpct
-tabulate sumgr langtid if i_alder == 1 & sumgr > 0, rowpct
-tabulate sumgr i_fam_mottaker if i_alder == 1 & sumgr > 0, rowpct
+tabulate sumgr if i_alder == 1
+tabulate sumgr mottaker if i_alder == 1, rowpct
+tabulate sumgr langtid if i_alder == 1, rowpct
+tabulate sumgr i_fam_mottaker if i_alder == 1, rowpct
 tabulate mottaker if i_alder == 1, cellpct freq
 
 textblock
 ## 7.2 Kjennetegn etter gruppe (20-66 år, kolonneprosent)
 endblock
-tabulate kjonn sumgr if i_alder == 1 & sumgr > 0, colpct
-tabulate aldgr sumgr if i_alder == 1 & sumgr > 0, colpct
-tabulate utdniv sumgr if i_alder == 1 & sumgr > 0, colpct
+tabulate kjonn sumgr if i_alder == 1, colpct
+tabulate aldgr sumgr if i_alder == 1, colpct
+tabulate utdniv sumgr if i_alder == 1, colpct
 
 textblock
 ## 7.3 Logistisk regresjon: gruppeforskjeller justert for alder og kjønn (20-66 år)
 Marginaleffekter mot øvrig befolkning (0,10 = 10 prosentpoeng høyere sannsynlighet for sosialhjelp).
 Ser modellen rar ut (mangler et ledd), kan en gruppe være for liten: sjekk 7.1.
 endblock
-logit mottaker i.sumgr i.aldgr kvinne if i_alder == 1 & sumgr > 0, mfx(dydx)
+logit mottaker i.sumgr i.aldgr kvinne if i_alder == 1, mfx(dydx)
 
 
 // ============================================================================
@@ -832,8 +841,8 @@ keep if noen_gang_skien >= 1
 import fdb/BEFOLKNING_FOEDSELS_AAR_MND as s_faarmnd
 import fdb/BEFOLKNING_INVKAT as s_invkat
 generate s_fodselsaar = int(s_faarmnd / 100)
-generate s_innv = 1 + (s_invkat != 'B') if s_invkat != 'C'
-define-labels s_innvlbl 1 'Innvandrere' 2 'Øvrig befolkning (uten innvandrerbakgrunn)'
+generate s_innv = 1 + (s_invkat == 'C') + 2 * (s_invkat != 'B' & s_invkat != 'C')
+define-labels s_innvlbl 1 'Innvandrere' 2 'Norskfødte med innvandrerforeldre' 3 'Øvrig befolkning (uten innvandrerbakgrunn)'
 assign-labels s_innv s_innvlbl
 define-labels s_jalbl 0 'Nei' 1 'Ja'
 
