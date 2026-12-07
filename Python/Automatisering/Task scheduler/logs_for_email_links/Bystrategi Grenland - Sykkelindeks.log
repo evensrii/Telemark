@@ -1,0 +1,43 @@
+Loaded .env file from: C:\Analyse\Telemark\Python\token.env
+GITHUB_TOKEN loaded successfully.
+Sykkelindeks 2026 JSON data loaded successfully.
+Ingen publisert indeks for 2026 (ennå), hopper over.
+Sykkelindeks 2025 JSON data loaded successfully.
+Sykkelindeks 2024 JSON data loaded successfully.
+Sykkelindeks 2023 JSON data loaded successfully.
+Sykkelindeks 2022 JSON data loaded successfully.
+Sykkelindeks 2021 JSON data loaded successfully.
+Sykkelindeks 2020 JSON data loaded successfully.
+Sykkelindeks 2019 JSON data loaded successfully.
+Hentet indeks for årene: [2019, 2020, 2021, 2022, 2023, 2024, 2025]
+All tasks completed successfully.
+Alle kombinasjoner: 378 rader
+  Indeksnavn    År    Område  ...       Døgn Kjøretøylengde Indeks
+0   Grenland  2025  Grenland  ...       Alle           Alle    NaN
+1   Grenland  2025  Grenland  ...       Alle         < 5,6m    NaN
+2   Grenland  2025  Grenland  ...       Alle         > 5,6m    NaN
+3   Grenland  2025  Grenland  ...    Ukedøgn           Alle    NaN
+4   Grenland  2025  Grenland  ...    Ukedøgn         < 5,6m    NaN
+5   Grenland  2025  Grenland  ...    Ukedøgn         > 5,6m    NaN
+6   Grenland  2025  Grenland  ...  Helgedøgn           Alle    NaN
+7   Grenland  2025  Grenland  ...  Helgedøgn         < 5,6m    NaN
+8   Grenland  2025  Grenland  ...  Helgedøgn         > 5,6m    NaN
+9   Grenland  2025  Grenland  ...       Alle           Alle   4.82
+
+[10 rows x 7 columns]
+Antall rader: 7
+  Indeksnavn    År    Område  ... Minverdi Målverdi        Dato
+0   Grenland  2025  Grenland  ...       -5        0  2025-12-31
+1   Grenland  2024  Grenland  ...       -5        0  2024-12-31
+2   Grenland  2023  Grenland  ...      -15        0  2023-12-31
+3   Grenland  2022  Grenland  ...       -5        0  2022-12-31
+4   Grenland  2021  Grenland  ...      -15        0  2021-12-31
+5   Grenland  2020  Grenland  ...      -15        0  2020-12-31
+6   Grenland  2019  Grenland  ...      -15        0  2019-12-31
+
+[7 rows x 11 columns]
+Saved file to C:\Analyse\Telemark\Python\Temp\sykkelindeks.csv
+[2026-12-07 08:24:57] No new data to upload. Skipping GitHub update.
+Keeping CSV file: C:\Analyse\Telemark\Python\Temp\sykkelindeks.csv
+No new data detected.
+New data status log written to C:\Analyse\Telemark\Python\Log\new_data_status_Bystrategi_Grenland_-_Sykkelindeks.log
