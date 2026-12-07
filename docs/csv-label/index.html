@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legg til label-kolonne i CSV - Telemark</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 16px;
+            background: #f5f5f5;
+            color: #333;
+        }
+        .header {
+            background: #005260;
+            color: white;
+            padding: 20px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .header h1 { font-size: 26px; font-weight: 600; }
+        .header p { font-size: 15px; opacity: 0.85; margin-top: 4px; }
+        .header img { height: 44px; }
+        main { max-width: 960px; margin: 28px auto; padding: 0 20px; }
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+            padding: 22px 24px;
+            margin-bottom: 20px;
+        }
+        .card h2 { font-size: 18px; color: #005260; margin-bottom: 14px; }
+        #dropzone {
+            border: 2px dashed #8aa9ae;
+            border-radius: 8px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s;
+        }
+        #dropzone:hover, #dropzone:focus { background: #f0f6f7; outline: none; }
+        #dropzone.dragover { background: #e1eef0; border-color: #005260; }
+        #dropzone strong { color: #005260; }
+        #dropzone .small { font-size: 14px; color: #666; margin-top: 6px; }
+        #fileinfo { margin-top: 10px; font-size: 14px; color: #555; }
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px 24px;
+        }
+        .option label.title { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+        .option .hint { font-size: 13px; color: #666; margin-top: 4px; }
+        select, input[type=number], input[type=text] {
+            font: inherit;
+            font-size: 15px;
+            padding: 6px 8px;
+            border: 1px solid #bbb;
+            border-radius: 4px;
+            width: 100%;
+            background: white;
+        }
+        input:disabled { background: #eee; color: #999; }
+        .inline { display: flex; align-items: center; gap: 6px; font-size: 14px; margin-bottom: 6px; }
+        .buttons { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+        button {
+            font: inherit;
+            font-size: 15px;
+            padding: 8px 16px;
+            border-radius: 4px;
+            border: 1px solid #005260;
+            background: #005260;
+            color: white;
+            cursor: pointer;
+        }
+        button.secondary { background: white; color: #005260; }
+        button:hover { filter: brightness(1.1); }
+        .table-wrap { max-height: 420px; overflow: auto; border: 1px solid #ddd; border-radius: 4px; }
+        table { border-collapse: collapse; width: 100%; font-size: 14px; }
+        th, td { padding: 6px 10px; border-bottom: 1px solid #eee; text-align: left; white-space: nowrap; }
+        th { background: #f0f6f7; position: sticky; top: 0; }
+        td.label { font-family: Consolas, monospace; color: #005260; }
+        #message { font-size: 14px; margin-top: 10px; min-height: 1em; }
+        #message.error { color: #b00020; }
+        #message.ok { color: #1b7a3a; }
+        #result { display: none; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div>
+            <h1>Legg til label-kolonne i CSV</h1>
+            <p>Lager kolonnen «Label» = navn&lt;br&gt;verdi, f.eks. til etiketter i Datawrapper-kart</p>
+        </div>
+        <img src="../flyttestrommer/T_logo_02_Sidestilt_RGB_hvit_tekst.png" alt="Telemark fylkeskommune">
+    </div>
+
+    <main>
+        <div class="card">
+            <h2>1. Last opp CSV</h2>
+            <div id="dropzone" tabindex="0" role="button" aria-label="Velg eller slipp CSV-fil">
+                <div><strong>Slipp en CSV-fil her</strong> eller klikk for å velge fil</div>
+                <div class="small">F.eks. kolonnene <code>Kommune,Andel</code> eller <code>Kommune,Antall</code>. Komma, semikolon og tab som skilletegn støttes.</div>
+            </div>
+            <input type="file" id="fileinput" accept=".csv,.txt,text/csv" hidden>
+            <div id="fileinfo"></div>
+        </div>
+
+        <div class="card">
+            <h2>2. Innstillinger</h2>
+            <div class="options">
+                <div class="option">
+                    <label class="title" for="namecol">Navnekolonne</label>
+                    <select id="namecol"></select>
+                </div>
+                <div class="option">
+                    <label class="title" for="valuecol">Verdikolonne</label>
+                    <select id="valuecol"></select>
+                    <div class="hint">«Andel» gir « %» automatisk, «Antall» gir ingen suffiks.</div>
+                </div>
+                <div class="option">
+                    <label class="title" for="decimals">Antall desimaler</label>
+                    <input type="number" id="decimals" min="0" max="10" step="1" value="0">
+                </div>
+                <div class="option">
+                    <label class="title" for="decsep">Desimaltegn</label>
+                    <select id="decsep">
+                        <option value=",">Komma (16,6)</option>
+                        <option value=".">Punktum (16.6)</option>
+                    </select>
+                    <label class="inline" style="margin-top:8px"><input type="checkbox" id="thousands" checked> Mellomrom som tusenskille (12 345)</label>
+                </div>
+                <div class="option">
+                    <label class="title" for="suffix">Suffiks</label>
+                    <label class="inline"><input type="checkbox" id="usesuffix"> Overstyr med eget suffiks</label>
+                    <input type="text" id="suffix" placeholder="f.eks.  kr  eller  personer" disabled>
+                    <div class="hint" id="suffixhint">Automatisk: « %» for Andel, ingenting ellers.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" id="result">
+            <h2>3. Resultat</h2>
+            <div class="buttons">
+                <button id="download">Last ned CSV</button>
+                <button id="copy" class="secondary">Kopier til utklippstavlen</button>
+            </div>
+            <div class="table-wrap"><table id="preview"></table></div>
+            <div id="message"></div>
+        </div>
+    </main>
+
+<script>
+// ---------- Pure helpers ----------
+
+function detectDelimiter(text) {
+    const firstLine = text.split(/\r?\n/).find(l => l.trim() !== '') || '';
+    const candidates = [';', ',', '\t'];
+    let best = ',', bestCount = 0;
+    for (const d of candidates) {
+        let count = 0, inQuotes = false;
+        for (const ch of firstLine) {
+            if (ch === '"') inQuotes = !inQuotes;
+            else if (ch === d && !inQuotes) count++;
+        }
+        if (count > bestCount) { best = d; bestCount = count; }
+    }
+    return best;
+}
+
+function parseCSV(text, delim) {
+    const rows = [];
+    let row = [], field = '', inQuotes = false;
+    for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (inQuotes) {
+            if (ch === '"') {
+                if (text[i + 1] === '"') { field += '"'; i++; }
+                else inQuotes = false;
+            } else field += ch;
+        } else if (ch === '"') {
+            inQuotes = true;
+        } else if (ch === delim) {
+            row.push(field); field = '';
+        } else if (ch === '\n' || ch === '\r') {
+            if (ch === '\r' && text[i + 1] === '\n') i++;
+            row.push(field); rows.push(row); row = []; field = '';
+        } else field += ch;
+    }
+    if (field !== '' || row.length) { row.push(field); rows.push(row); }
+    return rows.filter(r => r.some(c => c.trim() !== ''));
+}
+
+function toCSV(rows, delim) {
+    const esc = v => {
+        v = v == null ? '' : String(v);
+        return (v.includes(delim) || v.includes('"') || v.includes('\n') || v.includes('\r'))
+            ? '"' + v.replace(/"/g, '""') + '"' : v;
+    };
+    return rows.map(r => r.map(esc).join(delim)).join('\r\n') + '\r\n';
+}
+
+function parseNumber(s) {
+    if (s == null) return null;
+    let t = String(s).replace(/[\s  ]/g, '');
+    if (t === '') return null;
+    if (t.includes(',') && t.includes('.')) {
+        // Treat the last separator as the decimal mark
+        if (t.lastIndexOf(',') > t.lastIndexOf('.')) t = t.replace(/\./g, '').replace(',', '.');
+        else t = t.replace(/,/g, '');
+    } else {
+        t = t.replace(',', '.');
+    }
+    return /^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$/.test(t) ? Number(t) : null;
+}
+
+function formatNumber(n, decimals, decSep, thousands) {
+    // Half-up rounding without floating point surprises (e.g. 1.005 -> 1.01)
+    const rounded = Number(Math.round(Number(Math.abs(n) + 'e' + decimals)) + 'e-' + decimals);
+    let [intPart, fracPart] = rounded.toFixed(decimals).split('.');
+    if (thousands) intPart = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    const sign = n < 0 && rounded !== 0 ? '-' : '';
+    return sign + intPart + (fracPart ? decSep + fracPart : '');
+}
+
+function autoSuffix(valueHeader) {
+    return valueHeader.trim().toLowerCase() === 'andel' ? ' %' : '';
+}
+
+function buildLabel(name, rawValue, opts) {
+    const n = parseNumber(rawValue);
+    const raw = rawValue == null ? '' : String(rawValue).trim();
+    if (n === null) return raw === '' ? name : name + '<br>' + raw;
+    return name + '<br>' + formatNumber(n, opts.decimals, opts.decSep, opts.thousands) + opts.suffix;
+}
+
+// Returns new rows (header included) with a "Label" column added or replaced
+function addLabelColumn(rows, opts) {
+    const header = rows[0].slice();
+    let labelIdx = header.findIndex(h => h.trim().toLowerCase() === 'label');
+    if (labelIdx === -1) { header.push('Label'); labelIdx = header.length - 1; }
+    const out = [header];
+    for (const r of rows.slice(1)) {
+        const row = r.slice();
+        while (row.length < header.length) row.push('');
+        row[labelIdx] = buildLabel(row[opts.nameIdx] ?? '', row[opts.valueIdx], opts);
+        out.push(row);
+    }
+    return out;
+}
+
+// ---------- UI ----------
+
+const $ = id => document.getElementById(id);
+let state = { rows: null, delim: ',', fileName: 'data.csv', output: null };
+
+function readFile(file) {
+    const reader = new FileReader();
+    reader.onload = () => {
+        let text;
+        try {
+            text = new TextDecoder('utf-8', { fatal: true }).decode(reader.result);
+        } catch (e) {
+            text = new TextDecoder('windows-1252').decode(reader.result); // Excel "CSV (semikolondelt)"
+        }
+        text = text.replace(/^﻿/, '');
+        loadText(text, file.name);
+    };
+    reader.readAsArrayBuffer(file);
+}
+
+function loadText(text, fileName) {
+    const delim = detectDelimiter(text);
+    const rows = parseCSV(text, delim);
+    if (rows.length < 2 || rows[0].length < 2) {
+        showMessage('Fant ikke minst to kolonner og én datarad i filen.', 'error');
+        $('result').style.display = 'block';
+        $('preview').innerHTML = '';
+        return;
+    }
+    state = { rows, delim, fileName, output: null };
+    const delimName = { ',': 'komma', ';': 'semikolon', '\t': 'tab' }[delim];
+    $('fileinfo').textContent = `${fileName}: ${rows.length - 1} rader, ${rows[0].length} kolonner, skilletegn ${delimName}.`;
+
+    const headers = rows[0];
+    const lower = headers.map(h => h.trim().toLowerCase());
+    const cols = headers.map((h, i) => ({ h, i })).filter(c => lower[c.i] !== 'label');
+    const fill = (sel, pick) => {
+        sel.innerHTML = cols.map(c => `<option value="${c.i}">${escapeHtml(c.h)}</option>`).join('');
+        sel.value = String(pick);
+    };
+    let nameIdx = lower.indexOf('kommune');
+    if (nameIdx === -1) nameIdx = cols[0].i;
+    let valueIdx = lower.findIndex(h => h === 'andel' || h === 'antall');
+    if (valueIdx === -1) valueIdx = (cols.find(c => c.i !== nameIdx) || cols[0]).i;
+    fill($('namecol'), nameIdx);
+    fill($('valuecol'), valueIdx);
+    update();
+}
+
+function currentOptions() {
+    const valueIdx = Number($('valuecol').value);
+    const valueHeader = state.rows ? state.rows[0][valueIdx] || '' : '';
+    let decimals = parseInt($('decimals').value, 10);
+    if (isNaN(decimals) || decimals < 0) decimals = 0;
+    if (decimals > 10) decimals = 10;
+    const auto = autoSuffix(valueHeader);
+    const useCustom = $('usesuffix').checked;
+    $('suffixhint').textContent = useCustom
+        ? 'Eget suffiks brukes (husk mellomrom først hvis du vil ha det). Tomt felt = ingen suffiks.'
+        : `Automatisk for «${valueHeader}»: ${auto ? '« %»' : 'ingen suffiks'}.`;
+    return {
+        nameIdx: Number($('namecol').value),
+        valueIdx,
+        decimals,
+        decSep: $('decsep').value,
+        thousands: $('thousands').checked,
+        suffix: useCustom ? $('suffix').value : auto,
+    };
+}
+
+function update() {
+    if (!state.rows) return;
+    const opts = currentOptions();
+    state.output = addLabelColumn(state.rows, opts);
+    renderPreview(state.output);
+    $('result').style.display = 'block';
+    showMessage('');
+}
+
+function renderPreview(rows) {
+    const labelIdx = rows[0].length - 1 - [...rows[0]].reverse().findIndex(h => h.trim().toLowerCase() === 'label');
+    const maxRows = 200;
+    let html = '<thead><tr>' + rows[0].map(h => `<th>${escapeHtml(h)}</th>`).join('') + '</tr></thead><tbody>';
+    for (const r of rows.slice(1, maxRows + 1)) {
+        html += '<tr>' + r.map((c, i) => `<td${i === labelIdx ? ' class="label"' : ''}>${escapeHtml(c)}</td>`).join('') + '</tr>';
+    }
+    html += '</tbody>';
+    $('preview').innerHTML = html;
+    if (rows.length - 1 > maxRows) showMessage(`Viser de første ${maxRows} av ${rows.length - 1} radene. Nedlastingen inneholder alle.`);
+}
+
+function escapeHtml(s) {
+    return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+}
+
+function showMessage(text, cls) {
+    $('message').textContent = text;
+    $('message').className = cls || '';
+}
+
+// Drag and drop / file picker
+const dz = $('dropzone');
+dz.addEventListener('click', () => $('fileinput').click());
+dz.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('fileinput').click(); } });
+$('fileinput').addEventListener('change', e => { if (e.target.files[0]) readFile(e.target.files[0]); e.target.value = ''; });
+['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('dragover'); }));
+['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('dragover'); }));
+dz.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) readFile(f); });
+// Avoid the browser opening the file if it's dropped outside the zone
+window.addEventListener('dragover', e => e.preventDefault());
+window.addEventListener('drop', e => e.preventDefault());
+
+// Options
+['namecol', 'valuecol', 'decimals', 'decsep', 'thousands', 'suffix'].forEach(id => $(id).addEventListener('input', update));
+$('usesuffix').addEventListener('change', () => {
+    $('suffix').disabled = !$('usesuffix').checked;
+    if ($('usesuffix').checked) $('suffix').focus();
+    update();
+});
+
+// Output
+$('download').addEventListener('click', () => {
+    if (!state.output) return;
+    const csv = '﻿' + toCSV(state.output, state.delim);
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = state.fileName.replace(/\.(csv|txt)$/i, '') + '_label.csv';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+$('copy').addEventListener('click', async () => {
+    if (!state.output) return;
+    try {
+        await navigator.clipboard.writeText(toCSV(state.output, state.delim));
+        showMessage('Kopiert! Kan limes rett inn i Datawrapper.', 'ok');
+    } catch (e) {
+        showMessage('Kunne ikke kopiere til utklippstavlen.', 'error');
+    }
+});
+</script>
+</body>
+</html>
