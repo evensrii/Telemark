@@ -1,0 +1,40 @@
+Loaded .env file from: C:\Analyse\Telemark\Python\token.env
+GITHUB_TOKEN loaded successfully.
+Filoversikt Data/Mobilitet_i_Telemark/Jernbane/Passasjerer/Måned JSON data loaded successfully.
+Filoversikt Data/Mobilitet_i_Telemark/Jernbane/Passasjerer/Historikk JSON data loaded successfully.
+Månedsfiler: ['August 2026 - Telemark fylkeskommune.xlsx', 'Desember 2025 - Telemark fylkeskommune.xlsx', 'Februar 2026 - Telemark fylkeskommune.xlsx', 'Januar 2026 - Telemark fylkeskommune.xlsx', 'Juni & Juli 2026 - Telemark fylkeskommune.xlsx', 'Mai 2026 - Telemark fylkeskommune.xlsx', 'Mars 2026 - Telemark fylkeskommune.xlsx', 'November 2025 - Telemark fylkeskommune.xlsx', 'Oktober 2025 - Telemark fylkeskommune.xlsx', 'Oktober 2026 - Telemark fylkeskommune.xlsx', 'September 2025 - Telemark fylkeskommune.xlsx', 'September 2026 - Telemark fylkeskommune.xlsx']
+Per måned: 114 rader, 2023-01-01 til 2026-10-01
+        Periode    År  ...  ChildLine ParentLine
+106  2026-09-01  2026  ...       RE11       RE11
+107  2026-09-01  2026  ...       RX11       RE11
+108  2026-09-01  2026  ...       RE11       RE11
+109  2026-09-01  2026  ...       RX11       RE11
+110  2026-10-01  2026  ...       RE11       RE11
+111  2026-10-01  2026  ...       RX11       RE11
+112  2026-10-01  2026  ...       RE11       RE11
+113  2026-10-01  2026  ...       RX11       RE11
+
+[8 rows x 11 columns]
+Per år: 140 rader
+År
+2021    2125509
+2022    3605008
+2023     824728
+2024     874528
+2025     836505
+2026     644384
+Name: Antall_av_på, dtype: Int64
+All tasks completed successfully.
+Saved file to C:\Analyse\Telemark\Python\Temp\jernbane_reiser_maned.csv
+File not found on GitHub: Data/Bystrategi_Grenland/Kollektivtransport/jernbane_reiser_maned.csv
+[2026-12-08 08:34:22] Uploading new file: jernbane_reiser_maned.csv
+File uploaded successfully: Data/Bystrategi_Grenland/Kollektivtransport/jernbane_reiser_maned.csv
+Keeping CSV file: C:\Analyse\Telemark\Python\Temp\jernbane_reiser_maned.csv
+Saved file to C:\Analyse\Telemark\Python\Temp\jernbane_reiser_ar.csv
+File not found on GitHub: Data/Bystrategi_Grenland/Kollektivtransport/jernbane_reiser_ar.csv
+[2026-12-08 08:34:25] Uploading new file: jernbane_reiser_ar.csv
+File uploaded successfully: Data/Bystrategi_Grenland/Kollektivtransport/jernbane_reiser_ar.csv
+Keeping CSV file: C:\Analyse\Telemark\Python\Temp\jernbane_reiser_ar.csv
+New data detected in jernbane_reiser_maned.csv and pushed to GitHub.
+New data detected in jernbane_reiser_ar.csv and pushed to GitHub.
+New data status log written to C:\Analyse\Telemark\Python\Log\new_data_status_Bystrategi_Grenland_-_Jernbane_passasjerer.log
