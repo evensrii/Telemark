@@ -1,0 +1,24 @@
+Loaded .env file from: C:\Analyse\Telemark\Python\token.env
+GITHUB_TOKEN loaded successfully.
+Filoversikt Data/Mobilitet_i_Telemark/Jernbane/Punktlighet/Måned JSON data loaded successfully.
+Filoversikt Data/Mobilitet_i_Telemark/Jernbane/Punktlighet/Historikk JSON data loaded successfully.
+Månedsfiler: ['Stasjonspunktlighet og antall avganger Telemark fylkeskommune.xlsx', 'Vestfold 25.xlsx']
+Ferdig tabell: 8417 rader, 2019-01-01 til 2026-09-01
+År
+2019    1089
+2020    1090
+2021    1058
+2022    1080
+2023    1072
+2024    1119
+2025    1112
+2026     797
+dtype: int64
+All tasks completed successfully.
+Saved file to C:\Analyse\Telemark\Python\Temp\jernbane_punktlighet.csv
+File not found on GitHub: Data/Bystrategi_Grenland/Kollektivtransport/jernbane_punktlighet.csv
+[2026-12-08 08:34:33] Uploading new file: jernbane_punktlighet.csv
+File uploaded successfully: Data/Bystrategi_Grenland/Kollektivtransport/jernbane_punktlighet.csv
+Keeping CSV file: C:\Analyse\Telemark\Python\Temp\jernbane_punktlighet.csv
+New data detected and pushed to GitHub.
+New data status log written to C:\Analyse\Telemark\Python\Log\new_data_status_Bystrategi_Grenland_-_Jernbane_punktlighet.log
