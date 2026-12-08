@@ -45,6 +45,8 @@
         #dropzone.dragover { background: #e1eef0; border-color: #005260; }
         #dropzone strong { color: #005260; }
         #dropzone .small { font-size: 14px; color: #666; margin-top: 6px; }
+        .example { margin-top: 10px; font-size: 14px; color: #555; }
+        .example a { color: #005260; font-weight: 600; }
         #fileinfo { margin-top: 10px; font-size: 14px; color: #555; }
         .options {
             display: grid;
@@ -104,6 +106,7 @@
                 <div><strong>Slipp en CSV-fil her</strong> eller klikk for å velge fil</div>
                 <div class="small">F.eks. kolonnene <code>Kommune,Andel</code> eller <code>Kommune,Antall</code>. Komma, semikolon og tab som skilletegn støttes.</div>
             </div>
+            <div class="example"><a href="eksempel_input.csv" download>Last ned eksempelfil</a> (Kommune,Antall) for å prøve verktøyet.</div>
             <input type="file" id="fileinput" accept=".csv,.txt,text/csv" hidden>
             <div id="fileinfo"></div>
         </div>
