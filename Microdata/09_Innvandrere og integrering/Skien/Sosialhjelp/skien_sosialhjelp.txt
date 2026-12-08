@@ -25,13 +25,20 @@ textblock
 - **Sosialhjelpsmottaker:** bosatt i Skien 1.1.(T+1) og fikk utbetalt økonomisk sosialhjelp
   (bidrag og/eller lån) i minst én måned i år T.
 - **Sekundærbosatt:** innvandringsgrunn Flukt, botid i Norge på maks 10 år per 1.1.(T+1), og
-  registrert bosatt i en annen norsk kommune enn Skien ved minst én 1.1. tidligere.
+  registrert bosatt i en annen norsk kommune enn Skien ved **minst to** årsskifter (1.1.)
+  tidligere. Det betyr at personen har bodd i en annen kommune i minst ett år før flyttingen
+  til Skien. Kravet om to årsskifter holder utenfor personer som bare var kort registrert
+  et annet sted (f.eks. i mottak) før de ble bosatt i Skien. **Tallet er usikkert**, se avsnitt 5.
 - **Familieinnvandret til flyktning:** innvandringsgrunn Familie, og koblet (som ektefelle,
   samboer, barn eller forelder) til en person med innvandringsgrunn Flukt som kom til Norge
   før eller samtidig.
 
 **Sammenligningsgrupper:** innvandrere, norskfødte med innvandrerforeldre og *øvrig befolkning*
 (personer uten innvandrerbakgrunn, dvs. innvandringskategori A, E, F og G).
+
+**Alder:** Tabellene gjelder 20-66 år (som KOSTRA). Unntakene er kontrolltabellene mot SSB,
+barn under 18 år i 4.4, og beskrivelsen av familieinnvandrede i 6.1-6.3, som gjelder alle
+aldre. Det står i teksten når en tabell gjelder alle aldre.
 
 **Kommunereformen:** Skien hadde kommunenummer 0806 (til 2019), 3807 (2020-2023, i Vestfold og
 Telemark fylke) og 4003 (fra 2024). Alle tre kodene regnes som Skien, og tidligere bostedskommuner
@@ -176,7 +183,7 @@ define-labels utdnivlbl '1' 'Uoppgitt / ingen' '2' 'Grunnskole' '3' 'Videregåen
 assign-labels utdniv utdnivlbl
 
 textblock
-## 1.1 Kontroll: befolkningen i Skien 1.1.(T+1)
+## 1.1 Kontroll: befolkningen i Skien 1.1.(T+1) (alle aldre)
 **Sammenlign med SSB:**
 - Folkemengde totalt og etter kjønn: SSB tabell 07459 (Skien, 1.1. året etter analyseåret).
 - Innvandrere (B) og norskfødte med innvandrerforeldre (C): SSB tabell 09817.
@@ -230,6 +237,12 @@ define-labels jalbl 0 'Nei' 1 'Ja'
 assign-labels mottaker jalbl
 assign-labels langtid jalbl
 
+// Stønadslengde i grupper (antall måneder med sosialhjelp i år T), bare for mottakere.
+// Grensen mellom gruppe 3 og 4 er langtidsgrensen (6 måneder). Juster grensene her ved behov.
+generate varighet = 1 + (ant_mnd >= 2) + (ant_mnd >= 4) + (ant_mnd >= 6) + (ant_mnd >= 10) + (ant_mnd >= 12) if mottaker == 1
+define-labels varighetlbl 1 '1 måned' 2 '2-3 måneder' 3 '4-5 måneder' 4 '6-9 måneder' 5 '10-11 måneder' 6 '12 måneder'
+assign-labels varighet varighetlbl
+
 // ---- Utbetalingskommune ved utgangen av året (kontroll) ----
 // 1 = Skien, 2 = annen kommune, 0 = ingen verdi 31.12.
 import fdb/SOSHJELP_KOMMUNE $dato_soskom as soskom
@@ -253,47 +266,80 @@ assign-labels i_fam_mottaker jalbl
 
 textblock
 ## 2.1 Hvor mange sosialhjelpsmottakere er bosatt i Skien?
-Antall bosatte i Skien 1.1.(T+1) som fikk sosialhjelp i år T, og andelen blant 20-66-åringene.
+Antall bosatte i Skien 1.1.(T+1) som fikk utbetalt økonomisk sosialhjelp (bidrag og/eller lån)
+i **minst én måned i løpet av år T**, og andelen blant 20-66-åringene. Tallet er altså en
+*årstelling*: alle som har vært innom sosialhjelp i løpet av året, også de som bare fikk
+stønad én måned. Antall som mottar sosialhjelp i en bestemt måned, er lavere.
+
+**Langtidsmottakere** har fått stønad i minst langtid_mnd måneder i år T (KOSTRA bruker 6 måneder).
+
+Fire tabeller følger:
+- **Tabell 1 (alle aldre):** antall mottakere (kontroll mot SSB-tabell 13995).
+- **Tabell 2 (20-66 år):** antall og andel mottakere av innbyggerne 20-66 år (KOSTRA-indikatoren).
+- **Tabell 3 (20-66 år):** andel langtidsmottakere blant mottakerne.
+- **Tabell 4 (20-66 år):** andel langtidsmottakere av *alle innbyggerne*.
 
 **Sammenlign med SSB:** KOSTRA-indikatoren «Andel sosialhjelpsmottakere i alderen 20-66 år, av
-innbyggerne 20-66 år» for Skien (Statistikkbanken, Økonomisk sosialhjelp). SSB teller mottakere
-etter *utbetalingskommune*, mens vi teller etter *bosted*, så små avvik er ventet.
+innbyggerne 20-66 år» for Skien (Statistikkbanken, Økonomisk sosialhjelp). Aktuelle SSB-tabeller
+(KOSTRA-tall):
+- **14019:** Utvalgte nøkkeltall for sosialtjenesten, etter region og år
+  (andel mottakere 20-66 år, andel langtidsmottakere)
+- **13995:** Sosialhjelpstilfeller, utbetalt beløp og stønadstid, etter region og år
+  (antall mottakere, stønadslengde og beløp, se også 2.2)
+
+SSB teller mottakere etter *utbetalingskommune*, mens vi teller etter *bosted*, så små avvik
+er ventet.
 endblock
 tabulate mottaker
 tabulate mottaker if i_alder == 1, cellpct freq
-tabulate langtid if mottaker == 1, cellpct freq
+tabulate langtid if mottaker == 1 & i_alder == 1, cellpct freq
+tabulate langtid if i_alder == 1, cellpct freq
 
 textblock
-## 2.2 Kontroll av sosialhjelpsvariablene
-**Antall måneder med sosialhjelp:** Fordelingen skal spre seg over 1-12 måneder. Har nesten alle
-12 måneder, gir SOSHJELP_BIDRAG/LAAN årsbeløp og ikke månedsbeløp, og definisjonen av antall
-måneder og langtidsmottak må endres.
+## 2.2 Stønadslengde: hvor mange måneder fikk mottakerne sosialhjelp? (20-66 år)
+Antall mottakere 20-66 år etter hvor mange måneder de fikk sosialhjelp i år T. Månedene trenger
+ikke være sammenhengende. Grupper 4-6 (6 måneder eller mer) er langtidsmottakerne.
 
-**Utbetalingskommune 31.12.:** De fleste mottakerne bør ha Skien. Mange med «Ingen verdi 31.12.»
-betyr at SOSHJELP_KOMMUNE bare gjelder dem som fikk sosialhjelp i desember.
+Tre tabeller følger:
+- **Tabell 1:** antall måneder i seks grupper.
+- **Tabell 2:** hver måned fra 1 til 12 (12 søyler, egnet for histogram).
+- **Tabell 3 (radprosent):** de seks gruppene etter innvandrerbakgrunn.
 endblock
-tabulate ant_mnd if mottaker == 1
-tabulate soskom_kat if mottaker == 1, cellpct freq
+tabulate varighet if mottaker == 1 & i_alder == 1, cellpct freq
+tabulate ant_mnd if mottaker == 1 & i_alder == 1, cellpct freq
+tabulate innv varighet if mottaker == 1 & i_alder == 1, rowpct
 
 textblock
-**Beløp per mottaker i år T** (median, kr). Beløpene er winsorisert av microdata.no.
+**Utbetalingskommune per 31.12. (20-66 år):** siste kommune som utbetalte sosialhjelp til
+mottakeren i år T. «Annen kommune» er som regel personer som flyttet til Skien i løpet av året.
 endblock
-tabulate mottaker if mottaker == 1, summarize(sum_bidrag) p50
-tabulate mottaker if mottaker == 1, summarize(ant_mnd) mean
+tabulate soskom_kat if mottaker == 1 & i_alder == 1, cellpct freq
 
 textblock
-## 2.3 Kontroll mot SSB: mottakere med Skien som utbetalingskommune
-Alle med SOSHJELP_KOMMUNE = Skien 31.12. i år T, uansett hvor de bor.
-**Sammenlign med SSB:** antall sosialhjelpsmottakere i Skien i Statistikkbanken (Økonomisk
-sosialhjelp, kommunetabellene). Er tallet her mye lavere enn SSBs årstall, gjelder
-utbetalingskommunen 31.12. bare desembermottakere (se 2.2).
+**Beløp og antall måneder per mottaker i år T (20-66 år):** median bidrag i kr og gjennomsnittlig
+antall måneder. Beløpene er winsorisert av microdata.no.
+endblock
+tabulate mottaker if mottaker == 1 & i_alder == 1, summarize(sum_bidrag) p50
+tabulate mottaker if mottaker == 1 & i_alder == 1, summarize(ant_mnd) mean
+
+textblock
+## 2.3 Kontroll mot SSB: mottakere 20-66 år med Skien som utbetalingskommune
+Alle 20-66 år (alder ved utgangen av år T) med SOSHJELP_KOMMUNE = Skien 31.12. i år T, uansett
+hvor de bor. Utbetalingskommunen per 31.12. gjelder alle som fikk sosialhjelp i løpet av året,
+ikke bare desembermottakere.
+**Sammenlign med SSB:** del antallet («Ja») på antall innbyggere 20-66 år (totalen i tabell 2 i
+2.1), og sammenlign med andelen sosialhjelpsmottakere 20-66 år i SSB-tabell 14019. Dette er
+samme telling som SSB bruker (etter utbetalingskommune).
 endblock
 create-dataset sos_utbet
 import fdb/SOSHJELP_KOMMUNE $dato_soskom as utbet_kom
 destring utbet_kom
 generate utbet_skien = utbet_kom == $kommune_1 | utbet_kom == $kommune_2 | utbet_kom == $kommune_3
 assign-labels utbet_skien jalbl
-tabulate utbet_skien
+import fdb/BEFOLKNING_FOEDSELS_AAR_MND as u_faarmnd
+generate u_alder = $aar - int(u_faarmnd / 100)
+generate u_i_alder = u_alder >= $alder_min & u_alder <= $alder_maks
+tabulate utbet_skien if u_i_alder == 1
 delete-dataset sos_utbet
 use pop_skien
 
@@ -303,43 +349,39 @@ use pop_skien
 // ============================================================================
 
 textblock
-## 3. Hva kjennetegner sosialhjelpsmottakerne i Skien?
-Hver tabell vises på to måter:
-1. **Alle mottakere** (alle aldre): fordelingen blant mottakerne.
-2. **20-66 år, mottakere mot ikke-mottakere** (kolonneprosent): kolonnen «Ja» er mottakerne, og
-   kolonnen «Nei» er resten av befolkningen. Forskjellen viser hva som skiller mottakerne ut.
+## 3. Hva kjennetegner sosialhjelpsmottakerne i Skien? (20-66 år)
+Tabellene er i kolonneprosent: kolonnen «Ja» er mottakerne, og kolonnen «Nei» er resten av
+befolkningen 20-66 år. Forskjellen viser hva som skiller mottakerne ut.
 endblock
 
 textblock
 ### Kjønn
 endblock
-tabulate kjonn if mottaker == 1, cellpct freq
 tabulate kjonn mottaker if i_alder == 1, colpct
 
 textblock
 ### Alder
-1. **Alle mottakere:** antall og andel av mottakerne i hver aldersgruppe.
-2. **20-66 år, kolonneprosent:** aldersfordelingen blant mottakerne («Ja») sammenlignet med
-   resten av befolkningen («Nei»). Viser om mottakerne er yngre eller eldre enn befolkningen ellers.
-3. **20-66 år, radprosent:** andelen av hver aldersgruppe som mottok sosialhjelp (kolonnen «Ja»).
+Tre tabeller følger:
+- **Tabell 1 (kolonneprosent):** aldersfordelingen blant mottakerne («Ja») sammenlignet med
+  resten av befolkningen («Nei»). Viser om mottakerne er yngre eller eldre enn befolkningen ellers.
+- **Tabell 2 (radprosent):** andelen av hver aldersgruppe som mottok sosialhjelp (kolonnen «Ja»).
+- **Tabell 3:** gjennomsnittsalder og spredning blant mottakerne.
 endblock
-tabulate aldgr if mottaker == 1, cellpct freq
 tabulate aldgr mottaker if i_alder == 1, colpct
 tabulate aldgr mottaker if i_alder == 1, rowpct
-summarize alder if mottaker == 1
+summarize alder if mottaker == 1 & i_alder == 1
 
 textblock
 ### Fødeland (verdensregion), og de 15 vanligste fødelandene blant mottakerne (størst nederst)
 endblock
-tabulate fodeland_reg if mottaker == 1, cellpct freq
 tabulate fodeland_reg mottaker if i_alder == 1, colpct
-tabulate fodeland if mottaker == 1, rowsort() bottom(15)
+tabulate fodeland if mottaker == 1 & i_alder == 1, rowsort() bottom(15)
 
 textblock
 ### Innvandrerbakgrunn og innvandringsgrunn
 endblock
-tabulate innv if mottaker == 1, cellpct freq
-tabulate innvgr if mottaker == 1, cellpct freq
+tabulate innv mottaker if i_alder == 1, colpct
+tabulate innvgr mottaker if i_alder == 1, colpct
 
 textblock
 ### Utdanningsnivå (20-66 år)
@@ -394,10 +436,36 @@ tabulate innv i_fam_mottaker if i_alder == 1, rowpct
 tabulate innv i_fam_mottaker if alder < 18, rowpct
 
 textblock
-## 4.5 Logistisk regresjon: forskjell justert for alder og kjønn (20-66 år)
-Gjennomsnittlige marginaleffekter: endring i sannsynligheten for å motta sosialhjelp (0,05 = 5
-prosentpoeng) sammenlignet med øvrig befolkning, gitt samme alder og kjønn.
-Referanser: øvrig befolkning, 20-24 år og menn. Kontinuerlige variabler er winsorisert.
+## 4.5 Regresjon: forskjell justert for alder og kjønn (20-66 år)
+Tre modeller sammenligner hver gruppe med øvrig befolkning med samme alder og kjønn.
+Referanser: øvrig befolkning, 20-24 år og menn. Ujusterte andeler per gruppe står i
+radprosent-tabellene i 4.2 og 4.3.
+endblock
+
+textblock
+### Modell 1: oddsratio (logistisk regresjon)
+Hvor mange ganger høyere *oddsen* for å motta sosialhjelp er enn for referansen. 1 = ingen
+forskjell, under 1 = lavere odds. Oddsratioen er større enn forholdet mellom sannsynlighetene
+når andelene er høye, så skriv «odds», ikke «sannsynlighet».
+endblock
+logit mottaker i.innvgr i.aldgr kvinne if i_alder == 1, or
+
+textblock
+### Modell 2: ganger så høy sannsynlighet (poissonregresjon)
+Hvor mange ganger høyere *sannsynligheten* for å motta sosialhjelp er enn for referansen, gitt
+samme alder og kjønn (relativ risiko). 1 = ingen forskjell, 2 = dobbelt så høy sannsynlighet,
+0,5 = halvparten så høy. Kolonnen heter «IRR», men med et 0/1-utfall er den relativ risiko.
+Konstantleddet er sannsynligheten for referansen (menn 20-24 år i øvrig befolkning).
+Metoden heter «modifisert poissonregresjon» (Zou 2004) og krever robuste standardfeil (robust).
+**Bruk denne når du formidler til ikke-statistikere.**
+endblock
+poisson mottaker i.innvgr i.aldgr kvinne if i_alder == 1, irr robust
+
+textblock
+### Modell 3: marginaleffekter (logistisk regresjon)
+Først koeffisientene, så «dydx». dydx er den *deriverte* (koeffisienten ganget med et fast
+tall), ikke den faktiske forskjellen i sannsynlighet. Den **undervurderer store forskjeller**,
+f.eks. for flyktninger.
 endblock
 logit mottaker i.innvgr i.aldgr kvinne if i_alder == 1, mfx(dydx)
 
@@ -444,15 +512,22 @@ end
 generate innflytt_aar = forste_skien_etter - 1 if siste_annen > 0
 
 // ---- Definisjonene ----
-// sekundaer        : din definisjon (minst én 1.1. i en annen kommune)
-// sekundaer_streng : strengere variant, minst to 1.1. i en annen kommune
-// flgr             : sammenligningsgrupper
-generate sekundaer = flyktning == 1 & kort_botid == 1 & ant_annen >= 1
-generate sekundaer_streng = sekundaer == 1 & ant_annen >= 2
+// sekundaer     : HOVEDDEFINISJON (streng). Flyktning med botid maks_botid år eller mindre,
+//                 som var registrert bosatt i en annen norsk kommune enn Skien ved minst to
+//                 årsskifter (1.1.). Personen har altså bodd minst ett år i en annen kommune
+//                 før flyttingen til Skien.
+// sekundaer_vid : vid variant, brukes bare til kontroll. Som over, men det holder med ett
+//                 årsskifte i en annen kommune. Kontrollen mot introdata (5.2) viste at omtrent
+//                 halvparten av dem med bare ett årsskifte i en annen kommune egentlig ble
+//                 bosatt i Skien (de var trolig bare kort registrert et annet sted, f.eks. i
+//                 mottak). Derfor er den strenge definisjonen valgt.
+// flgr          : sammenligningsgrupper
+generate sekundaer = flyktning == 1 & kort_botid == 1 & ant_annen >= 2
+generate sekundaer_vid = flyktning == 1 & kort_botid == 1 & ant_annen >= 1
 assign-labels sekundaer jalbl
-assign-labels sekundaer_streng jalbl
+assign-labels sekundaer_vid jalbl
 generate flgr = (innv == 3) + 2 * (innv == 2) + (innv == 1) * (3 + flyktning * (1 + kort_botid * (1 + sekundaer)))
-define-labels flgrlbl 1 'Øvrig befolkning' 2 'Norskfødte med innvandrerforeldre' 3 'Andre innvandrere (ikke flukt)' 4 'Flyktninger, botid over maks_botid' 5 'Flyktninger, botid maks_botid eller mindre, bare bodd i Skien' 6 'Sekundærbosatte flyktninger'
+define-labels flgrlbl 1 'Øvrig befolkning' 2 'Norskfødte med innvandrerforeldre' 3 'Andre innvandrere (ikke flukt)' 4 'Flyktninger, botid over maks_botid' 5 'Flyktninger, botid maks_botid eller mindre, ikke sekundærbosatt' 6 'Sekundærbosatte flyktninger'
 assign-labels flgr flgrlbl
 
 // Botid ved innflytting til Skien (tilnærmet, i hele år)
@@ -509,25 +584,45 @@ define-labels forstboslbl 0 'Ikke i introdata' 1 'Skien' 2 'Annen kommune' 3 'Uk
 assign-labels forst_bos_kat forstboslbl
 
 textblock
-## 5.1 Hvor mange sekundærbosatte flyktninger bor i Skien?
-Flyktninger med botid maks_botid år eller mindre, etter hvor mange 1.1.-tidspunkter de har vært
-bosatt i en annen kommune (0 = bare bodd i Skien). Deretter de to definisjonene:
-- **sekundaer:** minst ett tidspunkt i en annen kommune (hoveddefinisjonen)
-- **sekundaer_streng:** minst to tidspunkter, for å holde utenfor korte mottaksopphold
+## 5.1 Hvor mange sekundærbosatte flyktninger 20-66 år bor i Skien?
+**Definisjon:** En sekundærbosatt flyktning har innvandringsgrunn Flukt, maks_botid års botid i
+Norge eller mindre, og var registrert bosatt i en annen norsk kommune enn Skien ved **minst to
+årsskifter**. Personen har altså bodd minst ett år i en annen kommune før flyttingen til Skien.
+
+**Tallet er usikkert.** Bostedet måles bare hver 1.1., så flyttinger mellom to årsskifter blir
+ikke registrert, og noen ekte sekundærbosatte som flyttet etter kort tid, faller ut. Kravet om to
+årsskifter er likevel valgt fordi kontrollen mot introdata (5.2) viste at mange av dem med bare
+ett årsskifte i en annen kommune egentlig ble bosatt direkte i Skien. Tallet er derfor heller for
+lavt enn for høyt.
+
+Tre tabeller følger (flyktninger 20-66 år med botid maks_botid år eller mindre):
+- **Tabell 1:** antall årsskifter i en annen kommune (0 = bare bodd i Skien).
+- **Tabell 2:** sekundærbosatte etter hoveddefinisjonen (minst to årsskifter).
+- **Tabell 3:** den vide varianten (minst ett årsskifte), til sammenligning.
+
+Alle tabeller i avsnitt 5 gjelder 20-66 år.
 endblock
-tabulate ant_annen if flyktning == 1 & kort_botid == 1
-tabulate sekundaer if flyktning == 1 & kort_botid == 1, cellpct freq
-tabulate sekundaer_streng if sekundaer == 1, cellpct freq
+tabulate ant_annen if flyktning == 1 & kort_botid == 1 & i_alder == 1
+tabulate sekundaer if flyktning == 1 & kort_botid == 1 & i_alder == 1, cellpct freq
+tabulate sekundaer_vid if flyktning == 1 & kort_botid == 1 & i_alder == 1, cellpct freq
 
 textblock
 ## 5.2 Var Skien egentlig første bosettingskommune? (kontroll mot introdata)
-Har en sekundærbosatt **Skien** som første bosettingskommune i introdataene, kom personen trolig
-fra mottak i en annen kommune og ble bosatt i Skien etter avtale med IMDi. Da er personen
-egentlig primærbosatt. Personer som ikke finnes i introdataene (særlig de som kom før
+Har en person **Skien** som første bosettingskommune i introdataene, kom personen trolig fra mottak
+eller en kort registrering i en annen kommune og ble bosatt i Skien etter avtale med IMDi. Da er
+personen egentlig primærbosatt. Personer som ikke finnes i introdataene (særlig de som kom før
 intro_start), har ukjent første bosettingskommune.
+
+To tabeller følger:
+- **Tabell 1:** første bosettingskommune for de sekundærbosatte (hoveddefinisjonen). Få eller
+  ingen bør ha Skien.
+- **Tabell 2 (kolonneprosent):** alle med minst ett årsskifte i en annen kommune, etter om de
+  oppfyller hoveddefinisjonen (kolonnen «Ja») eller bare har ett årsskifte («Nei»). Dette er
+  begrunnelsen for kravet om to årsskifter: de med Skien som første bosettingskommune bør
+  ligge i kolonnen «Nei».
 endblock
-tabulate forst_bos_kat if sekundaer == 1, cellpct freq
-tabulate forst_bos_kat sekundaer_streng if sekundaer == 1, colpct
+tabulate forst_bos_kat if sekundaer == 1 & i_alder == 1, cellpct freq
+tabulate forst_bos_kat sekundaer if sekundaer_vid == 1 & i_alder == 1, colpct
 
 textblock
 ## 5.3 Når flyttet de sekundærbosatte til Skien, og hvor lang botid har de?
@@ -535,26 +630,26 @@ textblock
 - **botidgr / botid:** botid i Norge per 1.1.(T+1)
 - **botid_innflytting:** omtrentlig botid i Norge (hele år) da de flyttet til Skien
 endblock
-tabulate innflytt_aar if sekundaer == 1
-tabulate botidgr if sekundaer == 1, cellpct freq
-summarize botid if sekundaer == 1
-tabulate botid_innflytting if sekundaer == 1
-tabulate innflytt_aar botidgr if sekundaer == 1
+tabulate innflytt_aar if sekundaer == 1 & i_alder == 1
+tabulate botidgr if sekundaer == 1 & i_alder == 1, cellpct freq
+summarize botid if sekundaer == 1 & i_alder == 1
+tabulate botid_innflytting if sekundaer == 1 & i_alder == 1
+tabulate innflytt_aar botidgr if sekundaer == 1 & i_alder == 1
 
 textblock
 ## 5.4 Hvor flyttet de fra?
 Fylke og kommune ved siste 1.1. i en annen kommune (2024-inndelingen). Størst nederst.
 endblock
-tabulate fra_fylke if sekundaer == 1, rowsort()
-tabulate fra_kommune if sekundaer == 1, rowsort() bottom(15)
+tabulate fra_fylke if sekundaer == 1 & i_alder == 1, rowsort()
+tabulate fra_kommune if sekundaer == 1 & i_alder == 1, rowsort() bottom(15)
 
 textblock
 ## 5.5 Hva kjennetegner de sekundærbosatte?
 endblock
-tabulate kjonn if sekundaer == 1, cellpct freq
-tabulate aldgr if sekundaer == 1, cellpct freq
-tabulate fodeland_reg if sekundaer == 1, cellpct freq
-tabulate fodeland if sekundaer == 1, rowsort() bottom(10)
+tabulate kjonn if sekundaer == 1 & i_alder == 1, cellpct freq
+tabulate aldgr if sekundaer == 1 & i_alder == 1, cellpct freq
+tabulate fodeland_reg if sekundaer == 1 & i_alder == 1, cellpct freq
+tabulate fodeland if sekundaer == 1 & i_alder == 1, rowsort() bottom(10)
 tabulate utdniv if sekundaer == 1 & i_alder == 1, cellpct freq
 
 textblock
@@ -567,10 +662,15 @@ tabulate mottaker if i_alder == 1, cellpct freq
 tabulate flgr langtid if i_alder == 1, rowpct
 
 textblock
-**Robusthet:** andel mottakere etter definisjonsvariant og første bosettingskommune (20-66 år).
+**Robusthet (20-66 år):** Påvirker definisjonen resultatet? Begge tabellene gjelder alle med
+minst ett årsskifte i en annen kommune (den vide varianten).
+- **Tabell 1:** andel mottakere for dem som oppfyller hoveddefinisjonen («Ja») og dem som bare
+  har ett årsskifte i en annen kommune («Nei»).
+- **Tabell 2:** andel mottakere etter første bosettingskommune i introdataene.
+Er andelene omtrent like, er konklusjonen om sekundærbosatte lite følsom for definisjonen.
 endblock
-tabulate sekundaer_streng mottaker if sekundaer == 1 & i_alder == 1, rowpct
-tabulate forst_bos_kat mottaker if sekundaer == 1 & i_alder == 1, rowpct
+tabulate sekundaer mottaker if sekundaer_vid == 1 & i_alder == 1, rowpct
+tabulate forst_bos_kat mottaker if sekundaer_vid == 1 & i_alder == 1, rowpct
 
 textblock
 **Etter botid og alder.** Sekundærbosatte er ofte unge og har kort botid, og begge deler henger
@@ -718,18 +818,25 @@ define-labels relasjonlbl 1 'Ektefelle eller samboer' 2 'Forelder (personen kom 
 assign-labels relasjon relasjonlbl
 
 textblock
-## 6.1 Hvem kom familieinnvandrede i Skien til?
+## 6.1 Hvem kom familieinnvandrede i Skien til? (alle aldre)
 Alle bosatte i Skien med innvandringsgrunn Familie, etter hvem i familien de er koblet til.
+Alle aldre er tatt med fordi mange familieinnvandrede er barn som kom til foreldre med
+flyktningbakgrunn. Sosialhjelp (6.4) gjelder fortsatt 20-66 år.
 «Ingen kobling funnet» er som regel familieinnvandrede som kom til søsken eller andre slektninger,
 eller til en partner som ikke er registrert som ektefelle eller samboer.
 Koblingen viser familieforholdet, ikke hvem søknaden om familieinnvandring gjaldt.
+
+Tre tabeller følger:
+- **Tabell 1:** hvem de familieinnvandrede kom til.
+- **Tabell 2 (kolonneprosent):** det samme etter botid i Norge.
+- **Tabell 3:** relasjonen til flyktningen, for dem som kom til en person med flyktningbakgrunn.
 endblock
 tabulate famkat if familieinnv == 1, cellpct freq
 tabulate famkat botidgr if familieinnv == 1, colpct
 tabulate relasjon if fam_til_fly == 1, cellpct freq
 
 textblock
-## 6.2 Kontroll mot SSB: personer med flyktningbakgrunn
+## 6.2 Kontroll mot SSB: personer med flyktningbakgrunn (alle aldre)
 SSBs statistikk «Personer med flyktningbakgrunn» (kommunetabellen, per 1.1.) omfatter flyktninger
 **og** familieinnvandrede til flyktninger. Summen av flyktninger og fam_til_fly
 (`flyktningbakgrunn` = 1) bør derfor ligge nær SSBs tall for Skien per 1.1.(T+1). Er tallet vårt
@@ -742,7 +849,8 @@ tabulate fam_til_fly if familieinnv == 1
 tabulate flyktningbakgrunn
 
 textblock
-## 6.3 Hva kjennetegner familieinnvandrede til personer med flyktningbakgrunn?
+## 6.3 Hva kjennetegner familieinnvandrede til personer med flyktningbakgrunn? (alle aldre)
+Kjønn, alder, botid og fødeland gjelder alle aldre. Utdanningsnivå gjelder bare 20-66 år.
 endblock
 tabulate kjonn if fam_til_fly == 1, cellpct freq
 tabulate aldgr if fam_til_fly == 1, cellpct freq
@@ -793,9 +901,30 @@ tabulate aldgr sumgr if i_alder == 1, colpct
 tabulate utdniv sumgr if i_alder == 1, colpct
 
 textblock
-## 7.3 Logistisk regresjon: gruppeforskjeller justert for alder og kjønn (20-66 år)
-Marginaleffekter mot øvrig befolkning (0,10 = 10 prosentpoeng høyere sannsynlighet for sosialhjelp).
-Ser modellen rar ut (mangler et ledd), kan en gruppe være for liten: sjekk 7.1.
+## 7.3 Regresjon: gruppeforskjeller justert for alder og kjønn (20-66 år)
+Tre modeller sammenligner hver gruppe med øvrig befolkning med samme alder og kjønn, som i 4.5.
+Referanser: øvrig befolkning, 20-24 år og menn. Ujusterte andeler per gruppe står i 7.1. Ser en
+modell rar ut (mangler et ledd), kan en gruppe være for liten: sjekk 7.1.
+endblock
+
+textblock
+### Modell 1: oddsratio (logistisk regresjon)
+Hvor mange ganger høyere *oddsen* for å motta sosialhjelp er enn for øvrig befolkning.
+1 = ingen forskjell. Skriv «odds», ikke «sannsynlighet».
+endblock
+logit mottaker i.sumgr i.aldgr kvinne if i_alder == 1, or
+
+textblock
+### Modell 2: ganger så høy sannsynlighet (poissonregresjon)
+Hvor mange ganger høyere *sannsynligheten* for å motta sosialhjelp er enn for øvrig befolkning,
+gitt samme alder og kjønn (relativ risiko, kolonnen «IRR»). 1 = ingen forskjell, 2 = dobbelt
+så høy sannsynlighet. **Bruk denne når du formidler til ikke-statistikere.**
+endblock
+poisson mottaker i.sumgr i.aldgr kvinne if i_alder == 1, irr robust
+
+textblock
+### Modell 3: marginaleffekter (logistisk regresjon)
+Først koeffisientene, så «dydx». dydx er den *deriverte* og **undervurderer store forskjeller**.
 endblock
 logit mottaker i.sumgr i.aldgr kvinne if i_alder == 1, mfx(dydx)
 
@@ -848,10 +977,11 @@ define-labels s_jalbl 0 'Nei' 1 'Ja'
 
 textblock
 ## 8. Tidsserie: sosialhjelpsmottakere bosatt i Skien (FD-Trygd)
-For hvert år (variabelnavnene har årstallet) kommer tre tabeller:
-1. Antall bosatte i Skien 1.1. året etter som mottok sosialhjelp (alle aldre).
-2. Andel mottakere blant 20-66-åringene.
-3. Andel mottakere blant innvandrere og øvrig befolkning, 20-66 år.
+For hvert år (variabelnavnene har årstallet) følger tre tabeller:
+- **Tabell 1 (alle aldre):** antall bosatte i Skien 1.1. året etter som mottok sosialhjelp
+  (kontroll mot SSB-tabell 13995).
+- **Tabell 2 (20-66 år):** andel mottakere blant 20-66-åringene.
+- **Tabell 3 (20-66 år, radprosent):** andel mottakere etter innvandrerbakgrunn.
 
 **Sammenlign med SSB:** antall mottakere og KOSTRA-andelen 20-66 år for Skien i Statistikkbanken
 (Økonomisk sosialhjelp). Skien er 0806 til 2019, 3807 i 2020-2023 og 4003 fra 2024, så serien
