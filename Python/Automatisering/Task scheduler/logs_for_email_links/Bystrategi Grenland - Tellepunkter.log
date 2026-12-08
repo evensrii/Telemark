@@ -1,13 +1,13 @@
 Loaded .env file from: C:\Analyse\Telemark\Python\token.env
 GITHUB_TOKEN loaded successfully.
 Tellepunkter Telemark JSON data loaded successfully.
-Antall tellepunkter: 478
+Antall tellepunkter: 484
 Trafikktype  Status          Type      
 BICYCLE      OPERATIONAL     CONTINUOUS     37
              OUT_OF_SERVICE  CONTINUOUS      1
 VEHICLE      OPERATIONAL     CONTINUOUS    100
              OUT_OF_SERVICE  CONTINUOUS      2
-                             PERIODIC      322
+                             PERIODIC      328
              RETIRED         CONTINUOUS      5
                              PERIODIC       11
 dtype: int64
@@ -26,15 +26,16 @@ dtype: int64
 [10 rows x 13 columns]
 All tasks completed successfully.
 Saved file to C:\Analyse\Telemark\Python\Temp\tellepunkter.csv
-[2026-12-07 08:25:00] Changes detected in the dataset.
+[2026-12-08 08:25:01] Row count changed: 478 -> 484
 
-[2026-12-07 08:25:00] Dataset is large. Showing detailed changes from the last 200 rows only.
+Added rows (showing up to 10):
+Kategorisortering: 3, Kategoritekst: Fylkesveg, Kommune: Bamble, Kommunenummer: 4012, Koordinat - bredde: 59.020321, Koordinat - lengde: 9.719259, Status: OUT_OF_SERVICE, Tellepunkt ID: 01383V521481, Tellepunkt navn: Sundby Tangvallveien, Trafikktype: VEHICLE, Type: PERIODIC, Vegkategori: F, Vegreferanse: FV3352 S1D1 m62
+Kategorisortering: 3, Kategoritekst: Fylkesveg, Kommune: Skien, Kommunenummer: 4003, Koordinat - bredde: 59.143003, Koordinat - lengde: 9.525939, Status: OUT_OF_SERVICE, Tellepunkt ID: 02082V521259, Tellepunkt navn: Søtvedt Skjelbredvegen, Trafikktype: VEHICLE, Type: PERIODIC, Vegkategori: F, Vegreferanse: FV3298 S1D1 m115
+Kategorisortering: 3, Kategoritekst: Fylkesveg, Kommune: Skien, Kommunenummer: 4003, Koordinat - bredde: 59.174087, Koordinat - lengde: 9.572847, Status: OUT_OF_SERVICE, Tellepunkt ID: 08898V521256, Tellepunkt navn: Trommedalsvegen, Trafikktype: VEHICLE, Type: PERIODIC, Vegkategori: F, Vegreferanse: FV3294 S1D1 m254
+Kategorisortering: 3, Kategoritekst: Fylkesveg, Kommune: Notodden, Kommunenummer: 4005, Koordinat - bredde: 59.566032, Koordinat - lengde: 9.258749, Status: OUT_OF_SERVICE, Tellepunkt ID: 12110V521496, Tellepunkt navn: Tinnesgata, Trafikktype: VEHICLE, Type: PERIODIC, Vegkategori: F, Vegreferanse: FV3346 S1D1 m1172
+Kategorisortering: 3, Kategoritekst: Fylkesveg, Kommune: Skien, Kommunenummer: 4003, Koordinat - bredde: 59.169813, Koordinat - lengde: 9.566168, Status: OUT_OF_SERVICE, Tellepunkt ID: 71843V521168, Tellepunkt navn: Solum, Trafikktype: VEHICLE, Type: PERIODIC, Vegkategori: F, Vegreferanse: FV353 S3D1 m7426
+Kategorisortering: 3, Kategoritekst: Fylkesveg, Kommune: Skien, Kommunenummer: 4003, Koordinat - bredde: 59.175591, Koordinat - lengde: 9.607395, Status: OUT_OF_SERVICE, Tellepunkt ID: 75277V521254, Tellepunkt navn: Bjørntvedtvegen 109, Trafikktype: VEHICLE, Type: PERIODIC, Vegkategori: F, Vegreferanse: FV3290 S1D1 m3702
 File uploaded successfully: Data/Bystrategi_Grenland/Trafikk/tellepunkter.csv
-
-Showing up to 5 examples of changes from the last 200 rows:
-
-Row: Kommunenummer: 4001 | Kommune: Porsgrunn
-  Status: OPERATIONAL -> OUT_OF_SERVICE
 Keeping CSV file: C:\Analyse\Telemark\Python\Temp\tellepunkter.csv
 New data detected and pushed to GitHub.
 New data status log written to C:\Analyse\Telemark\Python\Log\new_data_status_Bystrategi_Grenland_-_Tellepunkter.log
