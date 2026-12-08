@@ -1,0 +1,19 @@
+Loaded .env file from: C:\Analyse\Telemark\Python\token.env
+GITHUB_TOKEN loaded successfully.
+Vy: 976 stopp i stops.txt
+Go-Ahead: 196 stopp i stops.txt
+Antall jernbanestasjoner: 269
+                 stop_id      stop_type  ... vehicle_type platform_code
+7       NSR:StopPlace:12  NSR:StopPlace  ...          100              
+15     NSR:StopPlace:136  NSR:StopPlace  ...          100              
+202  NSR:StopPlace:61101  NSR:StopPlace  ...          100              
+
+[3 rows x 13 columns]
+All tasks completed successfully.
+Saved file to C:\Analyse\Telemark\Python\Temp\jernbane_stasjoner.csv
+File not found on GitHub: Data/Bystrategi_Grenland/Kollektivtransport/jernbane_stasjoner.csv
+[2026-12-08 08:34:40] Uploading new file: jernbane_stasjoner.csv
+File uploaded successfully: Data/Bystrategi_Grenland/Kollektivtransport/jernbane_stasjoner.csv
+Keeping CSV file: C:\Analyse\Telemark\Python\Temp\jernbane_stasjoner.csv
+New data detected and pushed to GitHub.
+New data status log written to C:\Analyse\Telemark\Python\Log\new_data_status_Bystrategi_Grenland_-_Jernbane_stasjoner.log
