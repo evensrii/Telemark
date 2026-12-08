@@ -1,0 +1,76 @@
+Loaded .env file from: C:\Analyse\Telemark\Python\token.env
+GITHUB_TOKEN loaded successfully.
+Busspassasjerer (filoversikt) JSON data loaded successfully.
+Fant 47 Excel-filer med dagstall
+  StopPassasjererNETEX_012023.xlsx: 55767 rader
+  StopPassasjererNETEX_012024.xlsx: 53969 rader
+  StopPassasjererNETEX_012025.xlsx: 55301 rader
+  StopPassasjererNETEX_012026.xlsx: 53175 rader
+  StopPassasjererNETEX_022023.xlsx: 46164 rader
+  StopPassasjererNETEX_022024.xlsx: 48752 rader
+  StopPassasjererNETEX_022025.xlsx: 46311 rader
+  StopPassasjererNETEX_022026.xlsx: 45083 rader
+  StopPassasjererNETEX_032023.xlsx: 59314 rader
+  StopPassasjererNETEX_032024.xlsx: 48991 rader
+  StopPassasjererNETEX_032025.xlsx: 55927 rader
+  StopPassasjererNETEX_032026.xlsx: 52922 rader
+  StopPassasjererNETEX_042023.xlsx: 43497 rader
+  StopPassasjererNETEX_042024.xlsx: 55258 rader
+  StopPassasjererNETEX_042025.xlsx: 46872 rader
+  StopPassasjererNETEX_042026.xlsx: 48017 rader
+  StopPassasjererNETEX_052023.xlsx: 49287 rader
+  StopPassasjererNETEX_052024.xlsx: 50287 rader
+  StopPassasjererNETEX_052025.xlsx: 51318 rader
+  StopPassasjererNETEX_052026.xlsx: 46558 rader
+  StopPassasjererNETEX_062023.xlsx: 41907 rader
+  StopPassasjererNETEX_062024.xlsx: 45037 rader
+  StopPassasjererNETEX_062025.xlsx: 41736 rader
+  StopPassasjererNETEX_062026.xlsx: 43873 rader
+  StopPassasjererNETEX_072023.xlsx: 28256 rader
+  StopPassasjererNETEX_072024.xlsx: 29810 rader
+  StopPassasjererNETEX_072025.xlsx: 29319 rader
+  StopPassasjererNETEX_072026.xlsx: 29328 rader
+  StopPassasjererNETEX_082023.xlsx: 40957 rader
+  StopPassasjererNETEX_082024.xlsx: 43013 rader
+  StopPassasjererNETEX_082025.xlsx: 40663 rader
+  StopPassasjererNETEX_082026.xlsx: 41559 rader
+  StopPassasjererNETEX_092023.xlsx: 55512 rader
+  StopPassasjererNETEX_092024.xlsx: 54692 rader
+  StopPassasjererNETEX_092025.xlsx: 54308 rader
+  StopPassasjererNETEX_092026.xlsx: 55969 rader
+  StopPassasjererNETEX_102023.xlsx: 51625 rader
+  StopPassasjererNETEX_102024.xlsx: 53339 rader
+  StopPassasjererNETEX_102025.xlsx: 51091 rader
+  StopPassasjererNETEX_102026.xlsx: 50356 rader
+  StopPassasjererNETEX_112023.xlsx: 57527 rader
+  StopPassasjererNETEX_112024.xlsx: 56085 rader
+  StopPassasjererNETEX_112025.xlsx: 51509 rader
+  StopPassasjererNETEX_112026.xlsx: 54543 rader
+  StopPassasjererNETEX_122023.xlsx: 46723 rader
+  StopPassasjererNETEX_122024.xlsx: 46427 rader
+  StopPassasjererNETEX_122025.xlsx: 45280 rader
+Dagstall: 2244494 rader -> 8854 rader per måned, 2023-01 til 2026-11
+passasjerstatistikk_buss_samlet.csv CSV data loaded successfully.
+Samlet-fila: 1630 rader
+Fergefila: 192 rader, kommuner ['Kragerø', 'Porsgrunn']
+Ferdig tabell: 10676 rader, 2015-01-01 til 2026-11-01
+År
+2015    5347865
+2016    6078642
+2017    6486230
+2018    6578259
+2019    6726553
+2020    4846764
+2021    4651823
+2022    5921149
+2023    6580489
+2024    6674561
+2025    6189587
+2026    5384951
+Name: Passasjerer, dtype: Int64
+All tasks completed successfully.
+Saved file to C:\Analyse\Telemark\Python\Temp\buss_passasjerer_maned.csv
+[2026-12-08 08:33:55] No new data to upload. Skipping GitHub update.
+Keeping CSV file: C:\Analyse\Telemark\Python\Temp\buss_passasjerer_maned.csv
+No new data detected.
+New data status log written to C:\Analyse\Telemark\Python\Log\new_data_status_Bystrategi_Grenland_-_Buss_passasjerer.log
