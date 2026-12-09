@@ -1,13 +1,14 @@
 Loaded .env file from: C:\Analyse\Telemark\Python\token.env
 GITHUB_TOKEN loaded successfully.
 Tellepunkter Telemark JSON data loaded successfully.
-Antall tellepunkter: 484
+Antall tellepunkter: 504
 Trafikktype  Status          Type      
 BICYCLE      OPERATIONAL     CONTINUOUS     37
              OUT_OF_SERVICE  CONTINUOUS      1
 VEHICLE      OPERATIONAL     CONTINUOUS    100
+                             PERIODIC        6
              OUT_OF_SERVICE  CONTINUOUS      2
-                             PERIODIC      328
+                             PERIODIC      342
              RETIRED         CONTINUOUS      5
                              PERIODIC       11
 dtype: int64
@@ -26,15 +27,20 @@ dtype: int64
 [10 rows x 13 columns]
 All tasks completed successfully.
 Saved file to C:\Analyse\Telemark\Python\Temp\tellepunkter.csv
-[2026-12-08 08:25:01] Row count changed: 478 -> 484
+[2026-12-09 08:26:04] Row count changed: 484 -> 504
 
 Added rows (showing up to 10):
-Kategorisortering: 3, Kategoritekst: Fylkesveg, Kommune: Bamble, Kommunenummer: 4012, Koordinat - bredde: 59.020321, Koordinat - lengde: 9.719259, Status: OUT_OF_SERVICE, Tellepunkt ID: 01383V521481, Tellepunkt navn: Sundby Tangvallveien, Trafikktype: VEHICLE, Type: PERIODIC, Vegkategori: F, Vegreferanse: FV3352 S1D1 m62
-Kategorisortering: 3, Kategoritekst: Fylkesveg, Kommune: Skien, Kommunenummer: 4003, Koordinat - bredde: 59.143003, Koordinat - lengde: 9.525939, Status: OUT_OF_SERVICE, Tellepunkt ID: 02082V521259, Tellepunkt navn: Søtvedt Skjelbredvegen, Trafikktype: VEHICLE, Type: PERIODIC, Vegkategori: F, Vegreferanse: FV3298 S1D1 m115
-Kategorisortering: 3, Kategoritekst: Fylkesveg, Kommune: Skien, Kommunenummer: 4003, Koordinat - bredde: 59.174087, Koordinat - lengde: 9.572847, Status: OUT_OF_SERVICE, Tellepunkt ID: 08898V521256, Tellepunkt navn: Trommedalsvegen, Trafikktype: VEHICLE, Type: PERIODIC, Vegkategori: F, Vegreferanse: FV3294 S1D1 m254
-Kategorisortering: 3, Kategoritekst: Fylkesveg, Kommune: Notodden, Kommunenummer: 4005, Koordinat - bredde: 59.566032, Koordinat - lengde: 9.258749, Status: OUT_OF_SERVICE, Tellepunkt ID: 12110V521496, Tellepunkt navn: Tinnesgata, Trafikktype: VEHICLE, Type: PERIODIC, Vegkategori: F, Vegreferanse: FV3346 S1D1 m1172
-Kategorisortering: 3, Kategoritekst: Fylkesveg, Kommune: Skien, Kommunenummer: 4003, Koordinat - bredde: 59.169813, Koordinat - lengde: 9.566168, Status: OUT_OF_SERVICE, Tellepunkt ID: 71843V521168, Tellepunkt navn: Solum, Trafikktype: VEHICLE, Type: PERIODIC, Vegkategori: F, Vegreferanse: FV353 S3D1 m7426
-Kategorisortering: 3, Kategoritekst: Fylkesveg, Kommune: Skien, Kommunenummer: 4003, Koordinat - bredde: 59.175591, Koordinat - lengde: 9.607395, Status: OUT_OF_SERVICE, Tellepunkt ID: 75277V521254, Tellepunkt navn: Bjørntvedtvegen 109, Trafikktype: VEHICLE, Type: PERIODIC, Vegkategori: F, Vegreferanse: FV3290 S1D1 m3702
+Kategorisortering: 3, Kategoritekst: Fylkesveg, Kommune: Bamble, Kommunenummer: 4012, Koordinat - bredde: 59.040897, Koordinat - lengde: 9.674247, Status: OUT_OF_SERVICE, Tellepunkt ID: 01063V521438, Tellepunkt navn: Rugtvedtmyra, Trafikktype: VEHICLE, Type: PERIODIC, Vegkategori: F, Vegreferanse: FV353 S1D10 m95
+Kategorisortering: 3, Kategoritekst: Fylkesveg, Kommune: Bamble, Kommunenummer: 4012, Koordinat - bredde: 59.043365, Koordinat - lengde: 9.666695, Status: OUT_OF_SERVICE, Tellepunkt ID: 06824V521438, Tellepunkt navn: Cocheplassen øst, Trafikktype: VEHICLE, Type: PERIODIC, Vegkategori: F, Vegreferanse: FV353 S1D10 m661
+Kategorisortering: 3, Kategoritekst: Fylkesveg, Kommune: Tinn, Kommunenummer: 4026, Koordinat - bredde: 60.00448, Koordinat - lengde: 8.745701, Status: OUT_OF_SERVICE, Tellepunkt ID: 10342V521342, Tellepunkt navn: Gausetvegen, Trafikktype: VEHICLE, Type: PERIODIC, Vegkategori: F, Vegreferanse: FV3434 S1D1 m1005
+Kategorisortering: 3, Kategoritekst: Fylkesveg, Kommune: Bamble, Kommunenummer: 4012, Koordinat - bredde: 59.045487, Koordinat - lengde: 9.649648, Status: OUT_OF_SERVICE, Tellepunkt ID: 11827V3938202, Tellepunkt navn: Findal, Trafikktype: VEHICLE, Type: PERIODIC, Vegkategori: F, Vegreferanse: FV3356 S1D1 m8316
+Kategorisortering: 3, Kategoritekst: Fylkesveg, Kommune: Tinn, Kommunenummer: 4026, Koordinat - bredde: 59.988712, Koordinat - lengde: 8.719026, Status: OUT_OF_SERVICE, Tellepunkt ID: 12843V521344, Tellepunkt navn: Espelandflaten, Trafikktype: VEHICLE, Type: PERIODIC, Vegkategori: F, Vegreferanse: FV3436 S1D1 m954
+Kategorisortering: 3, Kategoritekst: Fylkesveg, Kommune: Skien, Kommunenummer: 4003, Koordinat - bredde: 59.149754, Koordinat - lengde: 9.608788, Status: OUT_OF_SERVICE, Tellepunkt ID: 25631V491706, Tellepunkt navn: Klyve, Trafikktype: VEHICLE, Type: PERIODIC, Vegkategori: F, Vegreferanse: FV3290 S1D1 m529
+Kategorisortering: 3, Kategoritekst: Fylkesveg, Kommune: Bamble, Kommunenummer: 4012, Koordinat - bredde: 59.030318, Koordinat - lengde: 9.705333, Status: OUT_OF_SERVICE, Tellepunkt ID: 27291V521165, Tellepunkt navn: Grasmyr, Trafikktype: VEHICLE, Type: PERIODIC, Vegkategori: F, Vegreferanse: FV352 S1D1 m1869
+Kategorisortering: 3, Kategoritekst: Fylkesveg, Kommune: Skien, Kommunenummer: 4003, Koordinat - bredde: 59.18199, Koordinat - lengde: 9.564179, Status: OUT_OF_SERVICE, Tellepunkt ID: 30815V521401, Tellepunkt navn: Geiteryggen, Trafikktype: VEHICLE, Type: PERIODIC, Vegkategori: F, Vegreferanse: FV3300 S1D1 m382
+Kategorisortering: 3, Kategoritekst: Fylkesveg, Kommune: Skien, Kommunenummer: 4003, Koordinat - bredde: 59.16228, Koordinat - lengde: 9.686141, Status: OPERATIONAL, Tellepunkt ID: 34855V521465, Tellepunkt navn: Sannivegen, Trafikktype: VEHICLE, Type: PERIODIC, Vegkategori: F, Vegreferanse: FV3268 S1D1 m2713
+Kategorisortering: 3, Kategoritekst: Fylkesveg, Kommune: Skien, Kommunenummer: 4003, Koordinat - bredde: 59.167271, Koordinat - lengde: 9.682239, Status: OPERATIONAL, Tellepunkt ID: 42087V521465, Tellepunkt navn: Riis, Trafikktype: VEHICLE, Type: PERIODIC, Vegkategori: F, Vegreferanse: FV3272 S1D1 m1258
+... and 10 more rows
 File uploaded successfully: Data/Bystrategi_Grenland/Trafikk/tellepunkter.csv
 Keeping CSV file: C:\Analyse\Telemark\Python\Temp\tellepunkter.csv
 New data detected and pushed to GitHub.
