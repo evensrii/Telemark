@@ -1,7 +1,32 @@
 Loaded .env file from: C:\Analyse\Telemark\Python\token.env
 GITHUB_TOKEN loaded successfully.
-Saved file to C:\Analyse\Telemark\Python\Temp\vannkraft_telemark.csv
-[2026-12-09 08:14:29] No new data to upload. Skipping GitHub update.
-Keeping CSV file: C:\Analyse\Telemark\Python\Temp\vannkraft_telemark.csv
-No new data detected.
-New data status log written to C:\Analyse\Telemark\Python\Log\new_data_status_Klima_og_energi_-_Vannkraft_Telemark.log
+Error occurred: A critical error occurred during data fetching, stopping execution.
+
+Errors:
+Traceback (most recent call last):
+  File "C:\Analyse\Telemark\Python\Queries/04_Klima_og_energi/Kraft og energi/Produksjon/NVE/vannkraft.py", line 30, in get_hydro_power_plants_in_operation
+    response.raise_for_status()  # Raise exception for non-200 status codes
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\_eve1509\AppData\Local\anaconda3\envs\analyse\Lib\site-packages\requests\models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: https://api.nve.no/web/Powerplant/GetHydroPowerPlantsInOperation
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Analyse\Telemark\Python\Queries/04_Klima_og_energi/Kraft og energi/Produksjon/NVE/vannkraft.py", line 72, in <module>
+    df = get_hydro_power_plants_in_operation()
+  File "C:\Analyse\Telemark\Python\Queries/04_Klima_og_energi/Kraft og energi/Produksjon/NVE/vannkraft.py", line 62, in get_hydro_power_plants_in_operation
+    raise RuntimeError(
+        "A critical error occurred during data fetching, stopping execution."
+    )
+RuntimeError: A critical error occurred during data fetching, stopping execution.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Analyse\Telemark\Python\Queries/04_Klima_og_energi/Kraft og energi/Produksjon/NVE/vannkraft.py", line 75, in <module>
+    raise RuntimeError(
+        "A critical error occurred during data fetching, stopping execution."
+    )
+RuntimeError: A critical error occurred during data fetching, stopping execution.
