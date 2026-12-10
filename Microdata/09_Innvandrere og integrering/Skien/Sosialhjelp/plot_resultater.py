@@ -8,6 +8,7 @@ Prosentene er hentet direkte fra tabellene (ikke regnet ut på nytt) og avrundet
 Tallene har støy fra microdata.no, så de summerer ikke alltid til 100.
 """
 
+import csv
 import math
 import textwrap
 from pathlib import Path
@@ -20,6 +21,8 @@ from matplotlib.ticker import FuncFormatter, MaxNLocator
 
 MAPPE = Path(__file__).resolve().parent
 UT_MAPPE = MAPPE / "Graphs"
+DATA_MAPPE = UT_MAPPE / "Data"
+UTEN_TITTEL_MAPPE = UT_MAPPE / "Uten tittel"
 
 # Hovedfarge som i figurene for flytting, pluss en kontrastfarge og en nøytral grå
 # for sammenligningsgruppen (ikke-mottakere / øvrig befolkning).
@@ -76,7 +79,7 @@ def ferdig(fig, ax, tittel, filnavn, note=None):
         ax.spines[["top", "right"]].set_visible(False)
     hoyde = fig.get_size_inches()[1]
     tittel = textwrap.fill(tittel, 92)
-    fig.suptitle(tittel, x=0.01, y=0.99, ha="left", va="top", fontsize=13)
+    overskrift = fig.suptitle(tittel, x=0.01, y=0.99, ha="left", va="top", fontsize=13)
     tekst = KILDE if not note else f"{textwrap.fill(note, 130)}\n{KILDE}"
     fig.text(0.01, 0.01, tekst, fontsize=8, color="#666666", ha="left", va="bottom")
     # Plass til note og kilde nederst (tight_layout tar selv hensyn til tittelen)
@@ -84,8 +87,37 @@ def ferdig(fig, ax, tittel, filnavn, note=None):
     fig.tight_layout(rect=(0, bunn, 1, 1))
     UT_MAPPE.mkdir(exist_ok=True)
     fig.savefig(UT_MAPPE / filnavn, dpi=150, bbox_inches="tight", pad_inches=0.15)
+    # Samme figur uten tittel (tittelen står i rapportteksten). bbox_inches="tight"
+    # beskjærer den tomme plassen der tittelen sto.
+    overskrift.remove()
+    UTEN_TITTEL_MAPPE.mkdir(exist_ok=True)
+    fig.savefig(UTEN_TITTEL_MAPPE / filnavn, dpi=150, bbox_inches="tight", pad_inches=0.15)
     plt.close(fig)
     print(f"Lagret {filnavn}")
+
+
+def lagre_data(filnavn, kolonner):
+    """Lagrer tallene bak en figur i Graphs/Data, med samme navn som figuren (.csv).
+
+    kolonner = {kolonnenavn: [verdier]}, alle like lange. Semikolon som skilletegn og
+    desimalkomma, slik at filen åpnes riktig i norsk Excel. Tallene er uavrundet, slik de
+    står i tabellene fra microdata.no."""
+    DATA_MAPPE.mkdir(parents=True, exist_ok=True)
+
+    def celle(v):
+        if isinstance(v, float):
+            return repr(v).replace(".", ",")
+        return str(v)
+
+    navn = list(kolonner)
+    rader = zip(*kolonner.values())
+    sti = DATA_MAPPE / (Path(filnavn).stem + ".csv")
+    with open(sti, "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.writer(f, delimiter=";")
+        w.writerow(navn)
+        for rad in rader:
+            w.writerow([celle(v) for v in rad])
+    print(f"Lagret Data/{sti.name}")
 
 
 def liggende(filnavn, tittel, kategorier, verdier, etiketter, xlabel, note=None,
@@ -114,6 +146,39 @@ def staende(filnavn, tittel, kategorier, verdier, etiketter, ylabel, note=None, 
     ax.bar_label(soyler, labels=etiketter, padding=3, fontsize=9)
     ax.set_ylim(0, max(verdier) * 1.15)
     ax.set_ylabel(ylabel)
+    return fig, ax
+
+
+def smultring(kategorier, verdier, farger, bredde=26, min_avstand=0.2):
+    """Smultringdiagram med etikett (kategori og prosent) utenfor hver bit, med strek inn.
+
+    Etikettene på hver side skyves fra hverandre så små biter ved siden av hverandre
+    ikke får overlappende tekst."""
+    fig, ax = plt.subplots(figsize=(9, 6))
+    kiler, _ = ax.pie(verdier, colors=farger, startangle=90, counterclock=False,
+                      wedgeprops={"width": 0.38, "edgecolor": "white", "linewidth": 2})
+    ax.set_aspect("equal")
+    punkter = []
+    for kile, kat, v in zip(kiler, kategorier, verdier):
+        vinkel = math.radians((kile.theta1 + kile.theta2) / 2)
+        x, y = math.cos(vinkel), math.sin(vinkel)
+        punkter.append({"x": x, "y": y, "ty": 1.2 * y, "side": 1 if x >= 0 else -1,
+                        "tekst": f"{textwrap.fill(kat, bredde)}: {pst(v)}"})
+    for side in (1, -1):
+        p = sorted((q for q in punkter if q["side"] == side), key=lambda q: q["ty"])
+        for a, b in zip(p, p[1:]):
+            # Plass etter antall linjer i etiketten under
+            gap = min_avstand + 0.09 * a["tekst"].count("\n") + 0.09 * b["tekst"].count("\n")
+            if b["ty"] - a["ty"] < gap:
+                b["ty"] = a["ty"] + gap
+    for q in punkter:
+        tx = 1.3 * q["side"]
+        ax.annotate(q["tekst"], xy=(q["x"], q["y"]), xytext=(tx, q["ty"]),
+                    ha="left" if q["side"] > 0 else "right", va="center", fontsize=9.5,
+                    arrowprops={"arrowstyle": "-", "color": "#888888", "linewidth": 0.8,
+                                "connectionstyle": "angle,angleA=0,angleB=90,rad=0",
+                                "shrinkA": 2, "shrinkB": 0})
+    ax.set_xlim(-1.4, 1.4)
     return fig, ax
 
 
@@ -176,6 +241,10 @@ def samletabeller():
     ferdig(fig, ax, "Andel som mottok økonomisk sosialhjelp i 2025, etter gruppe (20–66 år)",
            "01_andel_mottakere_etter_gruppe.png",
            note="Mottok sosialhjelp (bidrag eller lån) i minst én måned i 2025. Bosatt i Skien 1.1.2026.")
+    lagre_data("01_andel_mottakere_etter_gruppe", {
+        "Gruppe": GRUPPER + ["Alle 20–66 år"],
+        "Andel mottakere (%)": MOTTAKER + [4.82],
+    })
 
     fig, ax = liggende(
         None, None, GRUPPER, LANGTID, [pst(v) for v in LANGTID], "Andel av innbyggerne i gruppen",
@@ -184,6 +253,10 @@ def samletabeller():
     ferdig(fig, ax, "Andel langtidsmottakere av sosialhjelp i 2025, etter gruppe (20–66 år)",
            "02_andel_langtidsmottakere_etter_gruppe.png",
            note="Langtidsmottakere: sosialhjelp i seks måneder eller mer i 2025 (ikke nødvendigvis sammenhengende).")
+    lagre_data("02_andel_langtidsmottakere_etter_gruppe", {
+        "Gruppe": GRUPPER + ["Alle 20–66 år"],
+        "Andel langtidsmottakere (%)": LANGTID + [1.84],
+    })
 
     fig, ax = gruppert(GRUPPER, {
         "Mottar selv": MOTTAKER,
@@ -194,6 +267,11 @@ def samletabeller():
     ferdig(fig, ax, "Mottar selv, eller bor i familie med mottaker av sosialhjelp (20–66 år)",
            "03_mottar_selv_eller_i_familie_etter_gruppe.png",
            note="Sosialhjelp gis til husholdningen, men registreres på én person. Familie per 1.1.2025.")
+    lagre_data("03_mottar_selv_eller_i_familie_etter_gruppe", {
+        "Gruppe": GRUPPER,
+        "Mottar selv (%)": MOTTAKER,
+        "Mottar selv eller bor i familie med mottaker (%)": I_FAM,
+    })
 
     # Poissonregresjon (7.3, modell 2): relativ risiko med 95 % konfidensintervall
     navn = ["Øvrig befolkning (referanse)"] + GRUPPER[1:]
@@ -217,6 +295,12 @@ def samletabeller():
     ferdig(fig, ax, "Hvor mange ganger så høy sannsynlighet for å motta sosialhjelp? (20–66 år)",
            "04_ganger_sa_hoy_sannsynlighet_etter_gruppe.png",
            note="Relativ risiko fra poissonregresjon, justert for alder og kjønn. Strekene viser 95 % konfidensintervall.")
+    lagre_data("04_ganger_sa_hoy_sannsynlighet_etter_gruppe", {
+        "Gruppe": navn,
+        "Relativ risiko (IRR)": rr,
+        "95 % KI nedre": lav,
+        "95 % KI øvre": hoy,
+    })
 
 
 # ---------------------------------------------------------------------------
@@ -236,6 +320,8 @@ def kjennetegn():
     tall_akse(ax)
     ferdig(fig, ax, "Innvandrere bosatt i Skien 1.1.2026, etter innvandringsgrunn (alle aldre)",
            "05_innvandrere_etter_innvandringsgrunn.png")
+    lagre_data("05_innvandrere_etter_innvandringsgrunn", {
+        "Innvandringsgrunn": kat, "Antall": antall, "Andel (%)": prosent})
 
     # Antall måneder med sosialhjelp (2.2, histogram)
     mnd = [str(m) for m in range(1, 13)]
@@ -253,14 +339,20 @@ def kjennetegn():
     ferdig(fig, ax, "Sosialhjelpsmottakere etter antall måneder med stønad i 2025 (20–66 år)",
            "06_antall_maneder_med_sosialhjelp.png",
            note="Månedene trenger ikke være sammenhengende.")
+    lagre_data("06_antall_maneder_med_sosialhjelp", {
+        "Antall måneder": [int(m) for m in mnd], "Antall mottakere": antall,
+        "Andel av mottakerne (%)": prosent})
 
     # Stønadslengde etter innvandrerbakgrunn (2.2 tabell 3, radprosent)
     varighet = ["1 måned", "2–3 måneder", "4–5 måneder", "6–9 måneder", "10–11 måneder", "12 måneder"]
-    fig, ax = gruppert(varighet, {
+    serier = {
         "Innvandrere": [15.6, 20.58, 13.76, 18.35, 12.06, 18.87],
         "Norskfødte med innvandrerforeldre": [24.44, 22.22, 26.67, 15.56, 15.56, 0],
         "Øvrig befolkning": [29.84, 28.85, 13.07, 13.56, 5.92, 8.75],
-    }, [TEAL, ORANSJE, GRA], fontsize=8)
+    }
+    lagre_data("07_stonadslengde_etter_innvandrerbakgrunn", {
+        "Stønadslengde": varighet, **{f"{k} (%)": v for k, v in serier.items()}})
+    fig, ax = gruppert(varighet, serier, [TEAL, ORANSJE, GRA], fontsize=8)
     ax.set_ylabel("Andel av mottakerne i gruppen")
     pst_akse(ax, "y")
     ferdig(fig, ax, "Stønadslengde i 2025, etter innvandrerbakgrunn (20–66 år)",
@@ -274,32 +366,44 @@ def kjennetegn():
                       bredde=18)
     ferdig(fig, ax, "Gjennomsnittlig antall måneder med sosialhjelp i 2025 (20–66 år)",
            "08_gjennomsnittlig_antall_maneder_etter_innvandrerbakgrunn.png")
+    lagre_data("08_gjennomsnittlig_antall_maneder_etter_innvandrerbakgrunn", {
+        "Gruppe": INNV3, "Gjennomsnittlig antall måneder": snitt,
+        "Antall mottakere": [761, 40, 808]})
 
     # Langtid blant mottakerne etter innvandrerbakgrunn (3, radprosent)
-    fig, ax = gruppert(INNV3, {
+    serier = {
         "Under 6 måneder": [49.8, 76.74, 72.72],
         "6 måneder eller mer (langtid)": [49.8, 25.58, 28.02],
-    }, [GRA, TEAL], bredde=18)
+    }
+    lagre_data("09_langtidsmottakere_etter_innvandrerbakgrunn", {
+        "Gruppe": INNV3, **{f"{k} (%)": v for k, v in serier.items()}})
+    fig, ax = gruppert(INNV3, serier, [GRA, TEAL], bredde=18)
     ax.set_ylabel("Andel av mottakerne i gruppen")
     pst_akse(ax, "y")
     ferdig(fig, ax, "Langtidsmottakere blant sosialhjelpsmottakerne, etter innvandrerbakgrunn (20–66 år)",
            "09_langtidsmottakere_etter_innvandrerbakgrunn.png")
 
     # Kjønn (3, kolonneprosent)
-    fig, ax = gruppert(["Menn", "Kvinner"], {
+    serier = {
         "Sosialhjelpsmottakere": [52.78, 46.91],
         "Ikke mottakere": [50.37, 49.65],
-    }, [TEAL, GRA], figsize=(7, 4.5))
+    }
+    lagre_data("10_kjonn_mottakere", {
+        "Kjønn": ["Menn", "Kvinner"], **{f"{k} (%)": v for k, v in serier.items()}})
+    fig, ax = gruppert(["Menn", "Kvinner"], serier, [TEAL, GRA], figsize=(7, 4.5))
     ax.set_ylabel("Andel")
     pst_akse(ax, "y")
     ferdig(fig, ax, "Sosialhjelpsmottakere og andre etter kjønn (20–66 år)",
            "10_kjonn_mottakere.png")
 
     # Aldersfordeling (3, kolonneprosent)
-    fig, ax = gruppert(ALDER, {
+    serier = {
         "Sosialhjelpsmottakere": [14.99, 12.95, 27.76, 21.53, 22.58],
         "Ikke mottakere": [8.88, 9.03, 21.98, 20.83, 39.24],
-    }, [TEAL, GRA])
+    }
+    lagre_data("11_aldersfordeling_mottakere", {
+        "Aldersgruppe": ALDER, **{f"{k} (%)": v for k, v in serier.items()}})
+    fig, ax = gruppert(ALDER, serier, [TEAL, GRA])
     ax.set_ylabel("Andel")
     pst_akse(ax, "y")
     ferdig(fig, ax, "Aldersfordeling blant sosialhjelpsmottakere og andre (20–66 år)",
@@ -313,12 +417,17 @@ def kjennetegn():
     pst_akse(ax, "y")
     ferdig(fig, ax, "Andel som mottok sosialhjelp i 2025, etter alder (20–66 år)",
            "12_andel_mottakere_etter_alder.png")
+    lagre_data("12_andel_mottakere_etter_alder", {
+        "Aldersgruppe": ALDER, "Andel mottakere (%)": andel})
 
     # Andel mottakere etter alder og innvandrerbakgrunn (4.3)
-    fig, ax = gruppert(ALDER, {
+    serier = {
         "Innvandrere": [13.74, 12.46, 10.5, 10.44, 8.71],
         "Øvrig befolkning": [6.55, 4.92, 4.5, 2.75, 1.58],
-    }, [TEAL, GRA])
+    }
+    lagre_data("13_andel_mottakere_etter_alder_og_innvandrerbakgrunn", {
+        "Aldersgruppe": ALDER, **{f"{k} (%)": v for k, v in serier.items()}})
+    fig, ax = gruppert(ALDER, serier, [TEAL, GRA])
     ax.set_ylabel("Andel av innbyggerne i gruppen")
     pst_akse(ax, "y")
     ferdig(fig, ax, "Andel som mottok sosialhjelp i 2025, etter alder og innvandrerbakgrunn",
@@ -328,11 +437,13 @@ def kjennetegn():
     kat = ["Øvrig befolkning", "Innvandrere: flukt", "Innvandrere: familie", "Innvandrere: arbeid",
            "Innvandrere: utdanning, annet, ukjent eller mangler", "Norskfødte med innvandrerforeldre"]
     andel = [50.34, 30.76, 11.98, 1.61, 2.9, 2.59]
-    fig, ax = liggende(None, None, kat, andel, [pst(v) for v in andel], "Andel av mottakerne",
-                       bredde=32)
-    pst_akse(ax)
+    farger = [GRA, TEAL, ORANSJE, "#6FA8A8", "#E0A86A", "#5F6B73"]
+    fig, ax = smultring(kat, andel, farger)
     ferdig(fig, ax, "Sosialhjelpsmottakerne etter innvandrerbakgrunn og innvandringsgrunn (20–66 år)",
-           "14_mottakere_etter_innvandringsgrunn.png")
+           "14_mottakere_etter_innvandringsgrunn.png",
+           note="Andelene summerer ikke helt til 100 % på grunn av støy og avrunding.")
+    lagre_data("14_mottakere_etter_innvandringsgrunn", {
+        "Gruppe": kat, "Andel av mottakerne (%)": andel})
 
     # Andel mottakere etter innvandringsgrunn (4.2, radprosent, med innvandrere samlet)
     kat = ["Øvrig befolkning", "Innvandrere i alt", "Innvandrere: flukt", "Innvandrere: familie",
@@ -346,6 +457,8 @@ def kjennetegn():
     pst_akse(ax)
     ferdig(fig, ax, "Andel som mottok sosialhjelp i 2025, etter innvandringsgrunn (20–66 år)",
            "15_andel_mottakere_etter_innvandringsgrunn.png")
+    lagre_data("15_andel_mottakere_etter_innvandringsgrunn", {
+        "Gruppe": kat + ["Alle 20–66 år"], "Andel mottakere (%)": andel + [4.82]})
 
     # Mottakerne etter fødeland, verdensregion (3, kolonneprosent, kolonne Ja)
     kat = ["Norge", "EU/EØS", "Europa utenom EU/EØS", "Afrika", "Asia med Tyrkia",
@@ -355,6 +468,8 @@ def kjennetegn():
     pst_akse(ax)
     ferdig(fig, ax, "Sosialhjelpsmottakerne etter fødeland (20–66 år)",
            "16_mottakere_etter_fodeland_region.png")
+    lagre_data("16_mottakere_etter_fodeland_region", {
+        "Fødeland (verdensregion)": kat, "Andel av mottakerne (%)": andel})
 
     # De vanligste fødelandene utenom Norge (3, antall)
     land = ["Syria", "Somalia", "Ukraina", "Irak", "Eritrea", "Afghanistan", "Palestina",
@@ -364,15 +479,19 @@ def kjennetegn():
     ferdig(fig, ax, "De vanligste fødelandene blant sosialhjelpsmottakerne, utenom Norge (20–66 år)",
            "17_mottakere_topp_fodeland.png",
            note="836 mottakere er født i Norge.")
+    lagre_data("17_mottakere_topp_fodeland", {"Fødeland": land, "Antall mottakere": antall})
 
     # Utdanningsnivå (3, kolonneprosent)
     utd = ["Uoppgitt / ingen", "Grunnskole", "Videregående", "Fagskole",
            "Universitet/høgskole kort (til og med 4 år)",
            "Universitet/høgskole lang (over 4 år) og forsker"]
-    fig, ax = gruppert(utd, {
+    serier = {
         "Sosialhjelpsmottakere": [6.06, 58.16, 22, 1.55, 8.41, 3.89],
         "Ikke mottakere": [3.51, 19.74, 36.09, 4, 27.39, 9.27],
-    }, [TEAL, GRA], liggende_soyler=True, bredde=28)
+    }
+    lagre_data("18_utdanningsniva_mottakere", {
+        "Utdanningsnivå": utd, **{f"{k} (%)": v for k, v in serier.items()}})
+    fig, ax = gruppert(utd, serier, [TEAL, GRA], liggende_soyler=True, bredde=28)
     ax.set_xlabel("Andel")
     pst_akse(ax)
     ferdig(fig, ax, "Høyeste fullførte utdanning, sosialhjelpsmottakere og andre (20–66 år)",
@@ -386,8 +505,9 @@ def kjennetegn():
 
 def familieinnvandrede():
     # Relasjon til flyktningen (6.1, alle aldre): smultringdiagram
-    kat = ["Ektefelle eller samboer", "Forelder (personen kom som barn)",
-           "Barn (personen kom som forelder)"]
+    kat = ["Kom til ektefelle eller samboer",
+           "Kom til forelder (personen er barn av flyktningen)",
+           "Kom til barn (personen er forelder til flyktningen)"]
     antall = [479, 516, 23]
     prosent = [47.24, 50.89, 2.27]
     fig, ax = plt.subplots(figsize=(8, 5))
@@ -400,6 +520,8 @@ def familieinnvandrede():
     ferdig(fig, None, "Hvem kom familieinnvandrede til flyktninger til? (alle aldre)",
            "19_familieinnvandrede_relasjon.png",
            note="Alle familieinnvandrede til flyktninger bosatt i Skien 1.1.2026, uansett botid.")
+    lagre_data("19_familieinnvandrede_relasjon", {
+        "Relasjon til flyktningen": kat, "Antall": antall, "Andel (%)": prosent})
 
     note = "Familieinnvandrede til flyktninger som selv har bodd i Norge i 10 år eller mindre."
 
@@ -410,6 +532,8 @@ def familieinnvandrede():
     fig, ax = staende(None, None, kat, antall, [pst(p) for p in prosent], "Antall personer")
     ferdig(fig, ax, "Familieinnvandrede til flyktninger med kort botid, etter alder",
            "20_familieinnvandrede_alder.png", note=note)
+    lagre_data("20_familieinnvandrede_alder", {
+        "Aldersgruppe": kat, "Antall": antall, "Andel (%)": prosent})
 
     # Botid (6.3)
     kat = ["Under 3 år", "3–5 år", "6–10 år"]
@@ -420,6 +544,8 @@ def familieinnvandrede():
     ax.set_xlabel("Botid i Norge")
     ferdig(fig, ax, "Familieinnvandrede til flyktninger med kort botid, etter botid (alle aldre)",
            "21_familieinnvandrede_botid.png", note=note)
+    lagre_data("21_familieinnvandrede_botid", {
+        "Botid i Norge": kat, "Antall": antall, "Andel (%)": prosent})
 
     # Fødeland, de 10 vanligste (6.3)
     land = ["Syria", "Eritrea", "Afghanistan", "Irak", "Kosovo", "Somalia", "Tyrkia", "Sudan",
@@ -428,6 +554,7 @@ def familieinnvandrede():
     fig, ax = liggende(None, None, land, antall, [str(a) for a in antall], "Antall personer")
     ferdig(fig, ax, "Familieinnvandrede til flyktninger med kort botid, de 10 vanligste fødelandene",
            "22_familieinnvandrede_fodeland.png", note=note + " Alle aldre.")
+    lagre_data("22_familieinnvandrede_fodeland", {"Fødeland": land, "Antall": antall})
 
     # Utdanningsnivå, 20-66 år (6.3)
     kat = ["Uoppgitt / ingen", "Grunnskole", "Videregående",
@@ -440,6 +567,8 @@ def familieinnvandrede():
     ferdig(fig, ax, "Familieinnvandrede til flyktninger med kort botid, etter utdanning (20–66 år)",
            "23_familieinnvandrede_utdanning.png",
            note=note + " Fagskole: 0–4 personer (vises ikke).")
+    lagre_data("23_familieinnvandrede_utdanning", {
+        "Utdanningsnivå": kat, "Antall": antall, "Andel (%)": prosent})
 
 
 if __name__ == "__main__":
