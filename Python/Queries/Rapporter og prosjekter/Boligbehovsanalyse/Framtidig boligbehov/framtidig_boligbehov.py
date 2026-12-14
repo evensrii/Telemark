@@ -371,6 +371,9 @@ for config in folders_config:
 
         df_boligbehov = (df_last - df_first).rename("Boligbehov").reset_index()
         df_boligbehov = df_boligbehov[["Kommune", "Kommunenummer", "Boligbehov"]].sort_values("Kommunenummer")
+
+        # Round to the nearest 5 (projections; avoids false precision in the map)
+        df_boligbehov["Boligbehov"] = ((df_boligbehov["Boligbehov"] / 5).round() * 5).astype(int)
         df_boligbehov["Label"] = df_boligbehov["Kommune"]
         df_boligbehov = df_boligbehov.reset_index(drop=True)
 
