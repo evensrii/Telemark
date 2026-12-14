@@ -52,6 +52,8 @@ SCRIPTS = [
     (os.path.join(PYTHON_PATH, "Queries/02_Opplæring_og_kompetanse/Utenforskap/andel_unge_utenfor_kommuner.py"), "Opplaering og kompetanse - Andel unge utenfor etter kommune"),
     (os.path.join(PYTHON_PATH, "Queries/02_Opplæring_og_kompetanse/Utenforskap/andel_utenfor_fylke_alder.py"), "Opplaering og kompetanse - Andel utenfor per fylke og alder"),
     (os.path.join(PYTHON_PATH, "Queries/02_Opplæring_og_kompetanse/VGO/gjennomforing_vgo.py"), "Opplaering og kompetanse - Gjennomforing VGO"),
+    (os.path.join(PYTHON_PATH, "Queries/02_Opplæring_og_kompetanse/Læringsmiljø/mobbing_vgo.py"), "Opplaering og kompetanse - Mobbing VGO"),
+    (os.path.join(PYTHON_PATH, "Queries/02_Opplæring_og_kompetanse/Læringsmiljø/trivsel_utdanningsprogram_vgo.py"), "Opplaering og kompetanse - Trivsel per utdanningsprogram VGO"),
 
     ## Arbeid og næringsliv
     (os.path.join(PYTHON_PATH, "Queries/03_Arbeid_og_naeringsliv/Arbeidsliv/Sysselsetting/arbeidsmarkedstilknytning.py"), "Arbeid og naeringsliv - Arbeidsmarkedstilknytning per kommune"),
