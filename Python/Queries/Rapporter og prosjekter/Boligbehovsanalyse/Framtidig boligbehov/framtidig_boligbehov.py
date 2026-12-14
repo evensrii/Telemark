@@ -5,8 +5,6 @@ import pandas as pd
 from io import BytesIO
 
 from Helper_scripts.github_functions import handle_output_data, GITHUB_TOKEN
-from Helper_scripts.datawrapper_functions import add_map_label_columns
-
 # Capture the name of the current script
 script_name = os.path.basename(__file__)
 
@@ -374,17 +372,14 @@ for config in folders_config:
 
         # Round to the nearest 5 (projections; avoids false precision in the map)
         df_boligbehov["Boligbehov"] = ((df_boligbehov["Boligbehov"] / 5).round() * 5).astype(int)
-        df_boligbehov["Label"] = df_boligbehov["Kommune"]
-        df_boligbehov = df_boligbehov.reset_index(drop=True)
+        # Map label: name and value on two lines, with a (non-breaking) space as thousands separator, e.g. "Skien<br>3 035"
+        df_boligbehov["Label+Value"] = [
+            f"{kommune}<br>{value:,}".replace(",", " ")
+            for kommune, value in zip(df_boligbehov["Kommune"], df_boligbehov["Boligbehov"])
+        ]
 
-        # Map columns for Datawrapper: "Label+Value" and "Data_fra_aar" (the years the need arises in, e.g. "2027-2050")
-        df_boligbehov = add_map_label_columns(
-            df_boligbehov,
-            df_boligbehov,
-            value_column="Boligbehov",
-            value_name="Boligbehov",
-            year=f"{first_year + 1}-{last_year}",
-        )
+        # Only the three columns the Datawrapper map needs
+        df_boligbehov = df_boligbehov[["Kommune", "Boligbehov", "Label+Value"]].reset_index(drop=True)
 
         print(df_boligbehov.to_string())
 
