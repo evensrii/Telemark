@@ -1,6 +1,5 @@
 import os
 import pandas as pd
-from pyjstat import pyjstat  # only needed if you work with JSON-stat directly
 
 # Import the utility functions from the Helper_scripts folder
 from Helper_scripts.utility_functions import fetch_data
