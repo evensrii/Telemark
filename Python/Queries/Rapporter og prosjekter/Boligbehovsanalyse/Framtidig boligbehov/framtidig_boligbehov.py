@@ -131,6 +131,23 @@ for config in folders_config:
     output_file = config["output_file"]
 
     if output_file == "framskrevet_husholdninger_alder_siste.csv":
+        # Newer raw files split the age group into "age_interval_from" and "age_interval_to"
+        # (upper bound exclusive, empty for the open top group), e.g. 0,15 / 15,20 / ... / 80,(blank).
+        # Convert to the older single-column format: "INTERVAL_0_14", ..., "INTERVAL_80_INF".
+        if "age_interval" not in df.columns and {"age_interval_from", "age_interval_to"}.issubset(df.columns):
+            def combine_age_interval(row):
+                age_from = int(row["age_interval_from"])
+                if pd.isna(row["age_interval_to"]) or str(row["age_interval_to"]).strip() == "":
+                    return f"INTERVAL_{age_from}_INF"
+                age_to = int(row["age_interval_to"]) - 1
+                return f"INTERVAL_{age_from}_{age_to}"
+
+            df["age_interval"] = df.apply(combine_age_interval, axis=1)
+            df = df.drop(columns=["age_interval_from", "age_interval_to"])
+
+            # Keep the same column order as the old format
+            df = df[["municipality_code", "municipality_name", "year", "age_interval", "housing_demand"]]
+
         # Rename columns
         df = df.rename(columns={
             "municipality_code": "Kommunenummer",
