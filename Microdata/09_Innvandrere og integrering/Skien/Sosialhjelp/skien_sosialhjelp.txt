@@ -20,9 +20,12 @@ textblock
 2. Er det flere sosialhjelpsmottakere blant innvandrere enn i befolkningen ellers?
 3. Kan familieinnvandrede til personer med flyktningbakgrunn identifiseres, og hvordan er
    sosialhjelpsbruken deres?
+4. Er andelen mottakere blant flyktninger og i øvrig befolkning i Skien høyere eller lavere
+   enn i landet som helhet (avsnitt 9)?
 
 **Definisjoner** (år T = analyseåret, satt i avsnitt 0):
-- **Befolkningen:** bosatt i Skien 1.1.(T+1), dvs. ved utgangen av år T.
+- **Befolkningen:** bosatt i Skien 1.1.(T+1), dvs. ved utgangen av år T. I avsnitt 9: bosatt i
+  Norge 1.1.(T+1).
 - **Sosialhjelpsmottaker:** bosatt i Skien 1.1.(T+1) og fikk utbetalt økonomisk sosialhjelp
   (bidrag og/eller lån) i minst én måned i år T.
 - **Kort botid:** botid i Norge (ikke i Skien) på 10 år eller mindre per 1.1.(T+1), regnet fra
@@ -39,11 +42,20 @@ barn under 18 år i 4.4, og beskrivelsen av familieinnvandrede i 6.1-6.3, som gj
 aldre. Det står i teksten når en tabell gjelder alle aldre.
 
 **Kommunereformen:** Skien hadde kommunenummer 0806 (til 2019), 3807 (2020-2023, i Vestfold og
-Telemark fylke) og 4003 (fra 2024). Alle tre kodene regnes som Skien, og tidligere bostedskommuner
-omkodes til 2024-inndelingen.
+Telemark fylke) og 4003 (fra 2024). Alle tre kodene regnes som Skien.
 
-**Personvern:** microdata.no legger støy på alle tall, og celler med 1-4 vises som 0.
-Tolk 0 som «0-5». Kontinuerlige variabler (beløp, antall måneder) er winsorisert.
+**Personvern (anonymiseringstiltak versjon 2):**
+- **Støy:** alle opptellinger, også store tall, får tilfeldig støy på opptil ±5. Hver celle og
+  hver total støylegges for seg, så cellene summerer ikke alltid til totalen. Celler med 1-4
+  vises som 0: tolk 0 som «0-5».
+- **Winsorisering:** før gjennomsnitt, summer og regresjoner beregnes, settes den høyeste og den
+  laveste 1 % av verdiene lik 99- og 1-prosentilen, i hver undergruppe for seg. Det betyr noe for
+  beløp (skjev fordeling, så summer og gjennomsnitt av bidrag blir trolig noe for lave), men
+  nesten ingenting for antall måneder, som bare kan være 1-12.
+- **Nedsampling:** 1-3 tilfeldige personer fjernes før de fleste analyser (1-11 før blant annet
+  regress), så samme tall kan avvike litt mellom kommandoer.
+- **Støyen avhenger av skriptet:** endres skriptet, får tabellene nytt støymønster ved neste
+  kjøring.
 endblock
 
 
