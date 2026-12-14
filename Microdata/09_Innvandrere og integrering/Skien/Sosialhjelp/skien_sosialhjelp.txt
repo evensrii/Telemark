@@ -1,13 +1,15 @@
 // ============================================================================
 // Sosialhjelpsmottakere i Skien: kjennetegn, innvandring, flyktninger og
 // familieinnvandrede til personer med flyktningbakgrunn
-// (Avsnitt 5 om sekundærbosatte flyktninger er kommentert ut.)
+// (Et tidligere avsnitt 5 om sekundærbosatte flyktninger er fjernet. Nummereringen av de
+// andre avsnittene er beholdt.)
 //
 // Datalager: no.ssb.fdb versjon 60 (anonymiseringstiltak versjon 2)
 // Laget med hjelp fra en KI-agent (microdata-no-hjelper). Kontroller variabler, populasjon og resultater selv: du er ansvarlig for skriptet.
 //
 // Kjør skriptet steg for steg (avsnitt 0, 1, 2 ...). Avsnitt 1 og 2 må alltid kjøres
-// før de andre. Avsnitt 8 (tidsserie) er frittstående og kan kjøres alene etter avsnitt 0.
+// før de andre. Avsnitt 8 (tidsserie) og 9 (sammenligning med landet) er frittstående og kan
+// kjøres alene etter avsnitt 0.
 // ============================================================================
 
 textblock
@@ -73,10 +75,6 @@ let langtid_mnd = 6
 // familienummer kan havne i én stor felles gruppe i aggregate)
 let maks_famstr = 20
 
-// Første år med introdata (INTRO_FORST_BOSETTING_KOMMNR finnes fra 31.12.2022).
-// Brukes bare i avsnitt 5, som er kommentert ut.
-let intro_start = 2022
-
 // Tidsserie (avsnitt 8) med FD-Trygd (SOSHJLPZFDT_MNDUTBET, finnes til og med 2024)
 let startaar_serie = 2016
 let sluttaar_serie = 2024
@@ -91,8 +89,7 @@ let dato_fam = date_fmt($aar)
 let dato_utd = date_fmt($aar - 1, 8, 1)
 // Utbetalingskommune for sosialhjelp ved utgangen av året
 let dato_soskom = date_fmt($aar, 12, 31)
-// Første 1.1. i historikken for ektefelle/samboer (avsnitt 6) og bosted (avsnitt 5, kommentert ut).
-// MÅ beholdes: avsnitt 6 bruker den.
+// Første 1.1. i historikken for ektefelle og samboer (avsnitt 6).
 let forste_hist = $neste - $maks_botid
 
 
@@ -468,223 +465,6 @@ endblock
 logit mottaker i.innvgr i.aldgr kvinne if i_alder == 1, mfx(dydx)
 
 
-// ############################################################################
-// AVSNITT 5 (SEKUNDÆRBOSATTE FLYKTNINGER) ER KOMMENTERT UT.
-// Ingen senere avsnitt bruker variablene herfra. For å bruke avsnittet igjen: fjern
-// «// » først på hver linje fra og med 5-overskriften til og med siste tabell før avsnitt 6.
-// ############################################################################
-
-// // ============================================================================
-// // 5. SEKUNDÆRBOSATTE FLYKTNINGER
-// // ============================================================================
-// // Bostedskommune hentes hver 1.1. fra forste_hist til 1.1.(T+1). For hver 1.1.:
-// //   annen_h = 1 hvis personen var bosatt i en annen norsk kommune enn Skien
-// // Per person:
-// //   ant_annen   : antall 1.1.-tidspunkter i en annen kommune
-// //   siste_annen : siste 1.1. personen var bosatt i en annen kommune (0 = aldri)
-// //   fra_kommune : kommunen ved siste_annen (omkodet til 2024-inndelingen nedenfor)
-// //   innflytt_aar: året personen (sist) flyttet til Skien = året før første 1.1. i Skien
-// //                 etter siste_annen
-// // Bostedet måles bare hver 1.1. Korte opphold (f.eks. noen måneder i mottak) som ikke
-// // omfatter en 1.1., blir dermed ikke registrert.
-
-// generate ant_annen = 0
-// generate siste_annen = 0
-// generate fra_kommune = '0000'
-// for h in $forste_hist : $neste
-//     let d = date_fmt($h)
-//     let ks = komstr_ ++ $h
-//     let kn = komnum_ ++ $h
-//     let an = annen_ ++ $h
-//     import fdb/BEFOLKNING_KOMMNR_FORMELL $d as $ks
-//     clone-variables $ks -> $kn
-//     destring $kn
-//     generate $an = !sysmiss($kn) & $kn != $kommune_1 & $kn != $kommune_2 & $kn != $kommune_3
-//     replace ant_annen = ant_annen + $an
-//     replace siste_annen = siste_annen * (1 - $an) + $h * $an
-//     replace fra_kommune = $ks if $an == 1
-// end
-
-// generate forste_skien_etter = 0
-// for h in $forste_hist : $neste
-//     let ks = komstr_ ++ $h
-//     let kn = komnum_ ++ $h
-//     let an = annen_ ++ $h
-//     replace forste_skien_etter = forste_skien_etter + $h * (siste_annen > 0 & $h > siste_annen & forste_skien_etter == 0 & !sysmiss($kn) & $an == 0)
-//     drop $ks $kn $an
-// end
-// generate innflytt_aar = forste_skien_etter - 1 if siste_annen > 0
-
-// // ---- Definisjonene ----
-// // sekundaer     : HOVEDDEFINISJON (streng). Flyktning med botid maks_botid år eller mindre,
-// //                 som var registrert bosatt i en annen norsk kommune enn Skien ved minst to
-// //                 årsskifter (1.1.). Personen har altså bodd minst ett år i en annen kommune
-// //                 før flyttingen til Skien.
-// // sekundaer_vid : vid variant, brukes bare til kontroll. Som over, men det holder med ett
-// //                 årsskifte i en annen kommune. Kontrollen mot introdata (5.2) viste at omtrent
-// //                 halvparten av dem med bare ett årsskifte i en annen kommune egentlig ble
-// //                 bosatt i Skien (de var trolig bare kort registrert et annet sted, f.eks. i
-// //                 mottak). Derfor er den strenge definisjonen valgt.
-// // flgr          : sammenligningsgrupper
-// generate sekundaer = flyktning == 1 & kort_botid == 1 & ant_annen >= 2
-// generate sekundaer_vid = flyktning == 1 & kort_botid == 1 & ant_annen >= 1
-// assign-labels sekundaer jalbl
-// assign-labels sekundaer_vid jalbl
-// generate flgr = (innv == 3) + 2 * (innv == 2) + (innv == 1) * (3 + flyktning * (1 + kort_botid * (1 + sekundaer)))
-// define-labels flgrlbl 1 'Øvrig befolkning' 2 'Norskfødte med innvandrerforeldre' 3 'Andre innvandrere (ikke flukt)' 4 'Flyktninger, botid over maks_botid' 5 'Flyktninger, botid maks_botid eller mindre, ikke sekundærbosatt' 6 'Sekundærbosatte flyktninger'
-// assign-labels flgr flgrlbl
-
-// // Botid ved innflytting til Skien (tilnærmet, i hele år)
-// generate botid_innflytting = int(botid - ($neste - (innflytt_aar + 1))) if sekundaer == 1
-
-// // ---- Kommunen de flyttet fra, omkodet til 2024-inndelingen ----
-// // Generert med verktoy/kommuneomkoding.py --fra 2010 --til 2024 --navn fra_kommune --norske-navn
-// // (SSB Klass 131). Dekker analyseår fra 2020. Delte kommuner (0720 Stokke, 1613/5012 Snillfjord,
-// // 1850 Tysfjord) står uendret, men får riktig fylke nedenfor.
-// recode fra_kommune ('1141' '1142' = '1103' 'Stavanger') ('1102' '1129' = '1108' 'Sandnes') ('1502' '1543' '1545' = '1506' 'Molde') ('1504' '1507' '1523' '1529' '1546' = '1508' 'Ålesund') ('1444' '1519' = '1577' 'Volda') ('1524' '1526' = '1578' 'Fjord') ('1548' '1551' = '1579' 'Hustadvika') ('1534' = '1580' 'Haram') ('1805' '1854' = '1806' 'Narvik') ('1849' = '1875' 'Hamarøy') ('0101' '3001' = '3101' 'Halden') ('0104' '0136' '3002' = '3103' 'Moss') ('0105' '3003' = '3105' 'Sarpsborg') ('0106' '3004' = '3107' 'Fredrikstad') ('0111' '3011' = '3110' 'Hvaler') ('0135' '3017' = '3112' 'Råde')
-// recode fra_kommune ('0137' '3018' = '3114' 'Våler (Østfold)') ('0127' '3015' = '3116' 'Skiptvet') ('0122' '0123' '0124' '0125' '0138' '3014' = '3118' 'Indre Østfold') ('0128' '3016' = '3120' 'Rakkestad') ('0119' '3013' = '3122' 'Marker') ('0118' '3012' = '3124' 'Aremark') ('0219' '3024' = '3201' 'Bærum') ('0220' '0627' '0628' '3025' = '3203' 'Asker') ('0226' '0227' '0231' '3030' = '3205' 'Lillestrøm') ('0213' '0217' '3020' = '3207' 'Nordre Follo') ('0235' '3033' = '3209' 'Ullensaker') ('0216' '3023' = '3212' 'Nesodden') ('0215' '3022' = '3214' 'Frogn') ('0211' '3019' = '3216' 'Vestby')
-// recode fra_kommune ('0214' '3021' = '3218' 'Ås') ('0229' '3028' = '3220' 'Enebakk') ('0230' '3029' = '3222' 'Lørenskog') ('0228' '3027' = '3224' 'Rælingen') ('0121' '0221' '3026' = '3226' 'Aurskog-Høland') ('0236' '3034' = '3228' 'Nes') ('0234' '3032' = '3230' 'Gjerdrum') ('0233' '3031' = '3232' 'Nittedal') ('0533' '3054' = '3234' 'Lunner') ('0532' '3053' = '3236' 'Jevnaker') ('0238' '3036' = '3238' 'Nannestad') ('0237' '3035' = '3240' 'Eidsvoll') ('0239' '3037' = '3242' 'Hurdal') ('0602' '0625' '0711' '3005' = '3301' 'Drammen') ('0604' '3006' = '3303' 'Kongsberg') ('0605' '3007' = '3305' 'Ringerike')
-// recode fra_kommune ('0612' '3038' = '3310' 'Hole') ('0626' '3049' = '3312' 'Lier') ('0624' '3048' = '3314' 'Øvre Eiker') ('0623' '3047' = '3316' 'Modum') ('0622' '3046' = '3318' 'Krødsherad') ('0615' '3039' = '3320' 'Flå') ('0616' '3040' = '3322' 'Nesbyen') ('0617' '3041' = '3324' 'Gol') ('0618' '3042' = '3326' 'Hemsedal') ('0619' '3043' = '3328' 'Ål') ('0620' '3044' = '3330' 'Hol') ('0621' '3045' = '3332' 'Sigdal') ('0631' '3050' = '3334' 'Flesberg') ('0632' '3051' = '3336' 'Rollag') ('0633' '3052' = '3338' 'Nore og Uvdal') ('0402' = '3401' 'Kongsvinger') ('0403' = '3403' 'Hamar')
-// recode fra_kommune ('0501' = '3405' 'Lillehammer') ('0502' = '3407' 'Gjøvik') ('0412' = '3411' 'Ringsaker') ('0415' = '3412' 'Løten') ('0417' = '3413' 'Stange') ('0418' = '3414' 'Nord-Odal') ('0419' = '3415' 'Sør-Odal') ('0420' = '3416' 'Eidskog') ('0423' = '3417' 'Grue') ('0425' = '3418' 'Åsnes') ('0426' = '3419' 'Våler (Innlandet)') ('0427' = '3420' 'Elverum') ('0428' = '3421' 'Trysil') ('0429' = '3422' 'Åmot') ('0430' = '3423' 'Stor-Elvdal') ('0432' = '3424' 'Rendalen') ('0434' = '3425' 'Engerdal') ('0436' = '3426' 'Tolga') ('0437' = '3427' 'Tynset') ('0438' = '3428' 'Alvdal') ('0439' = '3429' 'Folldal')
-// recode fra_kommune ('0441' = '3430' 'Os') ('0511' = '3431' 'Dovre') ('0512' = '3432' 'Lesja') ('0513' = '3433' 'Skjåk') ('0514' = '3434' 'Lom') ('0515' = '3435' 'Vågå') ('0516' = '3436' 'Nord-Fron') ('0517' = '3437' 'Sel') ('0519' = '3438' 'Sør-Fron') ('0520' = '3439' 'Ringebu') ('0521' = '3440' 'Øyer') ('0522' = '3441' 'Gausdal') ('0528' = '3442' 'Østre Toten') ('0529' = '3443' 'Vestre Toten') ('0534' = '3446' 'Gran') ('0536' = '3447' 'Søndre Land') ('0538' = '3448' 'Nordre Land') ('0540' = '3449' 'Sør-Aurdal') ('0541' = '3450' 'Etnedal') ('0542' = '3451' 'Nord-Aurdal') ('0543' = '3452' 'Vestre Slidre')
-// recode fra_kommune ('0544' = '3453' 'Øystre Slidre') ('0545' = '3454' 'Vang') ('0701' '3801' = '3901' 'Horten') ('0702' '0713' '0714' '0715' '3802' = '3903' 'Holmestrand') ('0704' '0716' '3803' = '3905' 'Tønsberg') ('0706' '0710' '0719' '3804' = '3907' 'Sandefjord') ('0709' '0712' '0728' '3805' = '3909' 'Larvik') ('0722' '0723' '0729' '3811' = '3911' 'Færder') ('0805' '3806' = '4001' 'Porsgrunn') ('0806' '3807' = '4003' 'Skien') ('0807' '3808' = '4005' 'Notodden') ('0811' '3812' = '4010' 'Siljan') ('0814' '3813' = '4012' 'Bamble') ('0815' '3814' = '4014' 'Kragerø') ('0817' '3815' = '4016' 'Drangedal')
-// recode fra_kommune ('0819' '3816' = '4018' 'Nome') ('0821' '0822' '3817' = '4020' 'Midt-Telemark') ('0828' '3820' = '4022' 'Seljord') ('0827' '3819' = '4024' 'Hjartdal') ('0826' '3818' = '4026' 'Tinn') ('0829' '3821' = '4028' 'Kviteseid') ('0830' '3822' = '4030' 'Nissedal') ('0831' '3823' = '4032' 'Fyresdal') ('0833' '3824' = '4034' 'Tokke') ('0834' '3825' = '4036' 'Vinje') ('0901' = '4201' 'Risør') ('0904' = '4202' 'Grimstad') ('0906' = '4203' 'Arendal') ('1001' '1017' '1018' = '4204' 'Kristiansand') ('1002' '1021' '1029' = '4205' 'Lindesnes') ('1003' = '4206' 'Farsund') ('1004' = '4207' 'Flekkefjord')
-// recode fra_kommune ('0911' = '4211' 'Gjerstad') ('0912' = '4212' 'Vegårshei') ('0914' = '4213' 'Tvedestrand') ('0919' = '4214' 'Froland') ('0926' = '4215' 'Lillesand') ('0928' = '4216' 'Birkenes') ('0929' = '4217' 'Åmli') ('0935' = '4218' 'Iveland') ('0937' = '4219' 'Evje og Hornnes') ('0938' = '4220' 'Bygland') ('0940' = '4221' 'Valle') ('0941' = '4222' 'Bykle') ('1014' = '4223' 'Vennesla') ('1026' = '4224' 'Åseral') ('1027' '1032' = '4225' 'Lyngdal') ('1034' = '4226' 'Hægebostad') ('1037' = '4227' 'Kvinesdal') ('1046' = '4228' 'Sirdal') ('1201' = '4601' 'Bergen') ('1401' '1439' = '4602' 'Kinn')
-// recode fra_kommune ('1211' = '4611' 'Etne') ('1216' = '4612' 'Sveio') ('1219' = '4613' 'Bømlo') ('1221' = '4614' 'Stord') ('1222' = '4615' 'Fitjar') ('1223' = '4616' 'Tysnes') ('1224' = '4617' 'Kvinnherad') ('1227' '1228' '1231' = '4618' 'Ullensvang') ('1232' = '4619' 'Eidfjord') ('1233' = '4620' 'Ulvik') ('1234' '1235' = '4621' 'Voss') ('1238' = '4622' 'Kvam') ('1242' = '4623' 'Samnanger') ('1241' '1243' = '4624' 'Bjørnafjorden') ('1244' = '4625' 'Austevoll') ('1245' '1246' '1259' = '4626' 'Øygarden') ('1247' = '4627' 'Askøy') ('1251' = '4628' 'Vaksdal') ('1252' = '4629' 'Modalen') ('1253' = '4630' 'Osterøy')
-// recode fra_kommune ('1256' '1260' '1263' = '4631' 'Alver') ('1264' = '4632' 'Austrheim') ('1265' = '4633' 'Fedje') ('1266' = '4634' 'Masfjorden') ('1411' = '4635' 'Gulen') ('1412' = '4636' 'Solund') ('1413' = '4637' 'Hyllestad') ('1416' = '4638' 'Høyanger') ('1417' = '4639' 'Vik') ('1418' '1419' '1420' = '4640' 'Sogndal') ('1421' = '4641' 'Aurland') ('1422' = '4642' 'Lærdal') ('1424' = '4643' 'Årdal') ('1426' = '4644' 'Luster') ('1428' = '4645' 'Askvoll') ('1429' = '4646' 'Fjaler') ('1430' '1431' '1432' '1433' = '4647' 'Sunnfjord') ('1438' = '4648' 'Bremanger') ('1441' '1443' = '4649' 'Stad')
-// recode fra_kommune ('1445' = '4650' 'Gloppen') ('1449' = '4651' 'Stryn') ('1601' '1662' '5030' = '5001' 'Trondheim') ('1702' '1724' '5004' '5039' = '5006' 'Steinkjer') ('1703' '1725' '1748' '5005' '5040' '5048' = '5007' 'Namsos') ('1620' = '5014' 'Frøya') ('1633' = '5020' 'Osen') ('1634' = '5021' 'Oppdal') ('1635' = '5022' 'Rennebu') ('1640' = '5025' 'Røros') ('1644' = '5026' 'Holtålen') ('1648' = '5027' 'Midtre Gauldal') ('1653' = '5028' 'Melhus') ('1657' = '5029' 'Skaun') ('1663' = '5031' 'Malvik') ('1664' = '5032' 'Selbu') ('1665' = '5033' 'Tydal') ('1711' = '5034' 'Meråker') ('1714' = '5035' 'Stjørdal')
-// recode fra_kommune ('1717' = '5036' 'Frosta') ('1719' = '5037' 'Levanger') ('1721' = '5038' 'Verdal') ('1736' = '5041' 'Snåsa') ('1738' = '5042' 'Lierne') ('1739' = '5043' 'Røyrvik') ('1740' = '5044' 'Namsskogan') ('1742' = '5045' 'Grong') ('1743' = '5046' 'Høylandet') ('1744' = '5047' 'Overhalla') ('1749' = '5049' 'Flatanger') ('1755' = '5052' 'Leka') ('1723' '1729' '1756' = '5053' 'Inderøy') ('1624' '1718' = '5054' 'Indre Fosen') ('1571' '1612' '5011' = '5055' 'Heim') ('1617' '5013' = '5056' 'Hitra') ('1621' '1627' '5015' '5017' = '5057' 'Ørland') ('1630' '1632' '5018' '5019' = '5058' 'Åfjord')
-// recode fra_kommune ('1622' '1636' '1638' '5016' '5023' '5024' = '5059' 'Orkland') ('1750' '1751' '5050' '5051' = '5060' 'Nærøysund') ('1567' = '5061' 'Rindal') ('1902' '5401' = '5501' 'Tromsø') ('1901' '1903' '1915' '5402' = '5503' 'Harstad') ('1911' '5411' = '5510' 'Kvæfjord') ('1852' '1913' '5412' = '5512' 'Tjeldsund') ('1917' '5413' = '5514' 'Ibestad') ('1919' '5414' = '5516' 'Gratangen') ('1920' '5415' = '5518' 'Lavangen') ('1922' '5416' = '5520' 'Bardu') ('1923' '5417' = '5522' 'Salangen') ('1924' '5418' = '5524' 'Målselv') ('1925' '5419' = '5526' 'Sørreisa') ('1926' '5420' = '5528' 'Dyrøy')
-// recode fra_kommune ('1927' '1928' '1929' '1931' '5421' = '5530' 'Senja') ('1933' '5422' = '5532' 'Balsfjord') ('1936' '5423' = '5534' 'Karlsøy') ('1938' '5424' = '5536' 'Lyngen') ('1939' '5425' = '5538' 'Storfjord') ('1940' '5426' = '5540' 'Kåfjord') ('1941' '5427' = '5542' 'Skjervøy') ('1942' '5428' = '5544' 'Nordreisa') ('1943' '5429' = '5546' 'Kvænangen') ('2012' '5403' = '5601' 'Alta') ('2004' '2017' '5406' = '5603' 'Hammerfest') ('2030' '5444' = '5605' 'Sør-Varanger') ('2003' '5405' = '5607' 'Vadsø') ('2021' '5437' = '5610' 'Karasjok') ('2011' '5430' = '5612' 'Kautokeino') ('2014' '5432' = '5614' 'Loppa')
-// recode fra_kommune ('2015' '5433' = '5616' 'Hasvik') ('2018' '5434' = '5618' 'Måsøy') ('2019' '5435' = '5620' 'Nordkapp') ('2020' '5436' = '5622' 'Porsanger') ('2022' '5438' = '5624' 'Lebesby') ('2023' '5439' = '5626' 'Gamvik') ('2025' '5441' = '5628' 'Tana') ('2024' '5440' = '5630' 'Berlevåg') ('2028' '5443' = '5632' 'Båtsfjord') ('2002' '5404' = '5634' 'Vardø') ('2027' '5442' = '5636' 'Nesseby')
-
-// // Fylke = to første sifre i omkodet kommunenummer. Delte kommuner: Stokke (07) -> Vestfold,
-// // Snillfjord (16) -> Trøndelag. '00' = ingen annen kommune.
-// generate fra_fylke = substr(fra_kommune, 1, 2)
-// recode fra_fylke ('07' = '39') ('16' = '50')
-// define-labels fylkelbl '00' 'Ingen annen kommune' '03' 'Oslo' '11' 'Rogaland' '15' 'Møre og Romsdal' '18' 'Nordland' '21' 'Svalbard' '31' 'Østfold' '32' 'Akershus' '33' 'Buskerud' '34' 'Innlandet' '39' 'Vestfold' '40' 'Telemark' '42' 'Agder' '46' 'Vestland' '50' 'Trøndelag' '55' 'Troms' '56' 'Finnmark'
-// assign-labels fra_fylke fylkelbl
-
-// // ---- Kontroll mot introdata: første bosettingskommune ----
-// // https://microdata.no/discovery/variable/no.ssb.fdb/60/INTRO_FORST_BOSETTING_KOMMNR
-// // Finnes per 31.12. fra intro_start, og bare for dem som deltok i eller avsluttet
-// // introduksjonsprogrammet det året. Første år personen finnes, brukes.
-// // forst_bos_kat: 0 = ikke i introdata, 1 = Skien, 2 = annen kommune, 3 = ukjent kommune
-// // (koder -1, -2, 0000 og «ukjent kommune i fylket» xx00).
-// generate forst_bos_kat = 0
-// for ia in $intro_start : $aar
-//     let d = date_fmt($ia, 12, 31)
-//     let fb = forstbos_ ++ $ia
-//     let hf = har_forstbos_ ++ $ia
-//     let fk = forstbos_kat_ ++ $ia
-//     import fdb/INTRO_FORST_BOSETTING_KOMMNR $d as $fb
-//     destring $fb
-//     generate $hf = !sysmiss($fb)
-//     generate $fk = $hf * (1 + ($fb != $kommune_1 & $fb != $kommune_2 & $fb != $kommune_3) + ($fb <= 0 | $fb - int($fb / 100) * 100 == 0))
-//     replace forst_bos_kat = forst_bos_kat + $fk * (forst_bos_kat == 0)
-//     drop $fb $hf $fk
-// end
-// define-labels forstboslbl 0 'Ikke i introdata' 1 'Skien' 2 'Annen kommune' 3 'Ukjent kommune'
-// assign-labels forst_bos_kat forstboslbl
-
-// textblock
-// ## 5.1 Hvor mange sekundærbosatte flyktninger 20-66 år bor i Skien?
-// **Definisjon:** En sekundærbosatt flyktning har innvandringsgrunn Flukt, maks_botid års botid i
-// Norge eller mindre, og var registrert bosatt i en annen norsk kommune enn Skien ved **minst to
-// årsskifter**. Personen har altså bodd minst ett år i en annen kommune før flyttingen til Skien.
-
-// **Tallet er usikkert.** Bostedet måles bare hver 1.1., så flyttinger mellom to årsskifter blir
-// ikke registrert, og noen ekte sekundærbosatte som flyttet etter kort tid, faller ut. Kravet om to
-// årsskifter er likevel valgt fordi kontrollen mot introdata (5.2) viste at mange av dem med bare
-// ett årsskifte i en annen kommune egentlig ble bosatt direkte i Skien. Tallet er derfor heller for
-// lavt enn for høyt.
-
-// Tre tabeller følger (flyktninger 20-66 år med botid maks_botid år eller mindre):
-// - **Tabell 1:** antall årsskifter i en annen kommune (0 = bare bodd i Skien).
-// - **Tabell 2:** sekundærbosatte etter hoveddefinisjonen (minst to årsskifter).
-// - **Tabell 3:** den vide varianten (minst ett årsskifte), til sammenligning.
-
-// Alle tabeller i avsnitt 5 gjelder 20-66 år.
-// endblock
-// tabulate ant_annen if flyktning == 1 & kort_botid == 1 & i_alder == 1
-// tabulate sekundaer if flyktning == 1 & kort_botid == 1 & i_alder == 1, cellpct freq
-// tabulate sekundaer_vid if flyktning == 1 & kort_botid == 1 & i_alder == 1, cellpct freq
-
-// textblock
-// ## 5.2 Var Skien egentlig første bosettingskommune? (kontroll mot introdata)
-// Har en person **Skien** som første bosettingskommune i introdataene, kom personen trolig fra mottak
-// eller en kort registrering i en annen kommune og ble bosatt i Skien etter avtale med IMDi. Da er
-// personen egentlig primærbosatt. Personer som ikke finnes i introdataene (særlig de som kom før
-// intro_start), har ukjent første bosettingskommune.
-
-// To tabeller følger:
-// - **Tabell 1:** første bosettingskommune for de sekundærbosatte (hoveddefinisjonen). Få eller
-//   ingen bør ha Skien.
-// - **Tabell 2 (kolonneprosent):** alle med minst ett årsskifte i en annen kommune, etter om de
-//   oppfyller hoveddefinisjonen (kolonnen «Ja») eller bare har ett årsskifte («Nei»). Dette er
-//   begrunnelsen for kravet om to årsskifter: de med Skien som første bosettingskommune bør
-//   ligge i kolonnen «Nei».
-// endblock
-// tabulate forst_bos_kat if sekundaer == 1 & i_alder == 1, cellpct freq
-// tabulate forst_bos_kat sekundaer if sekundaer_vid == 1 & i_alder == 1, colpct
-
-// textblock
-// ## 5.3 Når flyttet de sekundærbosatte til Skien, og hvor lang botid har de?
-// - **innflytt_aar:** året de (sist) flyttet til Skien
-// - **botidgr / botid:** botid i Norge per 1.1.(T+1)
-// - **botid_innflytting:** omtrentlig botid i Norge (hele år) da de flyttet til Skien
-// endblock
-// tabulate innflytt_aar if sekundaer == 1 & i_alder == 1
-// tabulate botidgr if sekundaer == 1 & i_alder == 1, cellpct freq
-// summarize botid if sekundaer == 1 & i_alder == 1
-// tabulate botid_innflytting if sekundaer == 1 & i_alder == 1
-// tabulate innflytt_aar botidgr if sekundaer == 1 & i_alder == 1
-
-// textblock
-// ## 5.4 Hvor flyttet de fra?
-// Fylke og kommune ved siste 1.1. i en annen kommune (2024-inndelingen). Størst nederst.
-// endblock
-// tabulate fra_fylke if sekundaer == 1 & i_alder == 1, rowsort()
-// tabulate fra_kommune if sekundaer == 1 & i_alder == 1, rowsort() bottom(15)
-
-// textblock
-// ## 5.5 Hva kjennetegner de sekundærbosatte?
-// endblock
-// tabulate kjonn if sekundaer == 1 & i_alder == 1, cellpct freq
-// tabulate aldgr if sekundaer == 1 & i_alder == 1, cellpct freq
-// tabulate fodeland_reg if sekundaer == 1 & i_alder == 1, cellpct freq
-// tabulate fodeland if sekundaer == 1 & i_alder == 1, rowsort() bottom(10)
-// tabulate utdniv if sekundaer == 1 & i_alder == 1, cellpct freq
-
-// textblock
-// ## 5.6 Mottar de sekundærbosatte oftere sosialhjelp?
-// Andel mottakere (kolonnen «Ja») i hver gruppe, 20-66 år. Etter tabellen følger andelen for
-// **hele befolkningen** 20-66 år (alle bosatte i Skien).
-// endblock
-// tabulate flgr mottaker if i_alder == 1, rowpct
-// tabulate mottaker if i_alder == 1, cellpct freq
-// tabulate flgr langtid if i_alder == 1, rowpct
-
-// textblock
-// **Robusthet (20-66 år):** Påvirker definisjonen resultatet? Begge tabellene gjelder alle med
-// minst ett årsskifte i en annen kommune (den vide varianten).
-// - **Tabell 1:** andel mottakere for dem som oppfyller hoveddefinisjonen («Ja») og dem som bare
-//   har ett årsskifte i en annen kommune («Nei»).
-// - **Tabell 2:** andel mottakere etter første bosettingskommune i introdataene.
-// Er andelene omtrent like, er konklusjonen om sekundærbosatte lite følsom for definisjonen.
-// endblock
-// tabulate sekundaer mottaker if sekundaer_vid == 1 & i_alder == 1, rowpct
-// tabulate forst_bos_kat mottaker if sekundaer_vid == 1 & i_alder == 1, rowpct
-
-// textblock
-// **Etter botid og alder.** Sekundærbosatte er ofte unge og har kort botid, og begge deler henger
-// sammen med sosialhjelp. Sammenlign derfor innenfor samme botid (alle flyktninger 20-66 år) og
-// samme alder.
-// endblock
-// tabulate botidgr mottaker if flyktning == 1 & kort_botid == 1 & i_alder == 1 & sekundaer == 1, rowpct
-// tabulate botidgr mottaker if flyktning == 1 & kort_botid == 1 & i_alder == 1 & sekundaer == 0, rowpct
-// tabulate aldgr mottaker if sekundaer == 1 & i_alder == 1, rowpct
-
 
 // ============================================================================
 // 6. FAMILIEINNVANDREDE TIL PERSONER MED FLYKTNINGBAKGRUNN
@@ -1055,6 +835,105 @@ for y in $startaar_serie : $sluttaar_serie
     tabulate s_innv $sh if $b == 1 & $al == 1, rowpct
     drop $m
 end
+
+
+// ============================================================================
+// 9. SAMMENLIGNING MED LANDET (20-66 år)
+// ============================================================================
+// Eget datasett, kan kjøres alene etter avsnitt 0. Alle bosatte i Norge 1.1.(T+1), 20-66 år,
+// med de samme definisjonene som i avsnitt 1 og 2 (alder, innvandrerbakgrunn, botid,
+// sosialhjelp fra SOSHJELP_BIDRAG og SOSHJELP_LAAN). Variablene har prefikset n_.
+//   https://microdata.no/discovery/variable/no.ssb.fdb/60/BEFOLKNING_KOMMNR_FORMELL
+//   https://microdata.no/discovery/variable/no.ssb.fdb/60/BEFOLKNING_FOEDSELS_AAR_MND
+//   https://microdata.no/discovery/variable/no.ssb.fdb/60/BEFOLKNING_KJOENN
+//   https://microdata.no/discovery/variable/no.ssb.fdb/60/BEFOLKNING_INVKAT
+//   https://microdata.no/discovery/variable/no.ssb.fdb/60/BEFOLKNING_INNGRUNN1
+//   https://microdata.no/discovery/variable/no.ssb.fdb/60/BEFOLKNING_FORSTDATO
+//   https://microdata.no/discovery/variable/no.ssb.fdb/60/SOSHJELP_BIDRAG
+//   https://microdata.no/discovery/variable/no.ssb.fdb/60/SOSHJELP_LAAN
+//
+// Familieinnvandrede til flyktninger kan ikke skilles ut uten koblingen i avsnitt 6, og ligger
+// her i «Andre innvandrere». Flyktninggruppene er definert som i avsnitt 7 (gruppe 5 og 6).
+//   n_gr: 1 Øvrig befolkning, 2 Norskfødte med innvandrerforeldre, 3 Andre innvandrere,
+//         4 Flyktninger med botid maks_botid år eller mindre, 5 Flyktninger med lengre botid
+
+create-dataset pop_norge
+import fdb/BEFOLKNING_KOMMNR_FORMELL $dato_bef as n_bosted
+destring n_bosted
+keep if !sysmiss(n_bosted)
+// Svalbard (21xx) er ikke med i SSBs folkemengde
+drop if n_bosted >= 2100 & n_bosted < 2200
+generate n_skien = n_bosted == $kommune_1 | n_bosted == $kommune_2 | n_bosted == $kommune_3
+
+import fdb/BEFOLKNING_FOEDSELS_AAR_MND as n_faarmnd
+generate n_alder = $aar - int(n_faarmnd / 100)
+keep if n_alder >= $alder_min & n_alder <= $alder_maks
+
+import fdb/BEFOLKNING_KJOENN as n_kjonn
+import fdb/BEFOLKNING_INVKAT as n_invkat
+import fdb/BEFOLKNING_INNGRUNN1 as n_inngrunn
+import fdb/BEFOLKNING_FORSTDATO as n_forstdato
+
+generate n_kvinne = n_kjonn == '2'
+// Samme aldersgrupper som i avsnitt 1 (her bare 2 = 20-24 år til 6 = 50-66 år; 20-24 år er referanse)
+generate n_aldgr = (n_alder >= 18) + (n_alder >= 20) + (n_alder >= 25) + (n_alder >= 30) + (n_alder >= 40) + (n_alder >= 50) + (n_alder >= 67)
+
+generate n_forst_aar = int(n_forstdato / 10000)
+generate n_forst_mnd = int(n_forstdato / 100) - n_forst_aar * 100
+generate n_forst_dag = n_forstdato - int(n_forstdato / 100) * 100
+generate n_botid = $neste - n_forst_aar - (n_forst_mnd - 1) / 12 - (n_forst_dag - 1) / 365.25 if n_invkat == 'B'
+generate n_kort_botid = !sysmiss(n_botid) & n_botid <= $maks_botid
+generate n_flyktning = n_invkat == 'B' & n_inngrunn == 'FLU'
+
+// NB: etikettene for gruppe 4-5 sier «10 år». Endre dem for hånd hvis maks_botid endres.
+generate n_gr = (n_invkat != 'B' & n_invkat != 'C') + 2 * (n_invkat == 'C') + (n_invkat == 'B') * (3 + n_flyktning * (1 + (n_kort_botid == 0)))
+define-labels n_grlbl 1 'Øvrig befolkning' 2 'Norskfødte med innvandrerforeldre' 3 'Andre innvandrere (inkl. familieinnvandrede)' 4 'Flyktninger, botid 10 år eller mindre' 5 'Flyktninger, botid over 10 år'
+assign-labels n_gr n_grlbl
+
+// Sosialhjelp i år T: minst én måned med bidrag eller lån (som i avsnitt 2)
+generate n_ant_mnd = 0
+for m in 1 : 12
+    let d = date_fmt($aar, $m, 15)
+    let b = n_bidrag_ ++ $m
+    let l = n_laan_ ++ $m
+    import fdb/SOSHJELP_BIDRAG $d as $b
+    import fdb/SOSHJELP_LAAN $d as $l
+    replace $b = 0 if sysmiss($b)
+    replace $l = 0 if sysmiss($l)
+    replace n_ant_mnd = n_ant_mnd + ($b + $l > 0)
+    drop $b $l
+end
+generate n_mottaker = n_ant_mnd >= 1
+define-labels n_jalbl 0 'Nei' 1 'Ja'
+assign-labels n_mottaker n_jalbl
+
+textblock
+## 9.1 Andel sosialhjelpsmottakere i hele landet og i Skien (20-66 år)
+Bosatte i Norge 1.1.(T+1), 20-66 år, som fikk sosialhjelp i minst én måned i år T.
+«Hele landet» inkluderer Skien. Andelene står i kolonnen «Ja». Fire tabeller følger:
+- **Tabell 1:** andel mottakere i hele landet (kontroll mot KOSTRA-andelen for landet i
+  SSB-tabell 14019; avviker litt fordi SSB teller etter utbetalingskommune).
+- **Tabell 2:** andel mottakere etter gruppe, hele landet.
+- **Tabell 3:** andel mottakere etter gruppe, Skien (kontroll: gruppe 1, 2, 4 og 5 skal være
+  omtrent lik samletabellen i 7.1).
+- **Tabell 4:** antall personer i hver gruppe, hele landet.
+endblock
+tabulate n_mottaker, cellpct freq
+tabulate n_gr n_mottaker, rowpct
+tabulate n_gr n_mottaker if n_skien == 1, rowpct
+tabulate n_gr
+
+textblock
+## 9.2 Ganger så høy sannsynlighet, hele landet og Skien (poissonregresjon, 20-66 år)
+Som modell 2 i 7.3: hvor mange ganger høyere sannsynligheten for å motta sosialhjelp er enn
+for øvrig befolkning med samme alder og kjønn (kolonnen «IRR»). Referanser: øvrig befolkning,
+20-24 år og menn.
+- **Modell 1:** hele landet.
+- **Modell 2:** Skien, med de samme fem gruppene, slik at tallet for flyktninger kan sammenlignes
+  direkte med modell 1. Det skal ligge nær tallet i 7.3.
+endblock
+poisson n_mottaker i.n_gr i.n_aldgr n_kvinne, irr robust
+poisson n_mottaker i.n_gr i.n_aldgr n_kvinne if n_skien == 1, irr robust
 
 use pop_skien
 
