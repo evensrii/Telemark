@@ -15,8 +15,7 @@ This is the data and content repository behind "Kunnskap om Telemark", a statist
 - `Datawrapper/Formateringsregler/` — house formatting rules for Datawrapper charts and maps. **For creating, changing, reading or publishing Datawrapper visuals, use the `datawrapper` skill** (`.claude/skills/datawrapper/`).
 - `Kart/`, `Egne applikasjoner/`, `Nettsider/` — static/web front-ends (Leaflet/ArcGIS maps, embeddable apps, iframe pages) that visualize the data in `Data/`.
 - `Annet/` — environments, credentials, misc scripts, archived rules (`Annet/Gamle regler`), logs, backups. Not part of the pipeline itself.
-- `.github/workflows/deploy.yml` — on push to `main`, injects the `MAPBOX_ACCESS_TOKEN` secret into `Kart/sirkulare_telemark/config.js` and commits it back. The only CI in this repo.
-
+- No CI: there are no GitHub Actions workflows. Don't add one that triggers on every push to `main` — the query scripts commit data to `main` via the API many times per run, so such a workflow would run (and email on failure) constantly, and one that commits back to `main` puts collaborators behind after every push.
 ## Environment setup
 
 Conda environment named `analyse` (defined in `Python/environment.yaml`):

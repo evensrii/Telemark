@@ -22,7 +22,7 @@ Commits and pushes pending changes in this repo, with checks specific to how thi
    Never blanket `git add -A`/`git add .`. Stage specific files, then re-check with `git status`/`git diff --cached`. Pay special attention to:
    - `Python/token.env` (contains `GITHUB_TOKEN`) — must never be committed.
    - Anything under `Annet/` (environments, credentials, backups).
-   - `Kart/sirkulare_telemark/config.js` — this file is normally rewritten by CI (`.github/workflows/deploy.yml`) to inject `MAPBOX_ACCESS_TOKEN`; don't hand-commit a version containing a real token.
+   - Mapbox tokens (`pk.…` or `sk.…`) — the repo no longer uses Mapbox, so a token showing up in a diff is a mistake.
    - Any new file whose name suggests credentials (`.env`, `*token*`, `*secret*`, `*credentials*`) — open and check contents even if the name looks innocuous.
    If anything suspicious turns up, stop and surface it to the user rather than continuing.
 
@@ -32,13 +32,13 @@ Commits and pushes pending changes in this repo, with checks specific to how thi
    - Append the attribution line already configured for this session (`Co-Authored-By: Claude ...`) if commits are being made by Claude Code.
 
 5. **Show the user what will be pushed, then confirm before pushing.**
-   Pushing affects shared state (origin/main) and — per `.github/workflows/deploy.yml` — a push to `main` triggers CI that injects the Mapbox secret and commits it back. Before running `git push`:
+   Pushing affects shared state (origin/main): collaborators pull from it, and the query scripts push data to it via the API. Before running `git push`:
    - Show the commit(s) about to be pushed (`git log origin/main..HEAD` or equivalent) and a short diffstat.
    - Ask for explicit confirmation unless the user has already asked to push in this same turn.
    - Never force-push. If push is rejected (remote has diverged), pull/rebase and re-check rather than forcing.
 
 6. **After pushing, report what happened.**
-   State the commit(s) pushed and note if the CI workflow will run (i.e., if `main` was pushed to). Don't fetch/poll CI status unless asked.
+   State the commit(s) pushed. The repo has no CI, so nothing runs on GitHub after a push.
 
 ## What this skill does NOT do
 
