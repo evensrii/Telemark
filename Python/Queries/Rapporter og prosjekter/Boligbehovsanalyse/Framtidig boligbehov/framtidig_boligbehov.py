@@ -5,6 +5,7 @@ import pandas as pd
 from io import BytesIO
 
 from Helper_scripts.github_functions import handle_output_data, GITHUB_TOKEN
+from Helper_scripts.datawrapper_functions import add_map_label_columns
 
 # Capture the name of the current script
 script_name = os.path.basename(__file__)
@@ -348,6 +349,65 @@ for config in folders_config:
             print("Index file: New data detected and pushed to GitHub.")
         else:
             print("Index file: No new data detected.")
+
+
+    ##################### Kart-fil: samlet boligbehov per kommune frem til 2050 #####################
+
+    if output_file == "framtidige_boligbehov_siste.csv":
+        print(f"\n--- Generating map file for total housing need until 2050 ---")
+
+        # Net housing need = change in demand from the earliest year in the data to 2050
+        # (equals the sum of the yearly changes; supply is constant over the period in the source data)
+        df_map = df[df["Kommune"] != "Telemark"].copy()
+        df_map["Årstall"] = pd.to_datetime(df_map["År"]).dt.year
+        df_map = df_map[df_map["Årstall"] <= 2050]
+
+        first_year = df_map["Årstall"].min()
+        last_year = df_map["Årstall"].max()
+        print(f"Period: change from {first_year} to {last_year}")
+
+        df_first = df_map[df_map["Årstall"] == first_year].set_index(["Kommunenummer", "Kommune"])["Etterspørsel"]
+        df_last = df_map[df_map["Årstall"] == last_year].set_index(["Kommunenummer", "Kommune"])["Etterspørsel"]
+
+        df_boligbehov = (df_last - df_first).rename("Boligbehov").reset_index()
+        df_boligbehov = df_boligbehov[["Kommune", "Kommunenummer", "Boligbehov"]].sort_values("Kommunenummer")
+        df_boligbehov["Label"] = df_boligbehov["Kommune"]
+        df_boligbehov = df_boligbehov.reset_index(drop=True)
+
+        # Map columns for Datawrapper: "Label+Value" and "Data_fra_aar" (the years the need arises in, e.g. "2027-2050")
+        df_boligbehov = add_map_label_columns(
+            df_boligbehov,
+            df_boligbehov,
+            value_column="Boligbehov",
+            value_name="Boligbehov",
+            year=f"{first_year + 1}-{last_year}",
+        )
+
+        print(df_boligbehov.to_string())
+
+        # Upload map file to GitHub
+        kart_file_name = "boligbehov_kommune_2050.csv"
+        kart_task_name = "Boligbehov - Samlet boligbehov kommune 2050"
+
+        is_new_data_kart = handle_output_data(
+            df_boligbehov,
+            kart_file_name,
+            config["github_data_folder"],
+            temp_folder,
+            keepcsv=True,
+        )
+
+        # Log for map file
+        kart_task_safe = kart_task_name.replace(".", "_").replace(" ", "_")
+        kart_log_file = os.path.join(log_dir, f"new_data_status_{kart_task_safe}.log")
+
+        with open(kart_log_file, "w", encoding="utf-8") as log_file:
+            log_file.write(f"{kart_task_safe},{kart_file_name},{'Yes' if is_new_data_kart else 'No'}\n")
+
+        if is_new_data_kart:
+            print("Map file: New data detected and pushed to GitHub.")
+        else:
+            print("Map file: No new data detected.")
 
 
 ##################### Oppsummering #####################
