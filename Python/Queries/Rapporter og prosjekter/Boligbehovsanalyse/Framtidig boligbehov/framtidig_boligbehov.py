@@ -372,9 +372,10 @@ for config in folders_config:
 
         # Round to the nearest 5 (projections; avoids false precision in the map)
         df_boligbehov["Boligbehov"] = ((df_boligbehov["Boligbehov"] / 5).round() * 5).astype(int)
-        # Map label: name and value on two lines, with a (non-breaking) space as thousands separator, e.g. "Skien<br>3 035"
+        # Map label: name and value on two lines, with a space as thousands separator, e.g. "Skien<br>3 035"
+        # (a regular space: Datawrapper shows a non-breaking space literally as "&nbsp;")
         df_boligbehov["Label+Value"] = [
-            f"{kommune}<br>{value:,}".replace(",", " ")
+            f"{kommune}<br>{value:,}".replace(",", " ")
             for kommune, value in zip(df_boligbehov["Kommune"], df_boligbehov["Boligbehov"])
         ]
 
