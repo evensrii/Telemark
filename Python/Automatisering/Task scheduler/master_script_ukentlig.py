@@ -34,6 +34,20 @@ SCRIPTS = [
     ## Mobilitet i Telemark
     (os.path.join(PYTHON_PATH, "Queries/Rapporter og prosjekter/Mobilitet i Telemark/Trafikkulykker/trafikkulykker.py"), "Mobilitet i Telemark - Trafikkulykker"),
     (os.path.join(PYTHON_PATH, "Queries/Rapporter og prosjekter/Mobilitet i Telemark/Sykkel/sykkelindeks.py"), "Mobilitet i Telemark - Sykkelindeks"),
+
+    ## Grenlandsbarometeret
+    (os.path.join(PYTHON_PATH, "Queries/Bystrategi_Grenland/Trafikk/vegtrafikkindeks.py"), "Bystrategi Grenland - Vegtrafikkindeks"),
+    (os.path.join(PYTHON_PATH, "Queries/Bystrategi_Grenland/Trafikk/trafikkutvikling_maned.py"), "Bystrategi Grenland - Trafikkutvikling maned"),
+    (os.path.join(PYTHON_PATH, "Queries/Bystrategi_Grenland/Trafikk/sykkelindeks.py"), "Bystrategi Grenland - Sykkelindeks"),
+    (os.path.join(PYTHON_PATH, "Queries/Bystrategi_Grenland/Trafikk/tellepunkter.py"), "Bystrategi Grenland - Tellepunkter"),
+    (os.path.join(PYTHON_PATH, "Queries/Bystrategi_Grenland/Trafikk/dogntrafikk_tellepunkter.py"), "Bystrategi Grenland - Dogntrafikk tellepunkter"),
+    (os.path.join(PYTHON_PATH, "Queries/Bystrategi_Grenland/Trafikk/byindeks.py"), "Bystrategi Grenland - Byindeks"),
+    (os.path.join(PYTHON_PATH, "Queries/Bystrategi_Grenland/Kollektivtransport/buss_punktlighet.py"), "Bystrategi Grenland - Buss punktlighet"),
+    (os.path.join(PYTHON_PATH, "Queries/Bystrategi_Grenland/Kollektivtransport/buss_passasjerer.py"), "Bystrategi Grenland - Buss passasjerer"),
+    (os.path.join(PYTHON_PATH, "Queries/Bystrategi_Grenland/Kollektivtransport/buss_ruter.py"), "Bystrategi Grenland - Buss ruter"),
+    (os.path.join(PYTHON_PATH, "Queries/Bystrategi_Grenland/Kollektivtransport/jernbane_passasjerer.py"), "Bystrategi Grenland - Jernbane passasjerer"),
+    (os.path.join(PYTHON_PATH, "Queries/Bystrategi_Grenland/Kollektivtransport/jernbane_punktlighet.py"), "Bystrategi Grenland - Jernbane punktlighet"),
+    (os.path.join(PYTHON_PATH, "Queries/Bystrategi_Grenland/Kollektivtransport/jernbane_stasjoner.py"), "Bystrategi Grenland - Jernbane stasjoner"),
 ]
 
 # Initialize master log
