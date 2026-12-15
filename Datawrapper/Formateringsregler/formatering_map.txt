@@ -17,25 +17,27 @@ Keys are set with PATCH https://api.datawrapper.de/v3/charts/{id} and body {"met
 //// PART 1: CUSTOM RULES
 ////////////////////////////////////////////////////////////
 
-// Data layout
-One row per municipality. Columns:
-- first column (any name: "Region", "Kommune", "Område" ...): the municipality name, matched against the
-  names in the map (basemap)
-- one value column (e.g. "Andel flyktninger 2025"), used for the colors
+// Data layout (standard for every map, from 2026-12-15)
+One row per municipality. The map file has ONLY these three columns, in this order:
+- "Kommune": the municipality name, matched against the names in the map (basemap)
+- the value column, used for the colors: a fixed name without the year, most often "Andel" or "Antall",
+  so the map keeps working when the year changes (the map settings refer to the column by name).
+  One decimal (shown in the tooltip).
 - "Label+Value": the text shown on the map, e.g. "Bamble<br>50%" (name and value on two lines).
-  Always this column name; the text is made ready (rounding, %) by the query script.
-Rows that are not municipalities (e.g. "Norge", "Telemark") may be in the CSV; the map ignores them.
+  Always this column name; the text is made ready by the query script: shares rounded to a whole number
+  with "%" ("Skien<br>41%"); other values with no unit, one decimal (decimal comma) if the largest value in
+  the data set is 10 or lower ("Bamble<br>1,7"), otherwise a whole number ("Bamble<br>353").
+Rows that are not municipalities (e.g. "Hele landet", "Telemark") may be in the CSV; the map ignores them.
 
-Data files for maps: the query script's own CSV (e.g. aleneboende.csv), with map columns added by
-Helper_scripts/datawrapper_functions.py (add_map_label_columns). (Until 2026-12-03 the maps used separate
-"dw_" copies of the CSVs; those are gone.) The map CSVs have:
-- the value column under a fixed name without the year (e.g. "Andel aleneboende"), with one decimal, so the
-  maps keep working when the year changes (the map settings refer to the column by name)
-- "Label+Value": shares rounded to a whole number with "%" ("Skien<br>41%"). Other values with no unit:
-  one decimal (decimal comma) if the largest value in the data set is 10 or lower ("Bamble<br>1,7"),
-  otherwise a whole number ("Bamble<br>353"). The tooltip shows the value column with one decimal.
-- "Data_fra_aar": the year or period of the data (e.g. "2026" or "2022-2026") in every row, for custom text
-  (in tooltips: {{ data_fra_aar }})
+The query script writes the map file with Helper_scripts/datawrapper_functions.py (add_map_label_columns)
+and keeps only the three columns. If the data set also needs other columns (tables, Power BI), the map file
+is a separate CSV. Example: Python/Queries/Rapporter og prosjekter/Boligbehovsanalyse/Tomme boliger/
+tomme_boliger.py (map Tn98f).
+
+Older maps (made before 2026-12-15) read the query scripts' own CSVs (e.g. aleneboende.csv), which also have
+"Label", "Data_fra_aar" (the year or period of the data, used in tooltips as {{ data_fra_aar }}) and other
+columns. They stay as they are unless the user asks to change them. (Until 2026-12-03 the maps used separate
+"dw_" copies of the CSVs; those are gone.)
 
 
 // Map

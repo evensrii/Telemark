@@ -17,7 +17,7 @@ publishes under `Data/` (raw GitHub URLs), so they update by themselves when the
 | API reference | [api_reference.md](api_reference.md) |
 | Token | `DATAWRAPPER_CREATE_TOKEN` in `Python/token.env` (never print it) |
 | API call log | `Python/Log/datawrapper_api_calls.log` |
-| Map columns for the CSV (`Label+Value`, `Data_fra_aar`) | `Python/Helper_scripts/datawrapper_functions.py` (`add_map_label_columns`) |
+| Map columns for the CSV (value column, `Label+Value`) | `Python/Helper_scripts/datawrapper_functions.py` (`add_map_label_columns`) |
 | Old migration scripts and lists of created charts | `Sandkasse/Datawrapper/Migrering/` (history only) |
 
 Run the helper with the `analyse` interpreter from PowerShell (`python` and `conda` are not on PATH):
@@ -65,9 +65,12 @@ that the type-specific styling is unruled.
    the CSV file name in the scripts). The script gives "Kilde" (`--query-script`, relative to `Python/`). Check the raw
    URL answers 200. Look at the header and a few rows: the first column is the categories/x-axis/regions, the rest are
    values.
-   - Maps need the map columns (`Label+Value`, a value column without the year, `Data_fra_aar`). If they are missing,
-     the query script must add them with `add_map_label_columns` (use the `queries` skill) and run first. Running a
-     query script pushes to GitHub, so ask before doing that.
+   - Maps need a map file with **only three columns: `Kommune`, the value column (fixed name without the year, most
+     often `Andel` or `Antall`, one decimal) and `Label+Value`** (e.g. `Bamble<br>37%`). This is the standard for
+     every Datawrapper map. If the CSV isn't in that format, the query script must write it (`add_map_label_columns`,
+     then select the three columns; use the `queries` skill) and run first. Running a query script pushes to GitHub,
+     so ask before doing that. Maps made before 2026-12-15 read the scripts' own CSVs with extra columns (`Label`,
+     `Data_fra_aar`, …); leave those as they are unless asked.
    - Series names become color keys. If headers contain a year (e.g. "Telemark (2025)"), the colors and line styles
      stop matching when the year changes. Point this out and suggest headers without the year.
    - If no CSV fits, the data has to be made by a query script first (`queries` skill).
@@ -123,7 +126,7 @@ title with the user (it goes to Datawrapper's trash).
 - Bold labels (Telemark, Hele landet, …) are stored as `metadata.data.changes` by row number. If the CSV's row order
   changes later, they land on the wrong row.
 - Maps: the basemap TopoJSON must be uploaded to every map as an asset (`dw.py` does this), or the map is empty.
-  `Data_fra_aar` must be typed text, or "2026" shows as a date. Tooltip templates use Datawrapper's variable names
+  In the older map files that have `Data_fra_aar`, it must be typed text, or "2026" shows as a date. Tooltip templates use Datawrapper's variable names
   (`column_name_to_variable`, e.g. "Andel flyktninger 2025" → `andel_flyktninger_2025`).
 - Number formats use numeral.js syntax with the `nb-NO` locale: `0,0` = thousands separator (shown as a space),
   `0.0` = one decimal (shown with a comma), `0%` appends % without multiplying.

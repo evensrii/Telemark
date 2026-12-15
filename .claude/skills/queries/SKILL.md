@@ -50,24 +50,38 @@ Key/identifier columns (`Kommune`, `Kommunenummer`, `Label`, `År`, date columns
 Practical consequences:
 - Keep column names and dtypes stable between runs. Renaming a column, or switching between `int` and `float` (`5` vs `5.0`), shows up as a change and causes a spurious upload. Use `astype("Int64")` for integer columns that can contain missing values.
 - Keep row order deterministic (`sort_values(...).reset_index(drop=True)`) so value diffs line up row by row.
-- Some older non-map scripts put the year in a column header (`f"Andel ({year})"`), so a new year shows up as a header change. Map files don't: their year is in `Data_fra_aar` (see the Datawrapper section).
+- Some older non-map scripts put the year in a column header (`f"Andel ({year})"`), so a new year shows up as a header change. Map files never do (see the Datawrapper section).
 
 Reuse `fetch_data` and `handle_output_data`. Don't write your own HTTP or GitHub logic in a query script: the diff, report and upload behaviour is centralised in `Helper_scripts` on purpose.
 
 ## Datawrapper map datasets
 
-The Datawrapper maps (listed in `Sandkasse/Datawrapper/Migrering/kart_opprettet.csv`) read the scripts' own CSVs as live external data. (Until 2026-12-03 they used separate `dw_` copies; those are gone.) For a map dataset, before `handle_output_data`, add the map columns with:
+A Datawrapper map reads a CSV under `Data/` as live external data. **A map file has only three columns, in this order:**
+
+| Column | Content |
+|---|---|
+| `Kommune` | Municipality name, matched against the map's basemap. Rows that aren't municipalities (`Telemark`, `Hele landet`) may be included; the map ignores them. |
+| Value column | Fixed name **without the year**, most often `Andel` or `Antall`. One decimal (shown in the tooltips). |
+| `Label+Value` | Map label, name and value on two lines, e.g. `Bamble<br>37%`. |
+
+Build the columns with `add_map_label_columns`, then keep only the three:
 
 ```python
 from Helper_scripts.datawrapper_functions import add_map_label_columns
-df = add_map_label_columns(df, source_df, value_column=..., value_name=..., year=...)
+df_map = add_map_label_columns(df, source_df, value_column=..., value_name="Andel", year=...)
+df_map = df_map[["Kommune", "Andel", "Label+Value"]]
 ```
 
-- `source_df` holds the unrounded values in `value_column`. It is often a separate frame (`df_dw` with an `andel_presis` column), or `df` itself if `df` isn't rounded. Rows are matched on `Label`.
-- The value column is renamed to `value_name`, without the year (`Andel aleneboende (2026)` → `Andel aleneboende`), and gets one-decimal values for the tooltips.
-- `Label+Value` (e.g. `Bamble<br>37%`) and `Data_fra_aar` (e.g. `2026` or `2022-2026`) are added.
+- `df` needs a `Label` column (the municipality name); rows are matched on it. `source_df` holds the unrounded values in `value_column`: often a separate frame (`df_dw` with an `andel_presis` column), or `df` itself if `df` isn't rounded.
+- The value column is renamed to `value_name` (`Andel aleneboende (2026)` → `Andel`) and gets one-decimal values. `Label+Value` gets whole percent for shares (`Skien<br>41%`); other values get one decimal if the largest value is 10 or lower, otherwise a whole number.
+- The function also adds `Label` and `Data_fra_aar`; they are dropped by the column selection above.
+- If the dataset is also used elsewhere (tables, Power BI) and needs more columns, publish the map file as a second file (`file_name2 = "..."`) instead of adding columns to it.
+- Pass `value_columns=["Andel", "Label+Value"]` (with the actual value column name).
+- Reference: `Python/Queries/Rapporter og prosjekter/Boligbehovsanalyse/Tomme boliger/tomme_boliger.py` (map Tn98f).
 
-The maps refer to the value column by name, so **never put the year in a map file's headers**. A new year shows up as a value change in `Data_fra_aar`. Any `value_columns` you pass must use the year-free name, e.g. `["Andel", "Label+Value", "Data_fra_aar"]`.
+The maps refer to the value column by name, so **never put the year in a map file's headers**. A new year shows up as value changes.
+
+Maps made before 2026-12-15 (listed in `Sandkasse/Datawrapper/Migrering/kart_opprettet.csv`) read the scripts' own CSVs, which also have `Label`, `Data_fra_aar` and other columns. Leave those as they are unless the user asks to change them.
 
 ## Debugging "why didn't it update?"
 
