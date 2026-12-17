@@ -1,0 +1,57 @@
+Loaded .env file from: C:\Analyse\Telemark\Python\token.env
+GITHUB_TOKEN loaded successfully.
+Udir Elevundersøkelsen VGO - Indikator (filterStatus TidID) JSON data loaded successfully.
+Siste TidID: 202612
+Udir Elevundersøkelsen VGO - Indikator (sideData) JSON data loaded successfully.
+Udir Elevundersøkelsen VGO - Indikator: 782 rows on 1 page(s)
+Udir Elevundersøkelsen VGO - Indikator (page 1/1) JSON data loaded successfully.
+Raw data: 782 rows
+    SpoersmaalNivaa Spoersmaalgruppekode  ... RaderSide RaderTotalt
+0                 2        EUIndeks_1389  ...       783         782
+1                 2        EUIndeks_1389  ...       783         782
+2                 2        EUIndeks_1389  ...       783         782
+3                 2        EUIndeks_1389  ...       783         782
+4                 2        EUIndeks_1389  ...       783         782
+5                 2        EUIndeks_1389  ...       783         782
+6                 2        EUIndeks_1389  ...       783         782
+7                 2        EUIndeks_1389  ...       783         782
+8                 2        EUIndeks_1389  ...       783         782
+9                 2        EUIndeks_1389  ...       783         782
+10                2        EUIndeks_1389  ...       783         782
+11                2        EUIndeks_1389  ...       783         782
+12                2        EUIndeks_1389  ...       783         782
+13                2        EUIndeks_1389  ...       783         782
+14                2        EUIndeks_1389  ...       783         782
+
+[15 rows x 43 columns]
+Skoleår: <StringArray>
+['2026-27']
+Length: 1, dtype: str
+                                UtdanningsprogramNavn  AntallBesvart  Trives godt
+416                              Studiespesialisering          650.0         91.1
+417                         Teknologi- og industrifag          322.0         91.0
+371                             Helse- og oppvekstfag          286.0         87.1
+362                                        Idrettsfag          165.0         92.7
+439                          Elektro og datateknologi          143.0         93.0
+438                           Bygg- og anleggsteknikk          131.0         90.8
+372                         Salg, service og reiseliv           75.0         88.0
+449                                         Naturbruk           49.0          NaN
+448                           Medier og kommunikasjon           43.0          NaN
+385                             Restaurant- og matfag           35.0          NaN
+446          Informasjonsteknologi og medieproduksjon           27.0          NaN
+355  Frisør, blomster, interiør og eksponeringsdesign           22.0          NaN
+454                       Kunst, design og arkitektur            NaN          NaN
+455                             Musikk, dans og drama            NaN          NaN
+Cleaned data: 6 rows
+           Utdanningsprogram  Trives godt
+0   Elektro og datateknologi         93.0
+1                 Idrettsfag         92.7
+2       Studiespesialisering         91.1
+3  Teknologi- og industrifag         91.0
+4    Bygg- og anleggsteknikk         90.8
+5      Helse- og oppvekstfag         87.1
+Saved file to C:\Analyse\Telemark\Python\Temp\trivsel_utdanningsprogram_vgo.csv
+[2026-12-17 11:13:35] No new data to upload. Skipping GitHub update.
+Keeping CSV file: C:\Analyse\Telemark\Python\Temp\trivsel_utdanningsprogram_vgo.csv
+No new data detected.
+New data status log written to C:\Analyse\Telemark\Python\Log\new_data_status_Opplaering_og_kompetanse_-_Trivsel_per_utdanningsprogram_VGO.log
