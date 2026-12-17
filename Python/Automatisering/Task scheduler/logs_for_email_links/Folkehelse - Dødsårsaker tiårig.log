@@ -18,9 +18,33 @@ After processing: 1995 rows and 9 columns
 
 Comparing with GitHub...
 Saved file to C:\Analyse\Telemark\Python\Temp\doedsaarsaker_tiaarig.csv
-[2026-12-10 08:20:27] No new data to upload. Skipping GitHub update.
+[2026-12-17 11:25:33] Changes detected in the dataset.
+
+[2026-12-17 11:25:33] Dataset is large. Showing detailed changes from the last 200 rows only.
+File uploaded successfully: Data/08_Folkehelse og levekår/Helsetilstand/Dødsårsaker/doedsaarsaker_tiaarig.csv
+
+Showing up to 5 examples of changes from the last 200 rows:
+
+Row: r: 2012-01-01 | Kommune: Tokke
+  Antall: 39.5 -> 
+
+Row: r: 2012-01-01 | Kommune: Tokke
+  r (intervall): 2002-2011 -> 2003-2012
+
+Row: r: 2012-01-01 | Kommune: Tokke
+  Antall: 260.3 -> 244.5
+
+Row: r: 2012-01-01 | Kommune: Tokke
+  r (intervall): 2002-2011 -> 2003-2012
+
+Row: r: 2012-01-01 | Kommune: Tokke
+  Antall: 84.3 -> 79.2
+
+Total changes found in examined rows: 378
+(Showing first 5 changes only)
 Keeping CSV file: C:\Analyse\Telemark\Python\Temp\doedsaarsaker_tiaarig.csv
-  ✓ No changes detected
+  ✓ New data detected and uploaded to GitHub
+New data detected
 
   ✓ Saved to: C:\Analyse\Telemark\Python\Temp\doedsaarsaker_tiaarig.csv
 
