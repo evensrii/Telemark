@@ -1,0 +1,84 @@
+Loaded .env file from: C:\Analyse\Telemark\Python\token.env
+GITHUB_TOKEN loaded successfully.
+Udir Elevundersøkelsen VGO - Mobbing (filterStatus TidID) JSON data loaded successfully.
+Udir Elevundersøkelsen VGO - Mobbing (filterStatus EnhetID) JSON data loaded successfully.
+Udir Elevundersøkelsen VGO - Mobbing (sideData) JSON data loaded successfully.
+Udir Elevundersøkelsen VGO - Mobbing: 456 rows on 1 page(s)
+Udir Elevundersøkelsen VGO - Mobbing (page 1/1) JSON data loaded successfully.
+Raw data: 456 rows
+    SpoersmaalNivaa Spoersmaalgruppekode  ... RaderSide RaderTotalt
+0                 2        EUIndeks_1398  ...       457         456
+1                 2        EUIndeks_1398  ...       457         456
+2                 2        EUIndeks_1398  ...       457         456
+3                 2        EUIndeks_1398  ...       457         456
+4                 2        EUIndeks_1398  ...       457         456
+5                 2        EUIndeks_1398  ...       457         456
+6                 2        EUIndeks_1398  ...       457         456
+7                 2        EUIndeks_1398  ...       457         456
+8                 2        EUIndeks_1398  ...       457         456
+9                 2        EUIndeks_1398  ...       457         456
+10                2        EUIndeks_1398  ...       457         456
+11                2        EUIndeks_1398  ...       457         456
+12                2        EUIndeks_1398  ...       457         456
+13                2        EUIndeks_1398  ...       457         456
+14                2        EUIndeks_1398  ...       457         456
+
+[15 rows x 32 columns]
+Fylke
+Utlandet                      24
+Nordland                      24
+Agder                         24
+Innlandet                     24
+Møre og Romsdal               24
+Vestland                      24
+Trøndelag                     24
+Rogaland                      24
+Oslo                          24
+Alle fylker                   24
+Buskerud                      24
+Østfold                       24
+Troms                         24
+Vestfold                      24
+Akershus                      24
+Telemark                      24
+Finnmark                      24
+Troms og Finnmark              8
+Vestfold og Telemark (2020     8
+Viken (2020                    8
+Name: count, dtype: int64
+        År  Fylket  Landet
+0  2021-22     3.6     3.3
+1  2022-23     4.4     4.2
+2  2023-24     6.3     6.1
+3  2024-25     6.3     6.3
+4  2025-26     2.8     5.5
+5  2026-27     3.0     5.1
+Siste skoleår: 2026-27
+              Fylke  ...  Er du blitt mobbet digitalt (mobil, iPad, PC) de siste månedene?
+0       Alle fylker  ...                                                2.2               
+1             Agder  ...                                                2.7               
+2          Akershus  ...                                                2.0               
+3          Buskerud  ...                                                2.0               
+4          Finnmark  ...                                                3.4               
+5         Innlandet  ...                                                2.8               
+6   Møre og Romsdal  ...                                                2.2               
+7          Nordland  ...                                                1.5               
+8              Oslo  ...                                                2.4               
+9          Rogaland  ...                                                1.8               
+10         Telemark  ...                                                1.2               
+11            Troms  ...                                                2.4               
+12        Trøndelag  ...                                                2.5               
+13         Vestfold  ...                                                1.8               
+14         Vestland  ...                                                1.9               
+15          Østfold  ...                                                2.3               
+
+[16 rows x 4 columns]
+Saved file to C:\Analyse\Telemark\Python\Temp\mobbing_vgo_over_tid.csv
+[2026-12-17 11:13:20] No new data to upload. Skipping GitHub update.
+Keeping CSV file: C:\Analyse\Telemark\Python\Temp\mobbing_vgo_over_tid.csv
+Saved file to C:\Analyse\Telemark\Python\Temp\mobbing_vgo_fylker.csv
+[2026-12-17 11:13:20] No new data to upload. Skipping GitHub update.
+Keeping CSV file: C:\Analyse\Telemark\Python\Temp\mobbing_vgo_fylker.csv
+No new data detected in mobbing_vgo_over_tid.csv.
+No new data detected in mobbing_vgo_fylker.csv.
+New data status log written to C:\Analyse\Telemark\Python\Log\new_data_status_Opplaering_og_kompetanse_-_Mobbing_VGO.log
