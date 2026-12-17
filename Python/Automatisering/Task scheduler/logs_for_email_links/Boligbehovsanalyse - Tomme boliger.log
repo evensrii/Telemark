@@ -1,0 +1,66 @@
+Loaded .env file from: C:\Analyse\Telemark\Python\token.env
+GITHUB_TOKEN loaded successfully.
+Boliger etter boligtype (GitHub) CSV data loaded successfully.
+Husholdninger etter boligtype (GitHub) CSV data loaded successfully.
+Boliger: 1596 rows
+   Kommunenummer    Kommune  ... Sort_Bygningstype_4_gr Antall
+0           4001  Porsgrunn  ...                      1   8947
+1           4001  Porsgrunn  ...                      2   1199
+2           4001  Porsgrunn  ...                      2   2555
+3           4001  Porsgrunn  ...                      3   2902
+4           4001  Porsgrunn  ...                      4    598
+
+[5 rows x 8 columns]
+Husholdninger: 1638 rows
+   Kommunenummer Kommune  ... SortHusholdningstype Antall
+0           4012  Bamble  ...                    1   1917
+1           4012  Bamble  ...                    4    324
+2           4012  Bamble  ...                    0      0
+3           4012  Bamble  ...                    6    272
+4           4012  Bamble  ...                    3    523
+
+[5 rows x 6 columns]
+Andel ubebodde boliger, 2026
+          Kommune      Andel          Label  Boliger  Husholdninger  Ubebodde boliger
+0           Tokke  26.863667          Tokke     1489           1089               400
+1            Tinn  24.927765           Tinn     3807           2858               949
+2        Hjartdal  23.406479       Hjartdal      957            733               224
+3       Kviteseid  22.817081      Kviteseid     1569           1211               358
+4           Vinje  22.639933          Vinje     2394           1852               542
+5        Nissedal  19.529412       Nissedal      850            684               166
+6         Seljord  18.764434        Seljord     1732           1407               325
+7        Fyresdal  17.046980       Fyresdal      745            618               127
+8       Drangedal  14.330218      Drangedal     2247           1925               322
+9         Kragerø  12.755958        Kragerø     5958           5198               760
+10  Midt-Telemark  12.081901  Midt-Telemark     6398           5625               773
+11       Notodden  10.865136       Notodden     7363           6563               800
+12           Nome   9.947947           Nome     3458           3114               344
+13         Siljan   5.008945         Siljan     1118           1062                56
+14         Bamble   3.596491         Bamble     6840           6594               246
+15      Porsgrunn   1.705376      Porsgrunn    18471          18156               315
+16          Skien   1.424626          Skien    27516          27124               392
+17       Telemark   7.640563       Telemark    92912          85813              7099
+          Kommune  Andel           Label+Value
+0           Tokke   26.9          Tokke<br>27%
+1            Tinn   24.9           Tinn<br>25%
+2        Hjartdal   23.4       Hjartdal<br>23%
+3       Kviteseid   22.8      Kviteseid<br>23%
+4           Vinje   22.6          Vinje<br>23%
+5        Nissedal   19.5       Nissedal<br>20%
+6         Seljord   18.8        Seljord<br>19%
+7        Fyresdal   17.0       Fyresdal<br>17%
+8       Drangedal   14.3      Drangedal<br>14%
+9         Kragerø   12.8        Kragerø<br>13%
+10  Midt-Telemark   12.1  Midt-Telemark<br>12%
+11       Notodden   10.9       Notodden<br>11%
+12           Nome    9.9           Nome<br>10%
+13         Siljan    5.0          Siljan<br>5%
+14         Bamble    3.6          Bamble<br>4%
+15      Porsgrunn    1.7       Porsgrunn<br>2%
+16          Skien    1.4           Skien<br>1%
+17       Telemark    7.6        Telemark<br>8%
+Saved file to C:\Analyse\Telemark\Python\Temp\tomme_boliger.csv
+[2026-12-17 11:33:17] No new data to upload. Skipping GitHub update.
+Keeping CSV file: C:\Analyse\Telemark\Python\Temp\tomme_boliger.csv
+No new data detected.
+New data status log written to C:\Analyse\Telemark\Python\Log\new_data_status_Boligbehovsanalyse_-_Tomme_boliger.log
