@@ -87,8 +87,9 @@ df["value"] = pd.to_numeric(df["value"], errors="coerce").fillna(0)
 df["Kommune"] = df["region"].str.replace(r"\s*\((?:\d{4})?-(?:\d{4})?\)$", "", regex=True)
 df["Kommune"] = df["Kommune"].replace(sammenslaatte)
 
-# "Uoppgitt kommune Telemark" can't be placed in a current municipality
-df = df[df["Kommune"] != "Uoppgitt kommune Telemark"]
+# "Uoppgitt kommune, Telemark" (0899) can't be placed in a current municipality.
+# Match on the prefix, since SSB has changed the label's punctuation before.
+df = df[~df["Kommune"].str.startswith("Uoppgitt kommune")]
 
 unmapped = set(df["Kommune"]) - set(kommunenummer)
 if unmapped:
