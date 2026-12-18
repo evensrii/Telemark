@@ -1,29 +1,9 @@
 Loaded .env file from: C:\Analyse\Telemark\Python\token.env
 GITHUB_TOKEN loaded successfully.
 Script starting...
-Found missing date ranges: [(Timestamp('2026-12-11 00:00:00'), Timestamp('2026-12-16 00:00:00'))]
-Fetching data for missing periods...
--- Processing gap: 2026-12-11 to 2026-12-16 (6 day(s)) --
-Fetching energy prices from 2026-12-11 to 2026-12-16...
-  Fetching chunk from 2026-12-11 to 2026-12-16...
-Total price data points collected: 575
-Fetching exchange rates...
-Successfully fetched 6 exchange rate records
 Saved file to C:\Analyse\Telemark\Python\Temp\strompriser.csv
-[2026-12-17 11:20:59] Row count changed: 2171 -> 2180
-
-Added rows (showing up to 10):
-EUR/MWh: 165.4452, NOK/KWh: 1.7745652152, NOK/MWh: 1774.5652152, kurs: 10.726, time: 2026-12-11
-EUR/MWh: 189.53326530612244, NOK/KWh: 2.0329338036734694, NOK/MWh: 2032.9338036734696, kurs: 10.726, time: 2026-12-12
-EUR/MWh: 179.26178082191782, NOK/KWh: 1.9227618610958908, NOK/MWh: 1922.7618610958907, kurs: 10.726, time: 2026-12-13
-EUR/MWh: 186.55484210526316, NOK/KWh: 2.0091023720526318, NOK/MWh: 2009.1023720526316, kurs: 10.7695, time: 2026-12-14
-EUR/MWh: 192.00083333333336, NOK/KWh: 2.0822490375, NOK/MWh: 2082.2490375, kurs: 10.845, time: 2026-12-15
-EUR/MWh: 184.51263157894738, NOK/KWh: 1.999471132105263, NOK/MWh: 1999.471132105263, kurs: 10.8365, time: 2026-12-16
-EUR/MWh: 180.3212676056338, NOK/KWh: 1.9540514164084504, NOK/MWh: 1954.0514164084505, kurs: 10.8365, time: 2026-12-17
-EUR/MWh: 173.99382978723403, NOK/KWh: 1.8854841364893613, NOK/MWh: 1885.4841364893614, kurs: 10.8365, time: 2026-12-18
-EUR/MWh: 163.89869565217393, NOK/KWh: 1.7760882154347823, NOK/MWh: 1776.0882154347823, kurs: 10.8365, time: 2026-12-19
-File uploaded successfully: Data/04_Klima og ressursforvaltning/Kraft og energi/Kraftpriser/entso-e/strompriser.csv
+[2026-12-18 08:15:59] No new data to upload. Skipping GitHub update.
 Keeping CSV file: C:\Analyse\Telemark\Python\Temp\strompriser.csv
-New data detected and pushed to GitHub.
+No new data detected.
 New data status log written to C:\Analyse\Telemark\Python\Log\new_data_status_Klima_og_energi_-_Strompriser.log
 Script completed successfully!
