@@ -152,6 +152,10 @@ SCRIPTS = [
     ## Areal og stedsutvikling
     (os.path.join(PYTHON_PATH, "Queries/10_Areal_og_stedsutvikling/Areal_til_jordbruk/jordbruksareal_per_kommune.py"), "Areal - Jordbruksareal per kommune"),
     (os.path.join(PYTHON_PATH, "Queries/10_Areal_og_stedsutvikling/Areal_til_jordbruk/fulldyrka_vs_ikke-fulldyrka.py"), "Areal - Fulldyrka vs ikke-fulldyrka"),
+    (os.path.join(PYTHON_PATH, "Queries/10_Areal_og_stedsutvikling/Arealbruk/nye_bygninger.py"), "Areal - Nye bygninger"),
+    (os.path.join(PYTHON_PATH, "Queries/10_Areal_og_stedsutvikling/Arealbruk/arealfordeling_telemark.py"), "Areal - Arealfordeling Telemark"),
+    (os.path.join(PYTHON_PATH, "Queries/10_Areal_og_stedsutvikling/Arealbruk/bygging_fjellkommuner.py"), "Areal - Bygging fjellkommuner"),
+    (os.path.join(PYTHON_PATH, "Queries/10_Areal_og_stedsutvikling/Arealbruk/bygging_kystkommuner.py"), "Areal - Bygging kystkommuner"),
     (os.path.join(PYTHON_PATH, "Queries/10_Areal_og_stedsutvikling/Bolig_og_fritidsboliger/Dagens boligmasse/antall_boliger_etter_type_og_bosattes_alder.py"), "Bolig - Antall boliger etter type og bosattes alder"),
     (os.path.join(PYTHON_PATH, "Queries/10_Areal_og_stedsutvikling/Bolig_og_fritidsboliger/Dagens boligmasse/boliger_etter_boligtype.py"), "Bolig - Boliger etter boligtype"),
     (os.path.join(PYTHON_PATH, "Queries/10_Areal_og_stedsutvikling/Bolig_og_fritidsboliger/Dagens boligmasse/fullførte_boliger_etter_boligtype.py"), "Bolig - Fullforte boliger etter boligtype"),

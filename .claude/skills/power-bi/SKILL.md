@@ -104,4 +104,6 @@ CSVs written by `handle_output_data` are comma-separated UTF-8; check the actual
 - `sortDefinition` belongs under `visual.query`, next to `queryState`.
 - Textbox `paragraphs` must be a native JSON array, not a string.
 - A year slicer with a saved year filter stays on that year when new data arrives. See the year-slicer rule under "Page and visual conventions" for how to avoid it.
+- Never sort a column by a DAX calculated column that reads that same column (e.g. `SortKommune = LOOKUPVALUE(..., '03_Kommuner i Telemark'[Kommune])` with `Kommune` sorted by `SortKommune`): Desktop refuses to load the project ("sirkulær avhengighet", PFE_XL_CALCCOLUMN_CIRCULAR_DEPENDENCIES) and opens an empty "Uten navn" report instead. Compute sort columns in the table's own M. Avoid merging with another query in M too, since a query that both calls `Web.Contents` and references another query can fail with Formula.Firewall.
+- The template's `03_Kommuner i Telemark` M converts `Kommunenummer` via `Int64.Type` before text, so Hele landet becomes `0`, not `00`. Change it to `type text` directly in each new project.
 - Desktop bumps `$schema` versions on save; a resulting `PBIR_SCHEMA_UNREACHABLE` warning is harmless.
