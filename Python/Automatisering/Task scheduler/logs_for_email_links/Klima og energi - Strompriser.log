@@ -1,9 +1,24 @@
 Loaded .env file from: C:\Analyse\Telemark\Python\token.env
 GITHUB_TOKEN loaded successfully.
 Script starting...
+Found missing date ranges: [(Timestamp('2026-12-20 00:00:00'), Timestamp('2026-12-20 00:00:00'))]
+Fetching data for missing periods...
+-- Processing gap: 2026-12-20 to 2026-12-20 (1 day(s)) --
+Fetching energy prices from 2026-12-20 to 2026-12-20...
+  Fetching chunk from 2026-12-20 to 2026-12-20...
+Total price data points collected: 95
+Fetching exchange rates...
+Successfully fetched 1 exchange rate records
 Saved file to C:\Analyse\Telemark\Python\Temp\strompriser.csv
-[2026-12-18 08:15:59] No new data to upload. Skipping GitHub update.
+[2026-12-21 08:15:11] Row count changed: 2180 -> 2184
+
+Added rows (showing up to 10):
+EUR/MWh: 155.55434782608697, NOK/KWh: 1.6644315217391301, NOK/MWh: 1664.4315217391302, kurs: 10.7, time: 2026-12-20
+EUR/MWh: 165.62666666666667, NOK/KWh: 1.7722053333333334, NOK/MWh: 1772.2053333333333, kurs: 10.699999999999998, time: 2026-12-21
+EUR/MWh: 189.72083333333333, NOK/KWh: 2.0300129166666667, NOK/MWh: 2030.0129166666666, kurs: 10.699999999999998, time: 2026-12-22
+EUR/MWh: 187.17434782608697, NOK/KWh: 2.0027655217391303, NOK/MWh: 2002.7655217391302, kurs: 10.7, time: 2026-12-23
+File uploaded successfully: Data/04_Klima og ressursforvaltning/Kraft og energi/Kraftpriser/entso-e/strompriser.csv
 Keeping CSV file: C:\Analyse\Telemark\Python\Temp\strompriser.csv
-No new data detected.
+New data detected and pushed to GitHub.
 New data status log written to C:\Analyse\Telemark\Python\Log\new_data_status_Klima_og_energi_-_Strompriser.log
 Script completed successfully!
