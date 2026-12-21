@@ -1,0 +1,30 @@
+Loaded .env file from: C:\Analyse\Telemark\Python\token.env
+GITHUB_TOKEN loaded successfully.
+
+======================================================================
+FHI Query: Vedvarende lavinntekt 0-17 over tid.txt
+======================================================================
+
+Loading query from file...
+  ✓ Query loaded
+  URL: https://statistikk-data.fhi.no/api/open/v1/nokkel/Table/403/data
+
+Fetching data from FHI API...
+FHI Query JSON-stat data loaded successfully.
+  ✓ Fetched 361 rows and 7 columns
+  Columns: Geografi, År, Alder, Innvandringsbakgrunn, Lavinntektsgrense, Måltall, value
+
+After processing: 361 rows and 9 columns
+
+Comparing with GitHub...
+Saved file to C:\Analyse\Telemark\Python\Temp\vedvarende_lavinntekt_017_over_tid.csv
+[2026-12-21 08:20:50] No new data to upload. Skipping GitHub update.
+Keeping CSV file: C:\Analyse\Telemark\Python\Temp\vedvarende_lavinntekt_017_over_tid.csv
+  ✓ No changes detected
+
+  ✓ Saved to: C:\Analyse\Telemark\Python\Temp\vedvarende_lavinntekt_017_over_tid.csv
+
+======================================================================
+Processing complete
+======================================================================
+
