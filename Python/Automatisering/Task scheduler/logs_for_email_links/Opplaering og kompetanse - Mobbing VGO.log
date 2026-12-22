@@ -11,30 +11,30 @@ Raw data: 456 rows
 1                 2        EUIndeks_1398  ...       457         456
 2                 2        EUIndeks_1398  ...       457         456
 3                 2        EUIndeks_1398  ...       457         456
-4                 2        EUIndeks_1398  ...       457         456
-5                 2        EUIndeks_1398  ...       457         456
-6                 2        EUIndeks_1398  ...       457         456
-7                 2        EUIndeks_1398  ...       457         456
-8                 2        EUIndeks_1398  ...       457         456
-9                 2        EUIndeks_1398  ...       457         456
-10                2        EUIndeks_1398  ...       457         456
-11                2        EUIndeks_1398  ...       457         456
-12                2        EUIndeks_1398  ...       457         456
-13                2        EUIndeks_1398  ...       457         456
-14                2        EUIndeks_1398  ...       457         456
+4                 1        EUIndeks_1398  ...       457         456
+5                 1        EUIndeks_1398  ...       457         456
+6                 1        EUIndeks_1398  ...       457         456
+7                 1        EUIndeks_1398  ...       457         456
+8                 1        EUIndeks_1398  ...       457         456
+9                 1        EUIndeks_1398  ...       457         456
+10                1        EUIndeks_1398  ...       457         456
+11                1        EUIndeks_1398  ...       457         456
+12                1        EUIndeks_1398  ...       457         456
+13                1        EUIndeks_1398  ...       457         456
+14                1        EUIndeks_1398  ...       457         456
 
 [15 rows x 32 columns]
 Fylke
 Utlandet                      24
-Nordland                      24
+Vestland                      24
 Agder                         24
 Innlandet                     24
-Møre og Romsdal               24
-Vestland                      24
 Trøndelag                     24
+Nordland                      24
+Møre og Romsdal               24
+Alle fylker                   24
 Rogaland                      24
 Oslo                          24
-Alle fylker                   24
 Buskerud                      24
 Østfold                       24
 Troms                         24
@@ -74,10 +74,10 @@ Siste skoleår: 2026-27
 
 [16 rows x 4 columns]
 Saved file to C:\Analyse\Telemark\Python\Temp\mobbing_vgo_over_tid.csv
-[2026-12-21 08:08:30] No new data to upload. Skipping GitHub update.
+[2026-12-22 08:08:19] No new data to upload. Skipping GitHub update.
 Keeping CSV file: C:\Analyse\Telemark\Python\Temp\mobbing_vgo_over_tid.csv
 Saved file to C:\Analyse\Telemark\Python\Temp\mobbing_vgo_fylker.csv
-[2026-12-21 08:08:30] No new data to upload. Skipping GitHub update.
+[2026-12-22 08:08:19] No new data to upload. Skipping GitHub update.
 Keeping CSV file: C:\Analyse\Telemark\Python\Temp\mobbing_vgo_fylker.csv
 No new data detected in mobbing_vgo_over_tid.csv.
 No new data detected in mobbing_vgo_fylker.csv.
