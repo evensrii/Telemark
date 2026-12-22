@@ -1,0 +1,61 @@
+Loaded .env file from: C:\Analyse\Telemark\Python\token.env
+GITHUB_TOKEN loaded successfully.
+Arealfordeling Telemark CSV data loaded successfully.
+Raw data: 323 rows
+             Region - region  ... Areal - Areal 2026 - 2026
+0  K-4001 - K-4001 Porsgrunn  ...                      9.48
+1  K-4001 - K-4001 Porsgrunn  ...                      1.21
+2  K-4001 - K-4001 Porsgrunn  ...                      0.70
+3  K-4001 - K-4001 Porsgrunn  ...                      4.49
+4  K-4001 - K-4001 Porsgrunn  ...                      0.39
+5  K-4001 - K-4001 Porsgrunn  ...                      0.19
+6  K-4001 - K-4001 Porsgrunn  ...                      0.10
+7  K-4001 - K-4001 Porsgrunn  ...                      6.78
+8  K-4001 - K-4001 Porsgrunn  ...                      0.02
+9  K-4001 - K-4001 Porsgrunn  ...                      0.91
+
+[10 rows x 17 columns]
+Cleaned data: 2040 rows
+      År Kommunenr Arealtype   Verdi    Kommune     Årstall
+0   2011      4001      Skog  123.72  Porsgrunn  2011-01-01
+1   2013      4001      Skog  123.49  Porsgrunn  2013-01-01
+2   2014      4001      Skog  123.43  Porsgrunn  2014-01-01
+3   2015      4001      Skog  123.36  Porsgrunn  2015-01-01
+4   2016      4001      Skog  123.27  Porsgrunn  2016-01-01
+5   2017      4001      Skog  123.26  Porsgrunn  2017-01-01
+6   2018      4001      Skog  123.22  Porsgrunn  2018-01-01
+7   2019      4001      Skog  123.10  Porsgrunn  2019-01-01
+8   2020      4001      Skog  122.98  Porsgrunn  2020-01-01
+9   2021      4001      Skog  123.11  Porsgrunn  2021-01-01
+10  2022      4001      Skog  123.06  Porsgrunn  2022-01-01
+11  2023      4001      Skog  123.00  Porsgrunn  2023-01-01
+12  2024      4001      Skog  123.11  Porsgrunn  2024-01-01
+13  2025      4001      Skog  122.46  Porsgrunn  2025-01-01
+14  2026      4001      Skog  122.38  Porsgrunn  2026-01-01
+15  2011      4001  Jordbruk    8.58  Porsgrunn  2011-01-01
+16  2013      4001  Jordbruk    8.53  Porsgrunn  2013-01-01
+17  2014      4001  Jordbruk    8.51  Porsgrunn  2014-01-01
+18  2015      4001  Jordbruk    8.52  Porsgrunn  2015-01-01
+19  2016      4001  Jordbruk    8.21  Porsgrunn  2016-01-01
+År
+2011    15296.3
+2013    15296.3
+2014    15296.4
+2015    15296.2
+2016    15296.2
+2017    15295.9
+2018    15296.1
+2019    15296.0
+2020    15296.1
+2021    15296.2
+2022    15296.1
+2023    15296.2
+2024    15296.1
+2025    15296.2
+2026    15293.4
+Name: Verdi, dtype: float64
+Saved file to C:\Analyse\Telemark\Python\Temp\arealfordeling_telemark.csv
+[2026-12-22 08:20:55] No new data to upload. Skipping GitHub update.
+Keeping CSV file: C:\Analyse\Telemark\Python\Temp\arealfordeling_telemark.csv
+No new data detected.
+New data status log written to C:\Analyse\Telemark\Python\Log\new_data_status_Areal_-_Arealfordeling_Telemark.log
