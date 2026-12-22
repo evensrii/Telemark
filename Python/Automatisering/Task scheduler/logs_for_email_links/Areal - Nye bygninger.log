@@ -1,0 +1,60 @@
+Loaded .env file from: C:\Analyse\Telemark\Python\token.env
+GITHUB_TOKEN loaded successfully.
+Nye bygninger CSV data loaded successfully.
+Raw data: 18720 rows
+                 Region - region  ... NyeBygninger - Antall nye bygninger 2025 - 2025
+0  0805 - 0805 Porsgrunn (-2019)  ...                                               0
+1  0805 - 0805 Porsgrunn (-2019)  ...                                               0
+2  0805 - 0805 Porsgrunn (-2019)  ...                                               0
+3  0805 - 0805 Porsgrunn (-2019)  ...                                               0
+4  0805 - 0805 Porsgrunn (-2019)  ...                                               0
+5  0805 - 0805 Porsgrunn (-2019)  ...                                               0
+6  0805 - 0805 Porsgrunn (-2019)  ...                                               0
+7  0805 - 0805 Porsgrunn (-2019)  ...                                               0
+8  0805 - 0805 Porsgrunn (-2019)  ...                                               0
+9  0805 - 0805 Porsgrunn (-2019)  ...                                               0
+
+[10 rows x 16 columns]
+Cleaned data: 73440 rows
+      År Kommunenummer  ...                     Arealklasse Antall nye bygninger
+0   2014          4001  ...                  Fulldyrka jord                    2
+1   2014          4001  ...             Ikke fulldyrka jord                    0
+2   2014          4001  ...                            Skog                   23
+3   2014          4001  ...                   Åpen fastmark                    1
+4   2014          4001  ...                        Åpen myr                    0
+5   2014          4001  ...  Bart fjell, grus- og blokkmark                    0
+6   2014          4001  ...            Varig snø, is og bre                    0
+7   2014          4001  ...                       Ferskvann                    0
+8   2014          4001  ...          Bebygd areal, veier mv                   86
+9   2014          4001  ...                  Fulldyrka jord                    0
+10  2014          4001  ...             Ikke fulldyrka jord                    0
+11  2014          4001  ...                            Skog                    3
+12  2014          4001  ...                   Åpen fastmark                    1
+13  2014          4001  ...                        Åpen myr                    0
+14  2014          4001  ...  Bart fjell, grus- og blokkmark                    0
+15  2014          4001  ...            Varig snø, is og bre                    0
+16  2014          4001  ...                       Ferskvann                    0
+17  2014          4001  ...          Bebygd areal, veier mv                    7
+18  2014          4001  ...                  Fulldyrka jord                    0
+19  2014          4001  ...             Ikke fulldyrka jord                    0
+
+[20 rows x 10 columns]
+År
+2014    1538
+2015    1719
+2016    1751
+2017    1716
+2018    1819
+2019    1906
+2020    1963
+2021    2121
+2022    1691
+2023    1128
+2024     956
+2025     796
+Name: Antall nye bygninger, dtype: Int64
+Saved file to C:\Analyse\Telemark\Python\Temp\nye_bygninger.csv
+[2026-12-22 08:20:48] No new data to upload. Skipping GitHub update.
+Keeping CSV file: C:\Analyse\Telemark\Python\Temp\nye_bygninger.csv
+No new data detected.
+New data status log written to C:\Analyse\Telemark\Python\Log\new_data_status_Areal_-_Nye_bygninger.log
