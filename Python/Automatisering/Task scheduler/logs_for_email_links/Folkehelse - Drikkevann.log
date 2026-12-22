@@ -18,9 +18,33 @@ After processing: 570 rows and 7 columns
 
 Comparing with GitHub...
 Saved file to C:\Analyse\Telemark\Python\Temp\drikkevann.csv
-[2026-12-21 08:20:35] No new data to upload. Skipping GitHub update.
+[2026-12-22 08:19:27] Changes detected in the dataset.
+
+[2026-12-22 08:19:27] Dataset is large. Showing detailed changes from the last 200 rows only.
+File uploaded successfully: Data/08_Folkehelse og levekår/Miljø/drikkevann.csv
+
+Showing up to 5 examples of changes from the last 200 rows:
+
+Row: r: 2020-01-01 | Kommune: Hjartdal
+  Andel: 1.0 -> 0.934
+
+Row: r: 2020-01-01 | Kommune: Hjartdal
+  Andel: 1.0 -> 0.934
+
+Row: r: 2023-01-01 | Kommune: Hjartdal
+  Andel: 0.934 -> 1.0
+
+Row: r: 2023-01-01 | Kommune: Hjartdal
+  Andel: 0.934 -> 1.0
+
+Row: r: 2024-01-01 | Kommune: Hjartdal
+  Andel: 1.0 -> 0.934
+
+Total changes found in examined rows: 63
+(Showing first 5 changes only)
 Keeping CSV file: C:\Analyse\Telemark\Python\Temp\drikkevann.csv
-  ✓ No changes detected
+  ✓ New data detected and uploaded to GitHub
+New data detected
 
   ✓ Saved to: C:\Analyse\Telemark\Python\Temp\drikkevann.csv
 
