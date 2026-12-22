@@ -1,0 +1,82 @@
+Loaded .env file from: C:\Analyse\Telemark\Python\token.env
+GITHUB_TOKEN loaded successfully.
+Bygningsmasse alle bygg (fjellkommuner) CSV data loaded successfully.
+Bygningsmasse fritidsbygg (fjellkommuner) CSV data loaded successfully.
+Raw data, 03158: 18 rows
+            Region - region  ... Bygninger - Eksisterende bygninger 2026 - 2026
+0   K-4022 - K-4022 Seljord  ...                                           1457
+1   K-4022 - K-4022 Seljord  ...                                           5717
+2   K-4022 - K-4022 Seljord  ...                                              0
+3  K-4024 - K-4024 Hjartdal  ...                                            912
+4  K-4024 - K-4024 Hjartdal  ...                                           7315
+5  K-4024 - K-4024 Hjartdal  ...                                              0
+6      K-4026 - K-4026 Tinn  ...                                           2734
+7      K-4026 - K-4026 Tinn  ...                                           9909
+8      K-4026 - K-4026 Tinn  ...                                              0
+9  K-4032 - K-4032 Fyresdal  ...                                            651
+
+[10 rows x 32 columns]
+Raw data, 03174: 12 rows
+            Region - region  ... Fritidshus - Eksisterende bygninger 2026 - 2026
+0   K-4022 - K-4022 Seljord  ...                                            1373
+1   K-4022 - K-4022 Seljord  ...                                              50
+2  K-4024 - K-4024 Hjartdal  ...                                            2517
+3  K-4024 - K-4024 Hjartdal  ...                                              10
+4      K-4026 - K-4026 Tinn  ...                                            3631
+5      K-4026 - K-4026 Tinn  ...                                              15
+6  K-4032 - K-4032 Fyresdal  ...                                            1340
+7  K-4032 - K-4032 Fyresdal  ...                                              83
+8     K-4034 - K-4034 Tokke  ...                                            1186
+9     K-4034 - K-4034 Tokke  ...                                             197
+
+[10 rows x 28 columns]
+Cleaned data: 378 rows, years 2006-2026
+      År Kommunenummer   Kommune Bygningstype  Bygningstype_sortering  Antall
+0   2006          4022   Seljord    Boligbygg                       1    1392
+1   2006          4022   Seljord  Fritidsbygg                       2    1415
+2   2006          4022   Seljord   Andre bygg                       3    3302
+3   2006          4024  Hjartdal    Boligbygg                       1     759
+4   2006          4024  Hjartdal  Fritidsbygg                       2    1767
+5   2006          4024  Hjartdal   Andre bygg                       3    3591
+6   2006          4026      Tinn    Boligbygg                       1    2655
+7   2006          4026      Tinn  Fritidsbygg                       2    2500
+8   2006          4026      Tinn   Andre bygg                       3    5622
+9   2006          4032  Fyresdal    Boligbygg                       1     622
+10  2006          4032  Fyresdal  Fritidsbygg                       2    1310
+11  2006          4032  Fyresdal   Andre bygg                       3    2255
+12  2006          4034     Tokke    Boligbygg                       1    1256
+13  2006          4034     Tokke  Fritidsbygg                       2    1229
+14  2006          4034     Tokke   Andre bygg                       3    3797
+15  2006          4036     Vinje    Boligbygg                       1    1838
+16  2006          4036     Vinje  Fritidsbygg                       2    3272
+17  2006          4036     Vinje   Andre bygg                       3    5069
+18  2007          4022   Seljord    Boligbygg                       1    1403
+19  2007          4022   Seljord  Fritidsbygg                       2    1423
+Bygningstype  Andre bygg  Boligbygg  Fritidsbygg
+År                                              
+2006               23636       8522        11493
+2007               23722       8534        11765
+2008               23856       8557        12154
+2009               24014       8597        12438
+2010               24443       8662        12703
+2011               24783       8653        13073
+2012               24971       8685        13353
+2013               25202       8709        13577
+2014               26174       8796        14100
+2015               26373       8823        14286
+2016               26517       8838        14509
+2017               26692       8820        14769
+2018               26713       8826        15049
+2019               26915       8844        15287
+2020               26970       8850        15479
+2021               27058       8867        15673
+2022               27641       8897        16021
+2023               27795       8949        16200
+2024               27989       8985        16229
+2025               28197       9001        16274
+2026               28420       9018        16326
+Saved file to C:\Analyse\Telemark\Python\Temp\bygging_fjellkommuner.csv
+[2026-12-22 08:21:01] No new data to upload. Skipping GitHub update.
+Keeping CSV file: C:\Analyse\Telemark\Python\Temp\bygging_fjellkommuner.csv
+No new data detected.
+New data status log written to C:\Analyse\Telemark\Python\Log\new_data_status_Areal_-_Bygging_fjellkommuner.log
