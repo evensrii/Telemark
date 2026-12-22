@@ -1,0 +1,80 @@
+Loaded .env file from: C:\Analyse\Telemark\Python\token.env
+GITHUB_TOKEN loaded successfully.
+Bygningsmasse alle bygg (kystkommuner) CSV data loaded successfully.
+Bygningsmasse fritidsbygg (kystkommuner) CSV data loaded successfully.
+Raw data, 03158: 12 rows
+             Region - region  ... Bygninger - Eksisterende bygninger 2026 - 2026
+0  K-4001 - K-4001 Porsgrunn  ...                                          11698
+1  K-4001 - K-4001 Porsgrunn  ...                                          11636
+2  K-4001 - K-4001 Porsgrunn  ...                                              0
+3      K-4003 - K-4003 Skien  ...                                          16941
+4      K-4003 - K-4003 Skien  ...                                          16627
+5      K-4003 - K-4003 Skien  ...                                              0
+6     K-4012 - K-4012 Bamble  ...                                           5391
+7     K-4012 - K-4012 Bamble  ...                                           9449
+8     K-4012 - K-4012 Bamble  ...                                              0
+9    K-4014 - K-4014 Kragerø  ...                                           4422
+
+[10 rows x 32 columns]
+Raw data, 03174: 8 rows
+             Region - region  ... Fritidshus - Eksisterende bygninger 2026 - 2026
+0  K-4001 - K-4001 Porsgrunn  ...                                            1382
+1  K-4001 - K-4001 Porsgrunn  ...                                              15
+2      K-4003 - K-4003 Skien  ...                                             986
+3      K-4003 - K-4003 Skien  ...                                               7
+4     K-4012 - K-4012 Bamble  ...                                            2420
+5     K-4012 - K-4012 Bamble  ...                                              28
+6    K-4014 - K-4014 Kragerø  ...                                            3478
+7    K-4014 - K-4014 Kragerø  ...                                              53
+
+[8 rows x 28 columns]
+Cleaned data: 252 rows, years 2006-2026
+      År Kommunenummer    Kommune Bygningstype  Bygningstype_sortering  Antall
+0   2006          4001  Porsgrunn    Boligbygg                       1   10184
+1   2006          4001  Porsgrunn  Fritidsbygg                       2    1323
+2   2006          4001  Porsgrunn   Andre bygg                       3    8834
+3   2006          4003      Skien    Boligbygg                       1   15213
+4   2006          4003      Skien  Fritidsbygg                       2     884
+5   2006          4003      Skien   Andre bygg                       3   13408
+6   2006          4012     Bamble    Boligbygg                       1    4851
+7   2006          4012     Bamble  Fritidsbygg                       2    2185
+8   2006          4012     Bamble   Andre bygg                       3    4148
+9   2006          4014    Kragerø    Boligbygg                       1    4123
+10  2006          4014    Kragerø  Fritidsbygg                       2    3385
+11  2006          4014    Kragerø   Andre bygg                       3    6367
+12  2007          4001  Porsgrunn    Boligbygg                       1   10270
+13  2007          4001  Porsgrunn  Fritidsbygg                       2    1311
+14  2007          4001  Porsgrunn   Andre bygg                       3    8927
+15  2007          4003      Skien    Boligbygg                       1   15282
+16  2007          4003      Skien  Fritidsbygg                       2     879
+17  2007          4003      Skien   Andre bygg                       3   13640
+18  2007          4012     Bamble    Boligbygg                       1    4878
+19  2007          4012     Bamble  Fritidsbygg                       2    2167
+Bygningstype  Andre bygg  Boligbygg  Fritidsbygg
+År                                              
+2006               32757      34371         7777
+2007               33260      34576         7760
+2008               33609      34964         7748
+2009               34049      35148         7744
+2010               34736      35533         7804
+2011               36880      35800         7963
+2012               37379      36041         7956
+2013               37683      36344         7988
+2014               37892      36593         8019
+2015               38083      36798         8040
+2016               38444      36955         8095
+2017               38675      37157         8106
+2018               38815      37351         8135
+2019               39022      37558         8175
+2020               39179      37737         8212
+2021               39371      37891         8246
+2022               40077      38060         8303
+2023               40195      38233         8353
+2024               40344      38378         8357
+2025               40653      38403         8365
+2026               40889      38452         8369
+Saved file to C:\Analyse\Telemark\Python\Temp\bygging_kystkommuner.csv
+[2026-12-22 08:21:06] No new data to upload. Skipping GitHub update.
+Keeping CSV file: C:\Analyse\Telemark\Python\Temp\bygging_kystkommuner.csv
+No new data detected.
+New data status log written to C:\Analyse\Telemark\Python\Log\new_data_status_Areal_-_Bygging_kystkommuner.log
