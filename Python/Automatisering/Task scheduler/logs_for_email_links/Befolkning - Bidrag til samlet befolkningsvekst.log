@@ -21,74 +21,27 @@ Telemark municipality codes found: 17
   Kommune codelist: vs_KommunFram2024Agg
 
 Querying Befolkningsframskrivinger (table 14746)...
-Befolkningsframskrivinger 14746 JSON-stat data loaded successfully.
-  -> Got 425 rows
-      region        statistikkvariabel    år  value
-0  Porsgrunn  Hovedalternativet (MMMM)  2026  37435
-1  Porsgrunn  Hovedalternativet (MMMM)  2027  37533
-2  Porsgrunn  Hovedalternativet (MMMM)  2028  37635
-3  Porsgrunn  Hovedalternativet (MMMM)  2029  37741
-4  Porsgrunn  Hovedalternativet (MMMM)  2030  37852
+Request error in Befolkningsframskrivinger 14746: 502 Server Error: Bad Gateway for url: https://data.ssb.no/api/pxwebapi/v2/tables/14746/data?lang=no&outputFormat=json-stat2&valuecodes%5BContentsCode%5D=Personer&valuecodes%5BTid%5D=*&valuecodes%5BRegion%5D=4001,4003,4010,4012,4022,4024,4028,4030,4032,4034,4036,4005,4014,4016,4018,4020,4026&codelist%5BRegion%5D=vs_KommunFram2024Agg
+Error occurred: 502 Server Error: Bad Gateway for url: https://data.ssb.no/api/pxwebapi/v2/tables/14746/data?lang=no&outputFormat=json-stat2&valuecodes%5BContentsCode%5D=Personer&valuecodes%5BTid%5D=*&valuecodes%5BRegion%5D=4001,4003,4010,4012,4022,4024,4028,4030,4032,4034,4036,4005,4014,4016,4018,4020,4026&codelist%5BRegion%5D=vs_KommunFram2024Agg
 
-Querying Folkevekst (table 14747)...
-Folkevekst 14747 JSON-stat data loaded successfully.
-  -> Got 1700 rows
-      region                alternativ statistikkvariabel    år  value
-0  Porsgrunn  Hovedalternativet (MMMM)              Fødte  2026    315
-1  Porsgrunn  Hovedalternativet (MMMM)              Fødte  2027    314
-2  Porsgrunn  Hovedalternativet (MMMM)              Fødte  2028    314
-3  Porsgrunn  Hovedalternativet (MMMM)              Fødte  2029    315
-4  Porsgrunn  Hovedalternativet (MMMM)              Fødte  2030    316
+Errors:
+Traceback (most recent call last):
+  File "C:\Analyse\Telemark\Python\Queries/01_Befolkning/Befolkningsframskrivinger/bidrag_til_samlet_befolkningsvekst.py", line 155, in <module>
+    df_befolkning = fetch_data(
+        url=url_befolkning,
+    ...<3 lines>...
+        response_type="json",
+    )
+  File "C:\Analyse\Telemark\Python\Helper_scripts\utility_functions.py", line 48, in fetch_data
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\_eve1509\AppData\Local\anaconda3\envs\analyse\Lib\site-packages\requests\models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 502 Server Error: Bad Gateway for url: https://data.ssb.no/api/pxwebapi/v2/tables/14746/data?lang=no&outputFormat=json-stat2&valuecodes%5BContentsCode%5D=Personer&valuecodes%5BTid%5D=*&valuecodes%5BRegion%5D=4001,4003,4010,4012,4022,4024,4028,4030,4032,4034,4036,4005,4014,4016,4018,4020,4026&codelist%5BRegion%5D=vs_KommunFram2024Agg
 
-Befolkningsframskrivinger columns: ['region', 'statistikkvariabel', 'år', 'value']
+During handling of the above exception, another exception occurred:
 
-Population period: 2026 - 2050
-
-Samlet vekst (%):
-Område
-Grenland                 5.0
-Vest-Telemark            0.6
-Øst- og Midt-Telemark    1.8
-Name: value, dtype: float64
-
-Folkevekst columns: ['region', 'alternativ', 'statistikkvariabel', 'år', 'value']
-
-Pivoted components (absolute numbers):
-statistikkvariabel      Døde  ...  Nettoinnvandring
-Område                        ...                  
-Grenland               30526  ...              7385
-Vest-Telemark           4916  ...              2069
-Øst- og Midt-Telemark  15285  ...              5844
-
-[3 rows x 4 columns]
-
-=== Final result ===
-               Område  Naturlig tilvekst  Vekst fra nettoinnvandring  Vekst fra nettoinnflytting  Samlet vekst
-             Grenland               -6.0                         6.7                         4.5           5.0
-Øst- og Midt-Telemark               -9.7                        11.5                         0.1           1.8
-        Vest-Telemark              -10.4                        13.0                        -2.0           0.6
-
-=== Summary per area ===
-
-Grenland:
-  Befolkning 2026: 110,985 -> 2050: 116,562 (Samlet vekst: 5.0%)
-  Naturlig tilvekst: -6,663 / 110,985 * 100 = -6.0%
-  Nettoinnvandring:  7,385 / 110,985 * 100 = 6.7%
-  Nettoinnflytting:  4,973 / 110,985 * 100 = 4.5%
-
-Øst- og Midt-Telemark:
-  Befolkning 2026: 51,024 -> 2050: 51,947 (Samlet vekst: 1.8%)
-  Naturlig tilvekst: -4,974 / 51,024 * 100 = -9.7%
-  Nettoinnvandring:  5,844 / 51,024 * 100 = 11.5%
-  Nettoinnflytting:  59 / 51,024 * 100 = 0.1%
-
-Vest-Telemark:
-  Befolkning 2026: 15,914 -> 2050: 16,017 (Samlet vekst: 0.6%)
-  Naturlig tilvekst: -1,653 / 15,914 * 100 = -10.4%
-  Nettoinnvandring:  2,069 / 15,914 * 100 = 13.0%
-  Nettoinnflytting:  -325 / 15,914 * 100 = -2.0%
-Saved file to C:\Analyse\Telemark\Python\Temp\bidrag_til_samlet_befolkningsvekst.csv
-[2026-12-31 08:05:53] No new data to upload. Skipping GitHub update.
-Keeping CSV file: C:\Analyse\Telemark\Python\Temp\bidrag_til_samlet_befolkningsvekst.csv
-No new data detected.
-New data status log written to C:\Analyse\Telemark\Python\Log\new_data_status_Befolkning_-_Bidrag_til_samlet_befolkningsvekst.log
+Traceback (most recent call last):
+  File "C:\Analyse\Telemark\Python\Queries/01_Befolkning/Befolkningsframskrivinger/bidrag_til_samlet_befolkningsvekst.py", line 164, in <module>
+    raise RuntimeError("A critical error occurred during data fetching, stopping execution.")
+RuntimeError: A critical error occurred during data fetching, stopping execution.
