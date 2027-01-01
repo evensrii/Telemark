@@ -87,7 +87,7 @@ Kommunenummer       Kommune  Andel oppfyller pedagognormen  Andel oppfyller ikke
            00        Landet                           65.3                                 8.4                              26.3       264210
 
 --- Output DataFrame ---
-      Kommune  Andel (2026)         Label
+      Kommune  Andel (2027)         Label
     Porsgrunn            96     Porsgrunn
         Skien            93         Skien
      Notodden            83      Notodden
@@ -108,7 +108,28 @@ Midt-Telemark            62 Midt-Telemark
      Telemark            85      Telemark
        Landet            65        Landet
 Saved file to C:\Analyse\Telemark\Python\Temp\pedagognorm_barnehager.csv
-[2026-12-31 08:23:49] No new data to upload. Skipping GitHub update.
+[2027-01-01 09:02:13] Changes detected in the dataset.
+File uploaded successfully: Data/08_Folkehelse og levekår/Oppvekst og levekår/pedagognorm_barnehager.csv
+
+Showing up to 5 examples of changes:
+
+Row: Kommune: Porsgrunn | Label: Porsgrunn
+  Data_fra_aar: 2026 -> 2027
+
+Row: Kommune: Skien | Label: Skien
+  Data_fra_aar: 2026 -> 2027
+
+Row: Kommune: Notodden | Label: Notodden
+  Data_fra_aar: 2026 -> 2027
+
+Row: Kommune: Siljan | Label: Siljan
+  Data_fra_aar: 2026 -> 2027
+
+Row: Kommune: Bamble | Label: Bamble
+  Data_fra_aar: 2026 -> 2027
+
+Total changes found in examined rows: 19
+(Showing first 5 changes only)
 Keeping CSV file: C:\Analyse\Telemark\Python\Temp\pedagognorm_barnehager.csv
-No new data detected.
+New data detected and pushed to GitHub.
 New data status log written to C:\Analyse\Telemark\Python\Log\new_data_status_Folkehelse_-_Pedagognorm_barnehager.log
