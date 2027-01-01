@@ -1,79 +1,32 @@
 Loaded .env file from: C:\Analyse\Telemark\Python\token.env
 GITHUB_TOKEN loaded successfully.
-Nettopendling etter næring (fylke) CSV data loaded successfully.
-Nettopendling etter næring (kommuner) CSV data loaded successfully.
-Raw data, Fylke: 17 rows
-        Region - region  ... SysselsatteArb - Sysselsatte personer etter arbeidssted 2025 - 2025
-0  F-40 - F-40 Telemark  ...                                               1583                 
-1  F-40 - F-40 Telemark  ...                                                274                 
-2  F-40 - F-40 Telemark  ...                                               8547                 
-3  F-40 - F-40 Telemark  ...                                               1801                 
-4  F-40 - F-40 Telemark  ...                                               7046                 
-5  F-40 - F-40 Telemark  ...                                              10067                 
-6  F-40 - F-40 Telemark  ...                                               2984                 
-7  F-40 - F-40 Telemark  ...                                               2497                 
-8  F-40 - F-40 Telemark  ...                                               1522                 
-9  F-40 - F-40 Telemark  ...                                                700                 
+Request error in Nettopendling etter næring (fylke): 502 Server Error: Bad Gateway for url: https://data.ssb.no/api/pxwebapi/v2/tables/13470/data?lang=no&valueCodes%5BContentsCode%5D=Sysselsatte,SysselsatteArb&valueCodes%5BTid%5D=top(10)&valueCodes%5BRegion%5D=F-40&codelist%5BRegion%5D=agg_KommFylker&outputValues%5BRegion%5D=aggregated&valueCodes%5BNACE2007%5D=01-03,05-09,10-33,35-39,41-43,45-47,49-53,55-56,58-63,64-66,68-75,77-82,84,85,86-88,90-99,00&codelist%5BNACE2007%5D=agg_NACE2007arb11&outputValues%5BNACE2007%5D=aggregated&outputFormat=csv&outputFormatParams=UseCodesAndTexts,SeparatorSemicolon
+Error occurred: 502 Server Error: Bad Gateway for url: https://data.ssb.no/api/pxwebapi/v2/tables/13470/data?lang=no&valueCodes%5BContentsCode%5D=Sysselsatte,SysselsatteArb&valueCodes%5BTid%5D=top(10)&valueCodes%5BRegion%5D=F-40&codelist%5BRegion%5D=agg_KommFylker&outputValues%5BRegion%5D=aggregated&valueCodes%5BNACE2007%5D=01-03,05-09,10-33,35-39,41-43,45-47,49-53,55-56,58-63,64-66,68-75,77-82,84,85,86-88,90-99,00&codelist%5BNACE2007%5D=agg_NACE2007arb11&outputValues%5BNACE2007%5D=aggregated&outputFormat=csv&outputFormatParams=UseCodesAndTexts,SeparatorSemicolon
 
-[10 rows x 22 columns]
-Raw data, Kommuner: 289 rows
-             Region - region  ... SysselsatteArb - Sysselsatte personer etter arbeidssted 2025 - 2025
-0  K-4001 - K-4001 Porsgrunn  ...                                                 72                 
-1  K-4001 - K-4001 Porsgrunn  ...                                                 88                 
-2  K-4001 - K-4001 Porsgrunn  ...                                               2944                 
-3  K-4001 - K-4001 Porsgrunn  ...                                                849                 
-4  K-4001 - K-4001 Porsgrunn  ...                                               1359                 
-5  K-4001 - K-4001 Porsgrunn  ...                                               2155                 
-6  K-4001 - K-4001 Porsgrunn  ...                                                595                 
-7  K-4001 - K-4001 Porsgrunn  ...                                                476                 
-8  K-4001 - K-4001 Porsgrunn  ...                                                705                 
-9  K-4001 - K-4001 Porsgrunn  ...                                                248                 
+Errors:
+Traceback (most recent call last):
+  File "C:\Analyse\Telemark\Python\Queries/05_Mobilitet_og_infrastruktur/Pendling/nettopendling_etter_naering.py", line 57, in <module>
+    raw_data[level] = fetch_data(
+                      ~~~~~~~~~~^
+        url=url,
+        ^^^^^^^^
+    ...<3 lines>...
+        response_type="csv",
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Analyse\Telemark\Python\Helper_scripts\utility_functions.py", line 48, in fetch_data
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\_eve1509\AppData\Local\anaconda3\envs\analyse\Lib\site-packages\requests\models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 502 Server Error: Bad Gateway for url: https://data.ssb.no/api/pxwebapi/v2/tables/13470/data?lang=no&valueCodes%5BContentsCode%5D=Sysselsatte,SysselsatteArb&valueCodes%5BTid%5D=top(10)&valueCodes%5BRegion%5D=F-40&codelist%5BRegion%5D=agg_KommFylker&outputValues%5BRegion%5D=aggregated&valueCodes%5BNACE2007%5D=01-03,05-09,10-33,35-39,41-43,45-47,49-53,55-56,58-63,64-66,68-75,77-82,84,85,86-88,90-99,00&codelist%5BNACE2007%5D=agg_NACE2007arb11&outputValues%5BNACE2007%5D=aggregated&outputFormat=csv&outputFormatParams=UseCodesAndTexts,SeparatorSemicolon
 
-[10 rows x 22 columns]
-Cleaned data: 3060 rows
-      År Kommunenummer  ... Sysselsatte etter arbeidssted Nettopendling
-0   2016            40  ...                          1722            17
-1   2016            40  ...                           203         -1387
-2   2016            40  ...                          7759          -913
-3   2016            40  ...                          1510            -8
-4   2016            40  ...                          6910         -1116
-5   2016            40  ...                         10249          -741
-6   2016            40  ...                          3161          -247
-7   2016            40  ...                          2224          -105
-8   2016            40  ...                          1093          -338
-9   2016            40  ...                           736           -62
-10  2016            40  ...                          3329          -447
-11  2016            40  ...                          3232          -391
-12  2016            40  ...                          4526            18
-13  2016            40  ...                          6429          -149
-14  2016            40  ...                         18462          -230
-15  2016            40  ...                          2708          -203
-16  2016            40  ...                           935           -18
-17  2016          4001  ...                            70           -17
-18  2016          4001  ...                            45          -409
-19  2016          4001  ...                          2780           619
+During handling of the above exception, another exception occurred:
 
-[20 rows x 9 columns]
-                                     Næring  Nettopendling
-2995       Elektrisitet, vann og renovasjon             28
-2996            Bygge- og anleggsvirksomhet             20
-3005                           Undervisning             14
-3008                               Uoppgitt              1
-3003        Forretningsmessig tjenesteyting              1
-3007                Personlig tjenesteyting             -1
-2999  Overnattings- og serveringsvirksomhet             -2
-3000           Informasjon og kommunikasjon             -3
-3001             Finansiering og forsikring             -4
-3006              Helse- og sosialtjenester             -4
-2992            Jordbruk, skogbruk og fiske             -6
-3004    Off.adm., forsvar, sosialforsikring             -6
-2998                   Transport og lagring             -6
-2993            Bergverksdrift og utvinning            -10
-3002   Teknisk tjenesteyting, eiendomsdrift            -13
-2997  Varehandel, reparasjon av motorvogner            -18
-2994                               Industri            -30
-Saved file to C:\Analyse\Telemark\Python\Temp\nettopendling_etter_naering.csv
-[2026-12-31 08:20:42] No new data to upload. Skipping GitHub update.
-Keeping CSV file: C:\Analyse\Telemark\Python\Temp\nettopendling_etter_naering.csv
-No new data detected.
-New data status log written to C:\Analyse\Telemark\Python\Log\new_data_status_Mobilitet_og_infrastruktur_-_Nettopendling_etter_naering.log
+Traceback (most recent call last):
+  File "C:\Analyse\Telemark\Python\Queries/05_Mobilitet_og_infrastruktur/Pendling/nettopendling_etter_naering.py", line 66, in <module>
+    raise RuntimeError(
+        "A critical error occurred during data fetching, stopping execution."
+    )
+RuntimeError: A critical error occurred during data fetching, stopping execution.
